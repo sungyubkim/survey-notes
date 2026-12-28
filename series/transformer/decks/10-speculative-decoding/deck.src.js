@@ -631,10 +631,10 @@ drv({ part: 'p5', sub: 'DFlash: 유도', short: 'DFlash 유도', steps: 2,
     + AR(554, 82, 600, 82, 'var(--mute)', 2) + vf(604)
     + lt(160, 'τ 4.2 (조금 내려감)', 'ink', 21) + lt(250, '위치를 한 번에 채우고 품질 약점은 검증이 덮음', 'g') + lt(280, '초안 γ개에 forward 1번');
   principle({ part: 'p5', sub: 'DFlash: 순차와 병렬', short: 'DFlash 원리',
-    title: '초안을 위치마다 순차로 채우면 forward가 γ번이고\n**블록을 한 번에 채우면 1번**입니다', metric: '가속 (Qwen3-4B, 5층, 블록 8)',
+    title: '초안을 위치마다 순차로 채우면 forward가 γ번이고\n**블록을 한 번에 채우면 1번**입니다', metric: '가속 (Qwen3-4B, 5층, 블록 8, GSM8K)',
     B: { h: '자기회귀 drafter: 위치마다 forward', fig: B3, v: 2.4, t: '2.4배' }, A: { h: 'DFlash: 블록을 forward 1번에', fig: A3, v: 3.3, t: '3.3배' },
     keep: 'target Qwen3-4B · drafter 5층 · 블록 8이 같고, 초안을 채우는 방식만 바꿨습니다',
-    foot: foot('칸 하나 = drafter forward 1번(시간에 비례하지 않음). 막대와 τ는 원문 §3.9 Table 9의 2×2 ablation 중 자기회귀 대 병렬 축이고 막대는 0에서 시작.') });
+    foot: foot('칸 하나 = drafter forward 1번(시간에 비례하지 않음). 막대와 τ는 원문 v2 §5.5.5 Table 9의 2×2 ablation 중 KV 주입에서 자기회귀 대 병렬 축의 GSM8K 값이고 막대는 0에서 시작.') });
 }
 {
   let s = mbox(0, 20, 170, 330, 'target', '', '여러 층 hidden') + AR(174, 185, 240, 185, NEW, 3) + mbox(244, 150, 110, 70, '융합', 'g');
@@ -846,11 +846,11 @@ drv({ part: 'p6', sub: 'DStreamer: 유도', short: 'DStreamer 유도', steps: 2,
   const two = gantt({ lanes: ['two-pass'], T: 12, u: 82, rh: 52, lw: 130, segs: [[0, 0, 2, 'draft B1', 'var(--mute)'], [0, 2, 3, 'verify B1', 'var(--ink)'], [0, 5, 2, 'draft B2', 'var(--mute)'], [0, 7, 3, 'verify B2', 'var(--ink)']] });
   const one = gantt({ lanes: ['one-pass'], T: 12, u: 82, rh: 52, lw: 130, segs: [[0, 0, 2, 'draft B1', 'var(--mute)'], [0, 2, 3.4, 'verify B1 + draft B2', NEW], [0, 5.4, 3.4, 'verify B2 + draft B3', NEW]] });
   slides.push({ part: 'p6', sub: 'SoloSpec: one-pass', short: 'SoloSpec 그림',
-    title: 'one-pass는 검증과 다음 초안을 한 forward에 합쳐\n**Uno보다 1.32배** 빠릅니다', cues: [],
+    title: 'one-pass는 검증과 다음 초안을 한 forward에 합쳐\n**two-pass보다 최대 1.43배** 빠릅니다', cues: [],
     foot: foot('타임라인은 개념도, 길이는 실제 비율이 아님.'),
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: '블록마다 forward 횟수' }, svs(20, 100, 1140, 60, .98, two) + inner(150, 172, 900, 19, '블록당 forward 2번: LoRA 켜고 양방향 초안, 끄고 causal 검증', 'b5 m') + svs(20, 250, 1140, 60, .98, one) + inner(150, 322, 900, 19, '블록당 forward 1번', 'b5 g')
         + hr(400) + inner(40, 424, 1100, 19, 'prediction carry: 거절된 위치에서 검증이 낸 분포로 다음 초안을 시작', 'b5 m'))
-      + NC(1325, 352, 475, 588, [['e', '통제 비교(같은 Qwen3-8B target, RTX PRO 6000, temperature 1, batch 1): Uno 대비 <b class="g">1.32배</b>(AR 대비 2.11 대 1.59), draft 파라미터는 약 1/3. one-pass는 two-pass의 1.03~1.43배'],
+      + NC(1325, 352, 475, 588, [['e', '통제 비교(같은 Qwen3-8B target, RTX PRO 6000, temperature 1, batch 1, NVFP4 draft): Uno 대비 <b class="g">1.32배</b>(AR 대비 2.11 대 1.59), draft 파라미터는 약 1/3. one-pass는 two-pass의 1.03~1.43배(Qwen3.8-27B · Gemma-4-31B, GPU 3종)'],
         ['l', 'batch가 커지면 본 모델 전체를 쓰는 draft pass가 compute-bound가 되어 이득이 제한되고, one-pass adapter는 target 두 개만 학습']]) });
 }
 

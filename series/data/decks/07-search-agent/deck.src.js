@@ -248,7 +248,7 @@ slides.push({ part: 'cover', plain: true, title: 'Search Agent', short: '표지'
     + E(C.c1, RY[1] + H, C.c1, RY[2] - 2, NEW) + lab(C.c1 - 14, RY[1] + H + 15, ['궤적 절반이 도구 2회', '(WebSailor 측정)'], 'end')
     + E(X('c1') + W, RY[1] + 28, C.c2 - 30, RY[2] - 2, NEW) + lab(C.c2 - 10, RY[1] + 36, ['순차 확장의 shortcut', '(WebShaper 지적)'], 'start')
     + E(X('c1') + W, RY[2] + 42, X('c2') - 2, RY[2] + 42, NEW) + lab((X('c1') + W + X('c2')) / 2, RY[2] + 10, ['답 유일성 미보장', '(WebSailor §5.3)'], 'middle')
-    + E(C.c1 + 70, RY[2] + H, X('c3') - 2, RY[3] + 33, 'var(--mute)', 2.5, 1) + lab(835, 272, ['같은 문제: 동기식 RL 50 step', '(서로 인용하지 않음)'], 'end', 'mute')
+    + E(C.c1 + 70, RY[2] + H, X('c3') - 2, RY[3] + 33, 'var(--mute)', 2.5, 1) + lab(835, 272, ['같은 문제: 동기식 RL 50 step', '(인용은 합성 맥락뿐)'], 'end', 'mute')
     + E(C.c1 + 40, RY[2] + H, C.c2 - 70, RY[4] - 2, NEW) + E(C.c2, RY[2] + H, C.c2, RY[4] - 2, NEW) + E(X('c3') + 25, RY[3] + H, C.c2 + 90, RY[4] - 2, NEW)
     + lab(C.c2, RY[4] + H + 18, ['그래프 휴리스틱 · 긴 질문', '(WebExplorer 지적)'], 'middle')
     + E(X('c2') + 10, RY[2] + H, X('c1') + W - 15, RY[5] - 2, NEW) + lab(325, 400, ['구조로 막은 shortcut이', '실제 검색에선 남음 (FORT 지적)'], 'end')
@@ -260,7 +260,7 @@ slides.push({ part: 'cover', plain: true, title: 'Search Agent', short: '표지'
   const lg = LG.map((g, i) => { const x = (i % 2) * 210, y = Math.floor(i / 2) * 34; return B(x, y, 28, 22, ST[g[0]][0], ST[g[0]][1], 6, g[0] === 'c') + T(x + 38, y + 18, g[1], { a: 'start', z: 16, b: 600 }); }).join('');
   slides.push({ part: 'p1', sub: '계보도', title: 'Search-R1에서 세 갈래가 나와\n**DR Tulu 2에서 두 갈래가** 합쳐졌습니다', short: '계보도',
     cues: [cue('읽는 법', '라벨은 앞 데이터의 남은 한계이고 괄호는 그 한계를 지적한 논문입니다. "출처:"는 문제가 앞 노드가 아닌 곳에서 왔다는 뜻입니다')],
-    foot: foot('라벨 근거: WebDancer §1, ASearcher §1, WebSailor §5.3 · §5.4, WebShaper §3.2.2, WebExplorer §1, FORT §1, DR Tulu Table 1 · WebDancer 부록 A, OpenResearcher §1, DR Tulu 2 §1 · §3.3, ZeroSearch §1. 노드 괄호는 출간 월. 점선은 원문 인용이 없는 같은 문제.'),
+    foot: foot('라벨 근거: WebDancer §1, ASearcher §1, WebSailor §5.3 · §5.4, WebShaper §3.2.2, WebExplorer §1, FORT §1, DR Tulu Table 1 · WebDancer 부록 A, OpenResearcher §1, DR Tulu 2 §1 · §3.3, ZeroSearch §1. 노드 괄호는 출간 월. 점선은 원문이 그 문제로 잇지 않은 같은 문제.'),
     body: svg(1376, 196, 424, 110, G(.1, lg)) + svg(120, 326, 1680, 620, G(.15, s) + G(.3, e)) });
 }
 /* 차별점 축 */

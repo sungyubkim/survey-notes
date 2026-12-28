@@ -345,17 +345,17 @@ chg({ part: 'p2', sub: 'Endless Terminals: 변화', short: 'Endless 변화', ax:
         '의존성 · 시스템 복구 능력이 필요하면 환경 역전 과제를 섞습니다') });
 }
 chg({ part: 'p2', sub: 'Nemotron-Terminal: 변화', short: 'NT 변화', ax: [0],
-  title: 'Nemotron-Terminal은 수학 문제 하나를\n**파일 입출력과 pytest 과제로** 바꿨습니다',
+  title: 'Nemotron-Terminal은 수학 문제 하나를\n**답을 파일에 쓰는 지시문으로** 바꿨습니다',
   why: '최상위 terminal agent의 학습 데이터 전략이 공개되지 않았습니다. 기존 adapter는 순차 상호작용용이 아닌 원천의 구조 가정을 물려받고, multi-agent 생성은 대규모로 키우기 어렵습니다. base Qwen3-32B는 TB 2.0 3.4%입니다',
   key: '기존 데이터를 adapter로 바꿔 넓게 깔고, skill 기반 합성으로 빈 능력을 겨냥하는 거친 → 세밀 결합이 품질을 정한다고 봤습니다',
   head: '이미 있는 수학 · 코드 · SWE 데이터를 terminal 과제로 쓰려면?',
   left: ['원천: 기존 수학 SFT 문제', ln(22, 60, 640, 21, '<b>문제</b>: "1부터 100까지 3의 배수의 합은?"', 'b5') + ln(22, 116, 640, 21, '<b>정답</b>: 1683', 'b5')
     + ln(22, 220, 640, 21, '셸도 파일도 없는 한 턴 문답', 'b8 am')],
-  op: 'dataset adapter로 terminal 과제 변환',
-  right: ['Nemotron-Terminal 과제', code(22, 60, 660, ['/app/problem.txt   ← 문제 문장', '지시: 풀어서 답을 /app/answer.txt에 쓰세요'], 18)
-    + code(22, 170, 660, ['def test_answer():', sp + 'assert read("/app/answer.txt") == "1683"'], 18)
+  op: 'dataset adapter: 문제에 답 파일 지시를 붙임(LLM · 테스트 없음)',
+  right: ['Nemotron-Terminal 과제', code(22, 60, 660, ['지시: 1부터 100까지 3의 배수의 합은?', '+ 답을 /app/solution.txt 파일에 쓰세요'], 18)
+    + code(22, 170, 660, ['tests/: 없음', '(원천 데이터가 prompt만 제공)'], 18)
     + ln(22, 284, 660, 20, 'agent가 셸에서 계산 스크립트를 돌려 답을 씀', 'b8 g')],
-  foot: foot(pp('nt') + ' Abstract · §1 · Table 1. 문제와 경로는 설명용 예시.') });
+  foot: foot(pp('nt') + ' Abstract · §1 · §4.1.2 · Appendix A.2 Fig. 8 · Table 1. 문제는 설명용 예시. pytest 과제는 seed 기반 합성(§4.2.1)이 만듦.') });
 /* 통념 반례 장: oracle 없는 합성 과제에서는 성공 궤적만 남기면 손해 */
 {
   const bars = vbars([['무필터', 12.4, NEW, '12.4%', 'g'], ['완료 궤적만', 6.74, 'var(--soft2)', '6.74%'], ['성공 궤적만', 5.06, SUB, '5.06%', 'amber']], 0, 17, 60, 260, 180, 250);

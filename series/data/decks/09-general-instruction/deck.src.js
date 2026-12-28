@@ -494,7 +494,7 @@ chg({ part: 'p4', sub: 'SmolTalk: 변화', short: 'SmolTalk 변화', ax: [3, 5],
 chg({ part: 'p4', sub: 'Infinity Instruct: 변화', short: 'Infinity 변화', ax: [2, 1],
   title: 'Infinity Instruct는 공개 데이터 무작위 혼합을\n**라벨 선별과 진화한 대화 지시로** 바꿨습니다',
   why: '<b class="bl">출처: 외부</b> 공개 instruction 데이터는 수학 · 코드 같은 좁은 영역에 몰리고, 여러 공개 데이터를 무작위로 섞으면 성능이 떨어지기도 합니다. 가장 나은 공개 데이터 OpenHermes로 학습한 Mistral-7B도 GPT-3.5와 격차가 남습니다(MATH 18.2 대 28.0). 넘을 기준은 MAGPIE-Pro였습니다',
-  key: '1억 개 이상 후보에 능력 라벨을 붙여 기초 지시를 고르고, 드문 라벨 · 여러 능력이 얽힌 · loss가 높은 지시를 seed로 evolution과 약점 진단을 반복한 대화 지시를 만들어 기초 → 대화 두 단계로 학습해야 두 능력이 함께 오른다고 봤습니다',
+  key: '1억 개 이상 후보에서 출처 · 규칙 필터와 DSIR로 기초 지시를 고르고, 대화 지시 9M에 능력 라벨을 붙여 드문 라벨 · 여러 능력이 얽힌 · loss가 높은 지시를 seed로 evolution과 약점 진단을 반복한 대화 지시를 만들어 기초 → 대화 두 단계로 학습해야 두 능력이 함께 오른다고 봤습니다',
   head: '공개 데이터를 어떻게 고르고 늘려야 하나?',
   left: ['원천: 여러 공개 데이터 풀', ln(22, 60, 640, 20, 'OpenHermes · 수학 · 코드 데이터를 그대로 이어 붙임', 'b5') + say(22, 112, 640, 'U', '이차방정식 x² − 5x + 6 = 0을 풀어라', 'b5')
     + ln(22, 236, 640, 21, '라벨 없이 섞어 영역이 치우침', 'b8 am')],
@@ -509,7 +509,7 @@ chg({ part: 'p4', sub: 'Infinity Instruct: 변화', short: 'Infinity 변화', ax
     title: '좁은 공개 데이터를 넘으려 고르고 진화시키자\n**MAGPIE-Pro 28.0을 34.0으로** 넘었습니다',
     cues: [],
     foot: foot(pp('ii') + ' §2.3 · §2.4 · §3.2 Table 5 · §3.3 Fig. 4 · §4 Table 8 · 부록 D Table 6 · 부록 E. Table 3은 같은 8B를 33.9로 달리 적어 Table 5를 따름.'),
-    body: flowCard([['후보 1억 개 이상', ''], ['Qwen1.5-72B 능력 라벨 → 기초 7.4M', '1단계 26개 · 2단계 1만 5천여 개', 1], ['Qwen1.5-7B로 seed 1.2M', '드문 라벨 · 여러 능력 · 높은 loss'], ['Evol-Instruct + GPT-4 약점 진단', '대화 지시 1.5M · BGE 0.3 오염 제거', 1]])
+    body: flowCard([['후보 1억 개 이상 → 필터 · DSIR', '기초 6.2M + seed 1.2M = 7.4M'], ['Qwen1.5-72B 능력 라벨 (대화 지시 9M)', '1단계 26개 · 2단계 1만 5천여 개', 1], ['Qwen1.5-7B로 seed 1.2M', '드문 라벨 · 여러 능력 · 높은 loss'], ['Evol-Instruct + GPT-4 약점 진단', '대화 지시 1.5M · BGE 0.3 오염 제거', 1]])
       + proof(800, '④ 통제 비교: 같은 Llama3.1-8B base · AlpacaEval, 데이터 양은 다름', sv(40, 64, 920, 240, bars)
         + inner(40, 312, 920, 18, '단계 ablation(Mistral-7B, 초기판): 대화만 23.8 · 섞어 한 단계 22.3 · 두 단계 25.5', 'b5 m')
         + inner(40, 346, 920, 18, '규모 곡선: reward 순으로 고른 양을 늘리면 수학이 계속 오릅니다(Qwen2.5-1.5B · 그림에만)', 'b5 m'))

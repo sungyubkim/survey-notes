@@ -478,19 +478,19 @@ drv({ part: 'p3', sub: 'Relaxed Recursive: derivation', short: 'Relaxed derivati
   principle({ part: 'p3', sub: 'Relaxed Recursive: folding and LoRA', short: 'Relaxed figure', labs: ['Before', 'After', 'Unchanged'],
     title: 'Folding 6 layers into 3 × 2 with per-loop LoRA\n**approaches the original 6 layers as rank grows**', metric: 'few-shot accuracy',
     B: { h: 'smaller model from scratch', fig: B2, v: 38.2, t: '38.2%' }, A: { h: 'Recursive: folded from pretrained layers', fig: A2, v: 51.7, t: '51.7%' },
-    keep: 'Same parameters, 15B tokens and KD; only the initialization changes (Recursive Gemma 1B, Stepwise)',
+    keep: 'Same parameters and 15B tokens, trained without KD (Recursive Gemma 1B, Stepwise)',
     foot: foot('Figure: the paper’s Fig.2 Average init (L = 6, B = 2): original layers 1 · 4 merge into one shared layer avg(1, 4). Bars: Recursive (Stepwise) vs the smaller model; bars start at 0. With LoRA, Relaxed Gemma rank 512 vs original Gemma 2B (3T tokens): 58.4% vs 58.6%. Cost: L/B stored layers, LoRA per loop, FLOPs · KV still L layers.') });
 }
 {
-  const g = T(0, 20, 'mean few-shot accuracy (same parameters · tokens · KD)', { a: 'start', z: 18, b: 800, c: 'mute' })
+  const g = T(0, 20, 'mean few-shot accuracy (same parameters · 15B tokens, no KD)', { a: 'start', z: 18, b: 800, c: 'mute' })
     + hb(430, 48, 560, 44, 38.2, 0, 65, SUB, 'smaller model, from scratch (15B tokens)', '38.2%') + hb(430, 104, 560, 44, 51.7, 0, 65, BLUE, 'Recursive Gemma 1B, Stepwise (15B)', '51.7%')
     + T(0, 206, 'vs the pretrained original', { a: 'start', z: 18, b: 800, c: 'mute' })
     + hb(430, 230, 560, 44, 58.4, 0, 65, NEW, 'Relaxed Gemma, rank 512 (60B)', '58.4%') + hb(430, 286, 560, 44, 58.6, 0, 65, 'var(--soft2)', 'original Gemma 2B (3T tokens)', '58.6%');
   evid({ part: 'p3', sub: 'Relaxed Recursive: belief and counterexample', short: 'Relaxed belief',
     title: 'Belief: parameter sharing does little for modern LLMs\n→ Relaxed: **folding a pretrained model gives 51.7% vs 38.2%**',
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: 'Starting from pretrained layers at the same size' }, svk(50, 84, 1040, 350, 1.04, g)
-      + src('Belief (paper §1): "its application to modern LLMs has yielded limited reported success". The smaller model is half size, trained from scratch with the same tokens · KD', 470)),
-    nar: [['e', 'Controlled comparison (same parameters · tokens · KD): Recursive Gemma 1B (Stepwise, 15B tokens) vs a smaller model trained from scratch, few-shot accuracy <b class="g">51.7% vs 38.2%</b>. Relaxed Gemma rank 512 vs the original (3T tokens): 58.4% vs 58.6%. The up-to-2.66× throughput is an oracle-exit simulation'],
+      + src('Belief (paper §1): "its application to modern LLMs has yielded limited reported success". The smaller model is half size, trained from scratch on the same 15B tokens (no KD on either side)', 470)),
+    nar: [['e', 'Controlled comparison (same parameters · 15B tokens, no KD): Recursive Gemma 1B (Stepwise) vs a smaller model trained from scratch, few-shot accuracy <b class="g">51.7% vs 38.2%</b>. Relaxed Gemma rank 512 vs the original (3T tokens): 58.4% vs 58.6%. The up-to-2.66× throughput is an oracle-exit simulation'],
       ['l', 'It assumes oracle exit, so real deployment must solve "<b class="am">key-value cache computation for exited tokens</b>", and batch inference must compute "distinct LoRA modules" separately. Scaling beyond 7B is open. MoR takes up per-depth KV and fixed depth']],
     foot: foot(paper('Relaxed Recursive Transformers', 2024, '2410.20672') + ' §3.2 · §3.3, Fig.4 · 5c, §3.8, §6. Follow-up: arXiv:2507.10524 §1. Bars start at 0.') });
 }
@@ -647,7 +647,7 @@ drv({ part: 'p4', sub: 'Parallel Loop Transformer: derivation', short: 'PLT deri
     [tex(String.raw`\text{loop} \ge 2:\ \text{share loop-1 KV} + \text{G-SWA}:\ \ \tilde y = g \odot y_{\text{local}} + (1-g) \odot y_{\text{global}},\ \ w = 64`), 2, 100],
     [tex(String.raw`\text{KV}:\ O(Lnd) \to \class{g}{O\big(nd + (L-1)wd\big)},\qquad \text{compute stays } LC`), 3, 100]],
   z: 24, top: 84, cues: [],
-  nar: [['p', 'In a vanilla loop "per-token compute, wall-clock latency, and KV-cache size all <b class="am">scale linearly, O(L)</b>, with the number of loops" and "it mainly helps under equal-parameter comparisons". The comparison target is the generic "vanilla loop"; Ouro (released two days apart) is not cited'],
+  nar: [['p', 'In a vanilla loop "per-token compute, wall-clock latency, and KV-cache size all <b class="am">scale linearly, O(L)</b>, with the number of loops" and "it mainly helps under equal-parameter comparisons". The comparison target is the generic "vanilla loop"; Ouro (released one day apart) is not cited'],
     ['i', 'Decode is memory-bound, so <b class="g">overlapping different loops of different tokens in one forward</b> keeps FLOPs but barely adds latency ("the extra decoding latency is negligible"), and sharing loop-1 KV from loop 2 with a small window keeps KV flat']],
   foot: foot(paper('Parallel Loop Transformer for Efficient Test-Time Computation Scaling', 2025, '2510.24824') + ' Abstract, §1, §2.1, §2.2 Alg.1 · 2 eq. (2), Table 1. t: vanilla one-loop latency, C: one-loop compute, n: context length, d: dimension.') });
 {

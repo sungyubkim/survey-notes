@@ -204,7 +204,7 @@ const MAP_NOTES = {
   0: [[2, 'PART 2 Placement', 'post-add Norm moved to branch in · out'], [3, 'PART 3 Norm', 'fewer statistics in the Norm function'], [4, 'PART 4 Scaling', 'branch and skip coefficients'],
     [5, 'PART 5 Streams', 'learned read · mix · write'], [6, 'PART 6 Depth', 'weighted sum of layers, first-layer V']],
   2: [['Pre-LN analysis', ['post', 'pre'], 'post-add LN moved to branch input'], ['Gemma 2 · Peri-LN', ['out'], 'adds a Norm at branch output'], ['OLMo 2', ['pre', 'out'], 'output Norm only, no input Norm']],
-  3: [['RMSNorm', ['fn'], 'drops mean subtraction and bias'], ['DyT', ['fn'], 'γ·tanh(αx) + β, no statistics']],
+  3: [['RMSNorm', ['fn'], 'drops mean subtraction'], ['DyT', ['fn'], 'γ·tanh(αx) + β, no statistics']],
   4: [['ReZero', ['coef'], 'scalar α starting at 0'], ['LayerScale', ['coef'], 'per-channel diag(λ), small ε'], ['DeepNorm', ['skip'], 'skip α > 1, init β < 1']],
   5: [['Hyper-Connections', ['read', 'mix', 'coef'], 'n streams, learned read·mix·write'], ['mHC', ['mix'], 'mixing made doubly stochastic'], ['DeepSeek-V4', ['mix'], 'n = 4, 20 Sinkhorn iters at 1.6T'],
     ['Gated Residuals', ['read', 'mix', 'coef'], 'no mixing, elementwise read gate']],
@@ -284,7 +284,7 @@ slides.push({ part: 'cover', plain: true, title: 'Residual / Normalization', sho
   const tag = (id, c, yr, src, lim, dx, w) => { const x = X[c] + (dx || 0), y = Y[yr], ww = w || W; N[id] = { x, y, w: ww }; return B(x, y, ww, H, 'var(--mute)', 'none', 10, true) + T(x + ww / 2, y + 17, src, { z: 14.5, b: 800, c: 'mute' }) + T(x + ww / 2, y + 34, lim, { z: 13.5, b: 600, c: 'mute' }); };
   let s = R.filter((r) => r.indexOf("'") < 0).map((r) => T(0, Y[r] + 28, r, { a: 'start', z: 16, b: 700, c: 'mute' })).join('');
   s += [['PO', 0, '2016~17', 'Post-LN', '2017 · LN(h + F(h))', 'po'], ['PR', 0, '2019~20', 'Pre-LN analysis', '2020 · h + F(LN(h))', 'po'], ['PE', 0, '2024', 'Gemma 2 · Peri-LN', '2024 · 2025 · entry + exit Norm', 'po'], ['OL', 0, '2025', 'OLMo 2', '2025 · exit Norm only', 'po'],
-    ['LN', 1, '2016~17', 'LayerNorm', '2016 · mean · variance', 'ty'], ['RM', 1, '2019~20', 'RMSNorm', '2019 · no mean, no bias', 'ty'], ['DY', 1, '2025', 'DyT', '2025 · γ·tanh(αx) + β', 'ty'],
+    ['LN', 1, '2016~17', 'LayerNorm', '2016 · mean · variance', 'ty'], ['RM', 1, '2019~20', 'RMSNorm', '2019 · no mean', 'ty'], ['DY', 1, '2025', 'DyT', '2025 · γ·tanh(αx) + β', 'ty'],
     ['RZ', 2, '2019~20', 'ReZero', '2020 · zero-init scalar α', 'co'], ['LS', 2, '2021', 'LayerScale', '2021 · per-channel diag(λ)', 'co'], ['DN', 2, '2022', 'DeepNorm', '2022 · skip α > 1, init β < 1', 'co'],
     ['HC', 3, '2024', 'Hyper-Connections', '2024 · n streams + learned matrices', 'st'], ['MH', 3, '2025', 'mHC', '2025 · doubly stochastic mixing', 'st'], ['V4', 3, '2026', 'DeepSeek-V4', '2026 · 1.6T', 'st'], ['GR', 3, "2026'", 'Gated Residuals', '2026 · Qwen3.8-Next', 'st'],
     ['DF', 4, '2024', 'DenseFormer', '2024 · static weighted avg of layers', 'de'], ['VR', 4, "2024'", 'Value Residual', '2024 · first-layer V to all layers', 'de'], ['AR', 4, '2026', 'Attention Residuals', '2026 · depth softmax', 'de'], ['K3', 4, "2026'", 'Kimi K3', '2026 · 2.78T', 'de']].map((a) => node.apply(null, a)).join('');
@@ -443,7 +443,7 @@ drv({ part: 'p3', sub: 'RMSNorm: derivation', short: 'RMSNorm derivation', steps
   head: 'What if LayerNorm drops the mean, one of its two statistics?',
   rows: [[tex(String.raw`\mathrm{LN}(x) = \gamma \odot \frac{x - \mu}{\sigma} + \beta,\qquad \mu = \tfrac1d \textstyle\sum_i x_i,\ \ \sigma = \sqrt{\tfrac1d \sum_i (x_i - \mu)^2}`), 0, 120],
     [tex(String.raw`\mathrm{RMSNorm}(x) = \gamma \odot \frac{x}{\class{g}{\mathrm{RMS}(x)}},\qquad \mathrm{RMS}(x) = \sqrt{\tfrac1d \textstyle\sum_i x_i^2}`), 1, 120],
-    [tex(String.raw`\mu = 0\ \Rightarrow\ \mathrm{RMS}(x) = \sigma\qquad \underbrace{\text{the two match when the mean is 0}}_{\text{bias } \beta \text{ also removed}}`), 2, 130]],
+    [tex(String.raw`\mu = 0\ \Rightarrow\ \mathrm{RMS}(x) = \sigma\qquad \underbrace{\text{the two match when the mean is 0}}_{\text{the paper keeps the bias}}`), 2, 130]],
   z: 26, top: 90, cues: [],
   nar: [['p', 'LayerNorm converges in fewer steps, but extra compute per step eats the gain. In GRU RNNSearch, when the baseline loss is 7.0, LayerNorm reaches 5.4 at the same step but <b class="am">5.9 at the same time</b>. The paper says this cost grows with larger, deeper networks'],
     ['i', 'Hypothesis: LayerNorm succeeds because of <b class="g">re-scaling invariance</b>, not re-centering. Mean subtraction does not reduce hidden · gradient variance, so dividing by RMS alone keeps re-scaling invariance']],
@@ -745,7 +745,7 @@ drv({ part: 'p5', sub: 'mHC: derivation', short: 'mHC derivation', steps: 3,
     cues: [],
     foot: foot(paper('DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence', 2026, '2606.19348') + '. I/O element counts are the mHC paper’s fused kernel figures (with n = 4: ' + tex(String.raw`(3n+1)C = 13C`) + ' → ' + tex(String.raw`(n+1)C = 5C`) + ', ' + tex(String.raw`3nC = 12C`) + ' → ' + tex(String.raw`nC = 4C`) + ').'),
     body: table(120, 352, [250, 180, 180], R, 62, 20, (i, j) => i === 1 && j === 1, .2)
-      + cardS({ x: 120, y: 640, w: 650, h: 300, d: .35, head: 'Overhead cut to 6.7% of a 1F1B stage' }, [['fused kernel', 'H computation with RMSNorm, and mixing with writing, each in one kernel'], ['recompute', 'store only hidden states between layers, recompute the rest']].map((r, i) => inner(30, 90 + i * 90, 170, 21, r[0], 'b8 g') + inner(200, 90 + i * 90, 420, 20, r[1], 'b5')).join(''))
+      + cardS({ x: 120, y: 640, w: 650, h: 300, d: .35, head: 'Overhead cut to 6.7% of a 1F1B stage' }, [['fused kernel', 'H computation with RMSNorm, and mixing with writing, each in one kernel'], ['recompute', 'recompute most inter-layer hidden states and Norm inputs, keep heavy ops']].map((r, i) => inner(30, 90 + i * 90, 170, 21, r[0], 'b8 g') + inner(200, 90 + i * 90, 420, 20, r[1], 'b5')).join(''))
       + cardS({ x: 795, y: 352, w: 505, h: 588, d: .5, head: 'HBM elements, fused kernel' }, sv(30, 100, 450, 460,
         hbar(0, 20, 80, 300, 'read', 1, '13C', 'var(--soft2)') + hbar(0, 76, 80, 300, '', 5 / 13, '5C', NEW, 1)
         + hbar(0, 170, 80, 300, 'write', 1, '12C', 'var(--soft2)') + hbar(0, 226, 80, 300, '', 4 / 12, '4C', NEW, 1)
@@ -754,7 +754,7 @@ drv({ part: 'p5', sub: 'mHC: derivation', short: 'mHC derivation', steps: 3,
       + NC(1325, 352, 475, 588, [['p', 'HC grows more unstable the deeper it is stacked'],
         ['i', 'mHC’s doubly stochastic constraint keeps the signal from growing even in deep stacks'],
         ['e', '<b class="g">No controlled comparison</b> (no mHC on/off, HC or Sinkhorn-count results). Headline: Pro · Flash use n = 4, 20 iterations, overhead 6.7% of a 1F1B stage (as in mHC’s 27B)'],
-        ['l', 'Why stabilization works is unclear (authors)']]) });
+        ['l', 'mHC adds activation memory and pipeline traffic']]) });
 }
 drv({ part: 'p5', sub: 'Gated Residuals: derivation', short: 'GR derivation', steps: 3,
   title: 'Reading the mixing matrix costs extra, so Gated Residuals\n**drops mixing and makes reading an element-wise gate**',
@@ -829,7 +829,7 @@ drv({ part: 'p6', sub: 'DenseFormer: derivation', short: 'DenseFormer derivation
   evid({ part: 'p6', sub: 'DenseFormer: evidence', short: 'DenseFormer evidence',
     title: 'A 48-block DenseFormer reaches perplexity 17.84,\n**on par with a 72-block Transformer (17.82)**',
     head: 'OpenWebText2 perplexity (lower is better)', fig: sv(60, 110, 1060, 360, g),
-    nar: [['e', 'Controlled comparison (OpenWebText2, 40k steps · about 17B tokens, mean of 3 seeds): 48-block · 378M Transformer 18.61, learned skip gain only 18.45, DenseFormer 1×1 <b class="g">17.84</b>, 72-block · 548M Transformer 17.82. At the same training time (about 8 hours), 18.33 vs 4×5 DenseFormer 17.87'],
+    nar: [['e', 'Controlled comparison (OpenWebText2, 40k steps · about 4.1B tokens, mean of 3 seeds): 48-block · 378M Transformer 18.61, learned skip gain only 18.45, DenseFormer 1×1 <b class="g">17.84</b>, 72-block · 548M Transformer 17.82. At the same training time (about 8 hours), 18.33 vs 4×5 DenseFormer 17.87'],
       ['l', '1×1 DWA drops inference throughput from 5.94 to 4.65 BPS, and compute limits ruled out large-scale experiments. Value Residual notes hidden mixing can harm the attention distribution; AttnRes notes such cross-layer access is hard to scale']],
     foot: foot(paper('DenseFormer', 2024, '2402.02622') + ' §4 Table 1 · Table 3. Bars start at 17.') });
 }
@@ -866,7 +866,7 @@ drv({ part: 'p6', sub: 'Value Residual: derivation', short: 'Value Residual deri
     title: 'Belief: hidden residuals carry early information deep\n→ VR: **loss drops only when mixing into the value**',
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: 'Validation loss at 82M · 8 layers, changing only where first-layer info mixes in' }, sv(60, 100, 1060, 270, g)
       + hr(400) + inner(40, 420, 1100, 18, 'Belief (paper §1): "One common answer is that residual connections of hidden states ensure access to initial information throughout the network. However, …"', 'b5 m')),
-    nar: [['e', 'Controlled comparison (82M · 8 layers, SlimPajama about 20B tokens, only the residual changed, Table 4): vanilla 2.739, hidden residual 2.781, <b class="g">value residual 2.705</b>. Changing only where the residual goes (Table 6): value 2.712, query 2.742, key 2.746, attention output 2.757. Headline: same loss with 16.11% fewer parameters and 20.3% less data (82M–468M)'],
+    nar: [['e', 'Controlled comparison (82M · 8 layers, SlimPajama about 20B tokens, only the residual changed, Table 4): vanilla 2.739, hidden residual 2.781, <b class="g">value residual 2.705</b>. Changing only where the residual goes (Table 6): value 2.712, query 2.742, key 2.746, post-softmax attention matrix 2.757. Headline: same loss with 16.11% fewer parameters and 20.3% less data (82M–468M)'],
       ['l', 'Learnable λ settles at a relative rather than true optimum; not validated on larger models, and seed variance is not reported']],
     foot: foot(paper('Value Residual Learning', 2024, '2410.17897') + ' Tables 4 · 6, Abstract. hidden residual: ' + tex(String.raw`0.5H_0 + 0.5H_n`) + ', value residual: ' + tex(String.raw`0.5V_1 + 0.5V_n`) + '. Bars start at 2.68.') });
 }
@@ -916,7 +916,7 @@ drv({ part: 'p6', sub: 'Attention Residuals: derivation', short: 'AttnRes deriva
   slides.push({ part: 'p6', sub: 'Kimi K3: Block AttnRes', short: 'Block AttnRes',
     title: 'Storing every earlier output of 93 layers is costly, so Kimi K3\n**cuts 94 vectors to 9 with Block AttnRes**',
     cues: [cue('How to read', 'A layer inside a block sees the sums of finished blocks together with the partial sum of the current block')],
-    foot: foot(paper('Kimi K3: Open Frontier Intelligence', 2026, '2607.24653') + '. The block formula is eq. (10) of the AttnRes paper.'),
+    foot: foot(paper('Kimi K3: Open Frontier Intelligence', 2026, '2607.24653') + '. The block formula is eq. (10) of the K3 report (eqs. (5)–(6) of the AttnRes paper).'),
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: 'Grouping 93 layers into 12-layer blocks: what is stored per token?' }, svk(30, 150, 1560, 460, .72, s))
       + NC(1325, 352, 475, 588, [['p', 'Kimi K3 grew from 61 to 93 layers and had to keep early-layer information in a deeper network. Full AttnRes needs ' + tex(String.raw`O(Ld)`) + ' memory, and pipeline training must keep · send every layer output between stages'],
         ['i', 'Grouping layers into about 8 blocks and using only block sums as key · value cuts memory and communication to ' + tex(String.raw`O(Nd)`) + ', and the AttnRes paper reports <b class="g">most of the gain remains at N ≈ 8</b>']]) });
@@ -959,7 +959,7 @@ drv({ part: 'p6', sub: 'Attention Residuals: derivation', short: 'AttnRes deriva
 }
 {
   const R = [['Method', 'Extra parameters', 'Stored activations', 'Compute · memory access'],
-    ['RMSNorm', 'β removed', '—', 'mean reduction removed'],
+    ['RMSNorm', 'same as LN', '—', 'mean reduction removed'],
     ['DyT', 'one scalar α', '—', 'element-wise, no reduction'],
     ['HC (n = 4)', '0.03%', '+26.1% (n× stream)', 'FLOPs +0.2%'],
     ['mHC (V4)', 'H projections', 'n× stream, recompute', '6.7% of a 1F1B stage'],

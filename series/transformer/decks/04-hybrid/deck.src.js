@@ -423,7 +423,7 @@ mapSlide(MAPCFG, 'p3', 3, '순환 + attention 갈래는 R 층을 Mamba로 두고
     foot: foot(paper('Jamba', 2024, '2403.19887') + '. 왼쪽 Table 6, 오른쪽 Table 1, 비율 비교 Table 4. 1/8 = 4 GB / 32 GB.'),
     head: 'attention이 1/8이어도 ICL이 되고 KV는 얼마나 주나?', fig: sv(40, 120, 520, 330, im) + sv(600, 120, 540, 330, kv),
     nar: [['e', '통제 비교(1.3B · 250B 토큰): 평균 점수는 Attn 36.4, Mamba 36.1, 1:3과 1:7 모두 37.2라 효율이 높은 1:7을 고름. IMDB ICL은 Mamba 48.8, hybrid <b class="g">90.9</b>이고 pure Mamba는 답 형식을 따르지 못함'],
-      ['l', '큰 규모에서 ICL이 어떻게 생기는지는 future work로 남겼고, ablation은 7B · 250B 토큰까지임']] });
+      ['l', '큰 규모에서 ICL이 어떻게 생기는지는 future work로 남겼고, ablation은 1.3B · 250B 토큰과 7B · 50B 토큰까지임']] });
 }
 {
   const fig = sv(1110, 96, 530, 480, stack(150, 50, 90, 370, NH8, { lab: 'Nemotron-H', sub: '8B, 52층' }) + legend(290, 170, ['r', 'n', 'f']));
@@ -596,7 +596,7 @@ mapSlide(MAPCFG, 'p4', 4, 'linear + softmax 갈래는 R 층을 linear로 두고\
   const bar = (r, i) => i ? r.slice(0, 4).concat('<span style="display:inline-block;vertical-align:-5px;width:' + (parseFloat(r[4]) / 23 * 230).toFixed(0) + 'px;height:24px;border-radius:4px;background:' + NEW + '"></span>&nbsp;&nbsp;' + r[4]) : r;
   const n = N4([['p', '<b class="am">원문에 동기 없음</b>: 두 model card 모두 앞 세대에서 무엇이 막혀 바꿨는지 쓰지 않음. Qwen3.8 card는 Qwen3.5 구조를 기반으로 한다는 말뿐'],
     ['i', '<b class="am">원문에 동기 없음</b>: card의 "GDN과 sparse MoE가 높은 처리량을 낸다"는 홍보 문장임'],
-    ['e', '<b class="am">통제 비교 없음</b>. 학습 토큰도 공개하지 않음. 바뀐 것은 층 수(60 → 92)와 KV head(2 → 4)뿐'],
+    ['e', '<b class="am">통제 비교 없음</b>. 학습 토큰도 공개하지 않음. 층 수(60 → 92) · KV head(2 → 4)에 더해 hidden · Q head · GDN V head · expert 차원이 2배가 되고 vision encoder가 빠짐'],
     ['l', 'Flash-Next 논문이 Qwen3.5 구조의 학습 불안정(최적 LR 4배에서 10k step당 spike 183회)을 지적함. 블로그는 Qwen3.5 계열 global 층의 KV 메모리 접근 비용이 크게 는다고 씀']]);
   slides.push({ part: 'p4', sub: 'Qwen3.5 → 3.8', short: 'Qwen3.5',
     title: 'Qwen3.5 · 3.8은 이유를 밝히지 않고\n**같은 3:1 구성을 2.4T까지** 키웠습니다', cues: [],
@@ -710,13 +710,13 @@ mapSlide(MAPCFG, 'p5', 5, '비율 · 위치 연구는 모델을 새로 내지 �
     title: 'attention을 맨 앞 1~2층에 두면 나빠지고\n**4층 이후는 NLL 차이가 0.006 이내**입니다',
     foot: foot(paper('Hybrid Architectures for Language Models: Systematic Analysis and Design Insights', 2025, '2510.04800') + ' Table 17(App. N.2). 0.006 = 2.746 − 2.740.'),
     head: 'attention 1층의 위치(가로, 1이 입력 쪽)별 DCLM NLL(세로, 위가 좋음) · 1B, 1 : 12', fig,
-    nar: [['p', '비율은 몇 가지만 봤고, Jamba · Samba · Nemotron Nano 2는 attention을 중간에 두지만 그 근거 연구가 없었음'],
+    nar: [['p', '비율은 몇 가지만 봤고, Jamba · SambaY · Nemotron Nano 2는 attention을 중간에 두지만 배치 연구는 특정 설정에 한정되어 포괄적 연구가 없었음'],
       ['i', '성질이 다른 두 primitive를 섞으면 품질이 오르고, 맨 앞 attention은 균일하게 퍼져 Mamba의 local 편향과 충돌한다는 가설'],
       ['e', '통제 비교(1B, 13층, 1:12, DCLM 60B 토큰): {1} 2.771, {2} 2.754만 순수 모델보다 나쁨. 원문은 앞쪽 배치가 비율과 무관하게 나쁘다고 쓰지만, 1:1 Front는 2.733으로 순수 Transformer 2.750보다 나음'],
       ['l', '3B · 60B 토큰까지이고 기본 Transformer와 Mamba만 씀(GDN · KDA · gated attention 미포함). Layer Ordering은 이 연구가 설계 공간의 좁은 조각만 봤다고 인용함']] });
 }
 {
-  const R = [['TS 포함 12개', 1.0], ['TTTT', .871], ['STTT', .706], ['SSTT', .516], ['SSST', .345], ['SSSS', .125]];
+  const R = [['TS 포함 11개', 1.0], ['TTTT', .871], ['STTT', .706], ['SSTT', .516], ['SSST', .345], ['SSSS', .125]];
   const fig = (h) => sv(60, 70, 1560, h - 80, T(0, 20, '4층 hybrid의 segmented retrieval 정확도 (T: Transformer, S: Mamba, 왼쪽이 입력 쪽)', { a: 'start', z: 19, b: 800 })
     + R.map((r, i) => { const x = i * 250, bh = r[1] * (h - 210); return '<rect x="' + (x + 40) + '" y="' + (h - 140 - bh).toFixed(1) + '" width="150" height="' + bh.toFixed(1) + '" rx="5" style="fill:' + (i ? 'var(--soft2)' : 'var(--g)') + '"/>'
       + T(x + 115, h - 150 - bh, r[1].toFixed(3), { z: 19, b: i ? 600 : 800, c: i ? 'ink' : 'g' }) + T(x + 115, h - 112, r[0], { z: 19, b: 700, c: i ? 'ink' : 'g' }); }).join('') + L(20, h - 139, 1540, h - 139));

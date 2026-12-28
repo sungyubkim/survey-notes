@@ -478,19 +478,19 @@ drv({ part: 'p3', sub: 'Relaxed Recursive: 유도', short: 'Relaxed 유도', ste
   principle({ part: 'p3', sub: 'Relaxed Recursive: 접기와 LoRA', short: 'Relaxed 그림',
     title: '6층을 3층 × 2회로 접고 반복마다 LoRA를 붙이면\n**rank를 키울수록 원본 6층에** 가까워집니다', metric: 'few-shot 정확도',
     B: { h: '처음부터 학습한 축소 모델', fig: B2, v: 38.2, t: '38.2%' }, A: { h: 'Recursive: 사전학습 층으로 접음', fig: A2, v: 51.7, t: '51.7%' },
-    keep: '같은 파라미터 · 15B token · KD에서 초기화만 바꿨습니다(Recursive Gemma 1B, Stepwise)',
+    keep: '같은 파라미터 · 15B token, KD 없이 학습했습니다(Recursive Gemma 1B, Stepwise)',
     foot: foot('그림은 원문 Fig.2의 Average 초기화 예시(L = 6, B = 2): 원본 층 1 · 4가 공유 층 avg(1, 4) 하나로 묶임. 막대는 Recursive(Stepwise) 대 축소 모델이고 0에서 시작. LoRA를 더한 Relaxed Gemma rank 512는 원본 Gemma 2B(3T token)와 58.4% 대 58.6%. 비용: 저장 층 L/B, 반복마다 LoRA, FLOPs · KV는 L층 그대로.') });
 }
 {
-  const g = T(0, 20, 'few-shot 정확도 평균 (같은 파라미터 · token · KD)', { a: 'start', z: 18, b: 800, c: 'mute' })
+  const g = T(0, 20, 'few-shot 정확도 평균 (같은 파라미터 · 15B token, KD 없음)', { a: 'start', z: 18, b: 800, c: 'mute' })
     + hb(430, 48, 560, 44, 38.2, 0, 65, SUB, '축소 모델, 처음부터 (15B token)', '38.2%') + hb(430, 104, 560, 44, 51.7, 0, 65, BLUE, 'Recursive Gemma 1B, Stepwise (15B)', '51.7%')
     + T(0, 206, '사전학습 원본과 비교', { a: 'start', z: 18, b: 800, c: 'mute' })
     + hb(430, 230, 560, 44, 58.4, 0, 65, NEW, 'Relaxed Gemma, rank 512 (60B)', '58.4%') + hb(430, 286, 560, 44, 58.6, 0, 65, 'var(--soft2)', '원본 Gemma 2B (3T token)', '58.6%');
   evid({ part: 'p3', sub: 'Relaxed Recursive: 통념과 반례', short: 'Relaxed 통념',
     title: '통념: 파라미터 공유는 현대 LLM에서 성과가 제한적입니다\n→ Relaxed: **사전학습 모델을 접으면 51.7% 대 38.2%**입니다',
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: '같은 크기에서 사전학습 층으로 시작하면' }, svk(50, 84, 1040, 350, 1.04, g)
-      + src('통념(원문 §1): "its application to modern LLMs has yielded limited reported success". 축소 모델은 절반 크기를 같은 token · KD로 처음부터 학습', 470)),
-    nar: [['e', '통제 비교(같은 파라미터 · token · KD): Recursive Gemma 1B(Stepwise, 15B token)가 처음부터 학습한 축소 모델보다 few-shot 정확도 <b class="g">51.7% 대 38.2%</b>. Relaxed Gemma rank 512는 원본(3T token)과 58.4% 대 58.6%. 처리량 최대 2.66배는 oracle-exit 시뮬레이션'],
+      + src('통념(원문 §1): "its application to modern LLMs has yielded limited reported success". 축소 모델은 절반 크기를 같은 15B token으로 처음부터 학습(둘 다 KD 없음)', 470)),
+    nar: [['e', '통제 비교(같은 파라미터 · 15B token, KD 없음): Recursive Gemma 1B(Stepwise)가 처음부터 학습한 축소 모델보다 few-shot 정확도 <b class="g">51.7% 대 38.2%</b>. Relaxed Gemma rank 512는 원본(3T token)과 58.4% 대 58.6%. 처리량 최대 2.66배는 oracle-exit 시뮬레이션'],
       ['l', 'oracle-exit 가정이라 실제 배포는 "<b class="am">key-value cache computation for exited tokens</b>"를 풀어야 하고, batch 추론에서 "distinct LoRA modules"를 따로 계산해야 함. 7B 이상 확장은 과제. MoR이 깊이별 KV와 고정 깊이를 받음']],
     foot: foot(paper('Relaxed Recursive Transformers', 2024, '2410.20672') + ' §3.2 · §3.3, Fig.4 · 5c, §3.8, §6. 후속은 arXiv:2507.10524 §1. 막대는 0에서 시작.') });
 }
@@ -647,7 +647,7 @@ drv({ part: 'p4', sub: 'Parallel Loop Transformer: 유도', short: 'PLT 유도',
     [tex(String.raw`\text{loop} \ge 2:\ \text{1회차 KV 공유} + \text{G-SWA}:\ \ \tilde y = g \odot y_{\text{local}} + (1-g) \odot y_{\text{global}},\ \ w = 64`), 2, 100],
     [tex(String.raw`\text{KV}:\ O(Lnd) \to \class{g}{O\big(nd + (L-1)wd\big)},\qquad \text{compute는 그대로 } LC`), 3, 100]],
   z: 24, top: 84, cues: [],
-  nar: [['p', 'vanilla loop는 "per-token compute, wall-clock latency, and KV-cache size all <b class="am">scale linearly, O(L)</b>, with the number of loops"이고 "it mainly helps under equal-parameter comparisons". 비교 대상은 일반명사 "vanilla loop"이고 Ouro(이틀 차이 공개)는 인용하지 않음'],
+  nar: [['p', 'vanilla loop는 "per-token compute, wall-clock latency, and KV-cache size all <b class="am">scale linearly, O(L)</b>, with the number of loops"이고 "it mainly helps under equal-parameter comparisons". 비교 대상은 일반명사 "vanilla loop"이고 Ouro(하루 차이 공개)는 인용하지 않음'],
     ['i', 'decode는 memory-bound이므로 <b class="g">서로 다른 token의 서로 다른 loop를 한 forward에 겹치면</b> FLOPs는 같아도 지연이 거의 늘지 않고("the extra decoding latency is negligible"), 2회차부터 1회차 KV를 공유하고 작은 window만 두면 KV도 늘지 않음']],
   foot: foot(paper('Parallel Loop Transformer for Efficient Test-Time Computation Scaling', 2025, '2510.24824') + ' Abstract, §1, §2.1, §2.2 Alg.1 · 2 식 (2), Table 1. t: vanilla 1회 지연, C: 1회 compute, n: 문맥 길이, d: 차원.') });
 {

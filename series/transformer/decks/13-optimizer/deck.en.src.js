@@ -582,12 +582,12 @@ drv({ part: 'p4', sub: 'Moonlight: derivation', short: 'Moonlight derivation', s
   const SH = [['MLP', 1024, 4096], ['attention q', 1024, 1024], ['per-head KV', 512, 128]], rms = SH.map((q) => 1 / Math.sqrt(Math.max(q[1], q[2])));
   const rows = (k) => SH.map((q, i) => { const y = 56 + i * 76; return T(180, y + 24, q[0], { a: 'end', z: 18, b: 700 }) + dimsvg(300, y + 25, [String(q[1]), String(q[2])], 22, 'end')
     + (k ? hb(316, y, 400, 34, .2, 0, .25, NEW, '', '0.2') : hb(316, y, 400, 34, rms[i], 0, .25, SUB, '', rms[i].toFixed(4))); }).join('');
-  const B2 = lt(30, 'Muon: orthogonalized update RMS = 1 / √max(A, B)') + rows(0) + lt(300, 'dense MLP too small, KV heads too large', 'ink', 20) + lt(332, 'no decay, so weight RMS grows');
+  const B2 = lt(30, 'Muon: orthogonalized update RMS = 1 / √max(A, B)') + rows(0) + lt(300, 'dense MLP too small, KV heads too large', 'ink', 20) + lt(332, '2.812 is Baseline: all × 0.2 · √H, + decay');
   const A2 = lt(30, 'Moonlight: × 0.2 · √max(A, B)') + rows(1) + lt(300, 'all 0.2: reuse AdamW’s LR and decay', 'g', 20) + lt(332, '+ weight decay λW');
   principle({ part: 'p4', sub: 'Moonlight: update RMS by shape', short: 'Moonlight figure', labs: ['Before', 'After', 'Unchanged'],
     title: 'Orthogonalized update RMS is 1 / √max(A, B) and varies;\n**multiplying by 0.2 · √max(A, B) makes it 0.2**', metric: '800M val loss',
-    B: { h: 'Muon: RMS varies by shape', fig: B2, v: 2.812, t: '2.812' }, A: { h: 'Moonlight: RMS matched to AdamW', fig: A2, v: 2.789, t: '2.789' },
-    keep: 'Same 800M model and data; only the update RMS matching changes',
+    B: { h: 'Baseline: all × 0.2 · √H', fig: B2, v: 2.812, t: '2.812' }, A: { h: 'Moonlight: RMS matched to AdamW', fig: A2, v: 2.789, t: '2.789' },
+    keep: '800M (MLP [H, 4H]) at 4B tokens; only the scaling changes',
     foot: foot('Example shapes (hidden 1024). RMS = 1/√max(A, B): ' + tex(String.raw`1/\sqrt{4096} = 0.0156`) + ', ' + tex(String.raw`1/\sqrt{1024} = 0.0313`) + ', ' + tex(String.raw`1/\sqrt{512} = 0.0442`) + '. M0 (4×3) goes from √(3/12) = 0.5 to 0.2 with × 0.2√4. Bars: the paper’s 800M ablation; bars start at 0.') });
 }
 {

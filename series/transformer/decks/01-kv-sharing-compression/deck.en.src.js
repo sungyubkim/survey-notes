@@ -640,7 +640,7 @@ mapSlide(MAPCFG, 'p4', 4, 'The layer-axis branch stops stacking K · V per layer
     + Gs(2, AR(56, 380, 56, 16, NEW, 4) + T(80, 472, 'green: generated tokens pass both halves', { a: 'start', z: 18, b: 800, c: 'g' }));
   slides.push({ part: 'p4', sub: 'YOCO', title: 'Prefill ends in the lower half,\n**making it 71.8× faster at 1M context**', short: 'YOCO', steps: 2,
     cues: [cue('Example size', 'With ' + tex(String.raw`N = 128\text{K},\ L = 32`) + ', ' + tex(String.raw`L_s = 16,\ W = 4096`) + ', KV memory shrinks about 21×')],
-    foot: foot(paper('You Only Cache Once', 2024, '2405.05254') + ' v2, §4.2 Figure 3, App. G.1 Table 9, §4.4 Figure 6 · 8 · 9. prefill ' + tex(String.raw`O(LN^2D) \to O(LND)`) + '. The 21× in the notes ' + tex(String.raw`= 131{,}072 \cdot 32 / (131{,}072 + 16 \cdot 4096) = 21.3`) + ' (example configuration).'),
+    foot: foot(paper('You Only Cache Once', 2024, '2405.05254') + ' v2, §1, §4.2 Figure 4, §4.3 Table 4, App. G.1 Table 8, §4.4 Figure 7 · 8 · 9. prefill ' + tex(String.raw`O(LN^2D) \to O(LND)`) + '. The 21× in the notes ' + tex(String.raw`= 131{,}072 \cdot 32 / (131{,}072 + 16 \cdot 4096) = 21.3`) + ' (example configuration).'),
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, cls: 'gl', head: 'Which half do prefill and generated tokens each pass?' }, sv(130, 80, 920, 490, g))
       + NE('Controlled comparison (same data and settings, 160M–13B, 10B tokens): YOCO_gRet has lower validation loss than the Transformer (160M PPL 3.564 vs 3.530). At 3B on H100-80GB, vs a GQA · Flash-Decoding Transformer, 1M-context memory is 9.4× smaller and prefill 71.8× faster',
         'No limitations section. All upper-half layers read the same single KV, and it is weak with many needles (0.56 on 128K 8-needle)') });
@@ -675,7 +675,7 @@ mapSlide(MAPCFG, 'p5', 5, 'The sequence branch **merges tokens** before the cach
       + T(170, y + 24, p === 'CSA' ? 'N/4 entries + top-k' : p === 'HCA' ? 'N/128 entries, all read' : 'window 128', { a: 'start', z: 18, c: 'mute' }); }).join('');
   slides.push({ part: 'p5', sub: 'CSA/HCA', title: 'Alternating CSA and HCA layers\n**cut 1M-context KV to 10% of V3.2**', short: 'CSA/HCA',
     cues: [],
-    foot: foot(paper('DeepSeek-V4', 2026, '2606.19348') + '. KV ratio from the report’s Figure 1 caption (Pro). Flash 7% is from the survey file. MRCR: Figure 9. The first two layers use only SWA; above them the alternation continues up to layer 43 (Flash) · 61 (Pro).'),
+    foot: foot(paper('DeepSeek-V4', 2026, '2606.19348') + '. KV ratio from the report’s Figure 1 caption (Pro). Flash 7% is from the survey file. MRCR: Figure 9. The first two layers use only SWA (Flash) or HCA (Pro); above them CSA and HCA alternate up to layer 43 (Flash) · 61 (Pro). The figure shows Flash.'),
     body: eqCard(352, [['GQA', tex(String.raw`\text{total KV} = 2 \cdot G \cdot d_h \cdot L \cdot b \times N`)], ['CSA / HCA', tex(String.raw`\text{total KV} \approx c \cdot b \cdot L \times \class{g}{N/m}\ \ (m = 4\ \text{or}\ 128)`)]], .2, 1180)
       + cardS({ x: 120, y: 540, w: 690, h: 400, d: .3, cls: 'gl', head: 'What does each layer store?' }, svs(40, 84, 800, 330, .78, lay))
       + table(830, 540, [300, 130], R, 94, 20, (i, j) => j === 1 && i === 1, .45)

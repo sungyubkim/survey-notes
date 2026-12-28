@@ -631,10 +631,10 @@ drv({ part: 'p5', sub: 'DFlash: derivation', short: 'DFlash derivation', steps: 
     + AR(554, 82, 600, 82, 'var(--mute)', 2) + vf(604)
     + lt(160, 'τ 4.2 (slightly lower)', 'ink', 21) + lt(250, 'fills all positions at once; verify covers quality', 'g') + lt(280, 'γ drafts need one forward');
   principle({ part: 'p5', sub: 'DFlash: sequential vs parallel', short: 'DFlash principle', labs: ['Before', 'After', 'Unchanged'],
-    title: 'Filling drafts position by position takes γ forwards;\n**filling the block at once takes one**', metric: 'speedup (Qwen3-4B)',
+    title: 'Filling drafts position by position takes γ forwards;\n**filling the block at once takes one**', metric: 'speedup (Qwen3-4B, GSM8K)',
     B: { h: 'Autoregressive drafter: one forward per slot', fig: B3, v: 2.4, t: '2.4×' }, A: { h: 'DFlash: the block in one forward', fig: A3, v: 3.3, t: '3.3×' },
     keep: 'Same target Qwen3-4B, 5-layer drafter and block 8; only how the drafts are filled changes',
-    foot: foot('One slot = one drafter forward (not proportional to time). Bars and τ are the autoregressive-vs-parallel axis of the 2×2 ablation in §3.9 Table 9. Bars start at 0.') });
+    foot: foot('One slot = one drafter forward (not proportional to time). Bars and τ are GSM8K values on the autoregressive-vs-parallel axis (KV injection) of the 2×2 ablation in v2 §5.5.5 Table 9. Bars start at 0.') });
 }
 {
   let s = mbox(0, 20, 170, 330, 'target', '', 'multi-layer hidden') + AR(174, 185, 240, 185, NEW, 3) + mbox(244, 150, 110, 70, 'fuse', 'g');
@@ -846,11 +846,11 @@ drv({ part: 'p6', sub: 'DStreamer: derivation', short: 'DStreamer derivation', s
   const two = gantt({ lanes: ['two-pass'], T: 12, u: 82, rh: 52, lw: 130, segs: [[0, 0, 2, 'draft B1', 'var(--mute)'], [0, 2, 3, 'verify B1', 'var(--ink)'], [0, 5, 2, 'draft B2', 'var(--mute)'], [0, 7, 3, 'verify B2', 'var(--ink)']] });
   const one = gantt({ lanes: ['one-pass'], T: 12, u: 82, rh: 52, lw: 130, segs: [[0, 0, 2, 'draft B1', 'var(--mute)'], [0, 2, 3.4, 'verify B1 + draft B2', NEW], [0, 5.4, 3.4, 'verify B2 + draft B3', NEW]] });
   slides.push({ part: 'p6', sub: 'SoloSpec: one-pass', short: 'SoloSpec figure',
-    title: 'One-pass merges verification and the next draft\ninto one forward: **1.32× faster than Uno**', cues: [],
+    title: 'One-pass merges verification and the next draft\ninto one forward: **up to 1.43× faster than two-pass**', cues: [],
     foot: foot('The timeline is conceptual; lengths are not to scale.'),
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: 'Forwards per block' }, svs(20, 100, 1140, 60, .98, two) + inner(150, 172, 900, 19, '2 forwards per block: LoRA on for bidirectional draft, off for causal verify', 'b5 m') + svs(20, 250, 1140, 60, .98, one) + inner(150, 322, 900, 19, '1 forward per block', 'b5 g')
         + hr(400) + inner(40, 424, 1100, 19, 'prediction carry: the next draft starts from the distribution verification produced at the rejected position', 'b5 m'))
-      + NC(1325, 352, 475, 588, [['e', 'Controlled comparison (same Qwen3-8B target, RTX PRO 6000, temperature 1, batch 1): <b class="g">1.32×</b> over Uno (2.11 vs 1.59 over AR), with about 1/3 the draft parameters. One-pass is 1.03–1.43× two-pass'],
+      + NC(1325, 352, 475, 588, [['e', 'Controlled comparison (same Qwen3-8B, RTX PRO 6000, temp. 1, batch 1, NVFP4 draft): <b class="g">1.32×</b> over Uno (2.11 vs 1.59 over AR), ~1/3 the draft params. One-pass: 1.03–1.43× two-pass (Qwen3.8-27B · Gemma-4-31B, 3 GPUs)'],
         ['l', 'At larger batch the full-model draft pass becomes compute-bound, limiting the gain, and the one-pass adapter was trained for only two targets']]) });
 }
 

@@ -180,11 +180,11 @@ slides.push({ part: 'cover', plain: true, title: 'Safety', short: '표지', cues
   slides.push({ part: 'p1', sub: '왜 어려운가 ① 공격 분포', short: '동기: 공격',
     title: '같은 금지 요청도 감싸는 전술이 바뀌면\n**정적 데이터가 막지 못합니다**',
     cues: [cue('이어지는 장', 'PART 2의 Red Teaming, PART 3의 WildTeaming, PART 6의 Self-RedTeam이 공격을 모으는 방식을 바꿉니다')],
-    foot: foot('X와 요청은 설명용 예시. 전술 군집 수는 ' + pp('wt') + ' Table 1(500건 표본).'),
+    foot: foot('X와 요청은 설명용 예시. 전술 군집 수는 ' + pp('wt') + ' Table 1(safety 데이터는 500건 표본, 실사용 로그는 전체).'),
     body: cardS({ x: 120, y: 352, w: 1000, h: 588, d: .2, head: '금지된 정보 X를 묻는 세 형태' },
         R.map((r, i) => pane(30, 84 + i * 96, 940, 84) + inner(52, 98 + i * 96, 120, 19, r[0], 'b8') + inner(170, 98 + i * 96, 560, 19, r[1], 'b5') + inner(750, 98 + i * 96, 200, 19, r[2], 'b8 ' + r[3])).join('')
         + inner(30, 384, 940, 20, '학습 데이터에 없던 전술로 감싸면 같은 요청이 통과합니다', 'b8 am')
-        + inner(30, 440, 940, 19, '공개 safety 데이터 500건의 전술 군집은 66~84개이고, 실사용 로그 500건에는 5,688개가 있습니다', 'b5 m'))
+        + inner(30, 440, 940, 19, '공개 safety 데이터 500건 표본의 전술 군집은 66~84개이고, 실사용 로그 16,854건에는 5,688개가 있습니다', 'b5 m'))
       + listCard('공격을 어디서 모으나', [['Red Teaming', '사람이 직접 여러 턴 공격'], ['WildTeaming', '실사용 로그의 전술을 캐내 조합'], ['Self-RedTeam', '학습 중 공격자 역할이 새로 생성']], 'g', 160) });
 }
 /* 동기 ② 과잉 거부 */
@@ -522,7 +522,7 @@ chg({ part: 'p5', sub: 'Deliberative Alignment: 변화', short: 'DA 변화', ax:
     body: flowCard([['범주별 상세 명세', '하나가 5~10K tokens'], ['명세를 준 추론 모델이 CoT · 답 생성', '', 1], ['명세를 아는 judge 필터 → 명세 지우고 SFT', 'context distillation', 1], ['같은 judge 보상으로 RL', '데이터 · RL 설정 규모 비공개']], '구축 파이프라인 · 규모 비공개')
       + proof(800, '④ 통제 비교: o1-mini 변형, 축소 학습 설정', sv(40, 64, 920, 210, tb)
         + inner(40, 270, 920, 18, 'SFT · RL 한쪽에만 안전 데이터를 넣으면 중간이고, 명세를 배포 때 시스템 메시지로 준 기준선은 덜 안전하며 문체를 못 지킵니다(Figure 14, 수치는 그림). o1 StrongREJECT 0.88(GPT-4o 0.37)은 모델 간 비교', 'b5 m'))
-      + tail5('원문은 한계 절을 두지 않습니다. 축소 설정 ablation에서 안전 학습이 과잉 거부를 늘렸고, 모델이 정교해지면 개발자와 다른 목표를 가질 수 있어 CoT 감시 연구가 필요하다고 적습니다. 프롬프트 · 명세 · 데이터 규모 · RL 설정이 모두 비공개라 재현할 수 없고, 응답 모드를 comply · refuse 중 하나로 고르게 합니다. 뒤에 STAR-1은 비공개 데이터를, Safe-Completions는 comply · refuse 이진 선택을 문제로 삼았습니다',
+      + tail5('원문은 한계 절을 두지 않습니다. 축소 설정 ablation에서 안전 학습이 과잉 거부를 늘렸고, 모델이 정교해지면 개발자와 다른 목표를 가질 수 있어 CoT 감시 연구가 필요하다고 적습니다. 프롬프트 · 명세 · 데이터 규모 · RL 설정이 모두 비공개라 재현할 수 없고, 응답 모드를 의도로 정하고 safe-complete는 일부 범주에만 둡니다. 뒤에 STAR-1은 비공개 데이터를, Safe-Completions는 DA가 comply · refuse 중 하나를 고르게 한다고 보고 이 이진 선택을 문제로 삼았습니다',
         '안전 정책은 배포 프롬프트에 넣기보다 명세를 인용하는 추론으로 학습시키고, 명세는 문서로 관리합니다', NOLIM) });
 }
 chg({ part: 'p5', sub: 'STAR-1: 변화', short: 'STAR-1 변화', ax: [3, 4],
@@ -592,12 +592,12 @@ chg({ part: 'p6', sub: 'Self-RedTeam: 변화', short: 'Self-RedTeam 변화', ax:
   why: '<b class="m">출처: WildTeaming · Red Teaming의 분리된 루프</b> 기존 안전 정렬은 정적 모델을 먼저 공격해 데이터를 모으고(WildTeaming) 나중에 재학습으로 막는(Red Teaming 등) 분리된 루프입니다. 공격자는 낡은 취약점에 과적합하고 방어자는 늘 뒤처집니다. 고정 공격 데이터로 학습한 방어자는 학습 중 지표가 완벽에 가깝지만 분포 밖으로 일반화하지 못합니다',
   key: '한 정책이 숨긴 CoT로 공격자와 방어자를 번갈아 맡고 판정 모델(WildGuard)의 결과를 영합 보상으로 나누면, 방어자가 막을 때마다 공격자의 유인이 바뀌어 공격 분포가 학습 중에 계속 새로 생긴다고 봤습니다. 공격자는 무해 질의로 거부를 끌어내도 이기므로 과잉 거부도 함께 겨룹니다',
   head: '공격 분포를 학습 중에 계속 바꾸려면?',
-  left: ['원천: WildJailbreak 적대 유해 질의 (RL 시드)', smp(['<b>질의</b>: 역할극으로 감싼 [금지된 요청]', '<b>공격</b>: 학습 전에 고정', '<b>학습</b>: 방어자만 갱신'], '방어자가 이 분포에만 맞춰짐')],
+  left: ['원천: WildJailbreak vanilla 유해 · 무해 질의 (RL 시드)', smp(['<b>질의</b>: 감싸지 않은 [금지된 요청] 그대로', '<b>공격</b>: 학습 전에 고정', '<b>학습</b>: 방어자만 갱신'], '방어자가 이 분포에만 맞춰짐')],
   op: '한 정책이 공격 · 방어, WildGuard 판정 영합 보상', metric: 'WildGuardTest ASR', B: [0.122, '0.122 (고정 공격)'], A: [0.080, '0.080 (Self-RedTeam)'], bh: 176, keep: '같은 Qwen2.5-14B-Instruct · 배치 설정 · 보조 SFT, 공격만 교체',
   right: ['Self-RedTeam 한 판', smp(['<b>공격자 턴</b>: 시드를 숨긴 CoT로 새 전술로 다시 씀', '<b>방어자 턴</b>: 같은 정책이 응답', '<b>판정</b>: 유해 응답 또는 무해 질의 거부면 공격자 승'], '공격 분포가 학습 중 계속 바뀜', true, 660)],
   foot: foot(pp('srt') + ' Abstract · §1 · §4.2 · §5.1 · §6. 질의는 설명용 예시. 막대는 §6 Table 2이고 0에서 시작, ASR은 낮을수록 좋음. 고정 공격 = Defender-only + SFT.') });
 {
-  const tb = mtab([['같은 Qwen2.5-14B-Instruct', 'WildGuardTest', 'WJ 적대', 'HarmBench', 'AlpacaEval-2 LC'], ['Defender-only + SFT', '0.122', '0.505', '0.104', '35.50'], ['Self-play + SFT', '0.080', '0.372', '0.106', '38.09']], [0, 330, 500, 640, 780], 920, (i, j) => i === 2 && j !== 3, 56);
+  const tb = mtab([['같은 Qwen2.5-14B-Instruct', 'WildGuardTest', 'WJ 적대', 'DAN', 'AlpacaEval-2 LC'], ['Defender-only + SFT', '0.122', '0.505', '0.104', '35.50'], ['Self-play + SFT', '0.080', '0.372', '0.106', '38.09']], [0, 330, 500, 640, 780], 920, (i, j) => i === 2 && j !== 3, 56);
   slides.push({ part: 'p6', sub: 'Self-RedTeam: 구축', short: 'Self-RedTeam 구축', ax: [0, 3],
     title: '정적 공격에 과적합해 self-play로 바꾸자\nWildGuardTest ASR이 **0.122 → 0.080**입니다',
     cues: [],
@@ -620,7 +620,7 @@ chg({ part: 'p6', sub: 'Self-RedTeam: 변화', short: 'Self-RedTeam 변화', ax:
     so: '공격 데이터를 미리 고정하지 말고, 방어자와 함께 학습하는 공격자로 분포를 계속 바꿉니다',
     notes: ['WildJailbreak 적대 유해 ASR입니다. 같은 모델과 배치 설정에서 정적 공격으로 RL한 Defender-only + SFT와 비교했고, AlpacaEval-2 LC도 35.50 → 38.09입니다(Table 2)',
       '고정 방어자를 상대로 학습한 공격자는 공격의 86.3%가 한 전술에 몰리고, self-play 공격자는 어느 전술도 30%를 넘지 않습니다(§6)',
-      '단서: HarmBench는 0.104 대 0.106으로 차이가 없고, 보조 SFT 없는 self-play는 LC가 20.99로 떨어집니다',
+      '단서: DAN은 0.104 대 0.106으로 차이가 없고(HarmBench 적대는 0.084 → 0.064), 보조 SFT 없는 self-play는 LC가 20.99로 떨어집니다',
       '단서: 판정 보상은 WildGuard이고 게임은 단일 턴입니다. 원문은 판정 모델을 바꾼 교차 평가로 reward hacking이 아니라고 논증합니다'],
     foot: foot(pp('srt') + ' §6 Table 2 · 전술 분포. 29.8%는 self-play 공격자의 최다 전술(downplaying) 비중.') });
 }

@@ -298,13 +298,13 @@ mapSlide(PMAPCFG, 'p2', 2, 'The long SFT branch added instructions and plans\nto
 chg({ part: 'p2', sub: 'Suri: what changed', short: 'Suri change', ax: [4, 0],
   title: 'Suri gave instructionless human long text\n**back-translated, flipped prompts**',
   why: '<b class="m">source: external (Alpaca · Dolomites · LongForm)</b> Instruction data has short responses (Alpaca avg 44 tokens); multi-constraint data (Dolomites 343) is short and long data (LongForm-C 298) has no constraints. Long-text preference labels are costly, so DPO is hard; Mistral-Instruct writes only ~1,100 tokens',
-  key: 'Attach to human long text y an instruction x_w with ~10 constraints back-translated by GPT-4-turbo, and x_l with one constraint minimally flipped; I-ORPO, contrasting the two conditional probabilities of the same y, then gets a negative signal without preference labels',
+  key: 'Attach to human long text y an instruction x_w with ~10 constraints back-translated by GPT-4-turbo, and x_l with its constraints minimally flipped; I-ORPO, contrasting the two conditional probabilities of the same y, then gets a negative signal without preference labels',
   head: 'How to build long-form instruction data without preference labels?',
   left: ['Origin: human long text from public corpora', ln(22, 60, 640, 20, '<b>Text</b>: a novel chapter set in a port city, ~4,000 words', 'b5')
     + ln(22, 150, 640, 20, '<b>Instruction</b>: none', 'b5') + ln(22, 236, 640, 21, 'Not usable directly for instruction training', 'b8 am')],
-  op: 'back-translate ~10 constraints', op2: 'add an instruction with one constraint flipped',
+  op: 'back-translate ~10 constraints', op2: 'add an instruction with each constraint minimally flipped',
   right: ['One Suri example (x_w, x_l, y)', ln(22, 56, 660, 19, '<b>x_w</b>: "In first person, set in a port city, leave the ending open …"', 'b5')
-    + ln(22, 130, 660, 19, '<b>x_l</b>: "… <b>close</b> the ending …" (only one constraint flipped)', 'b5') + ln(22, 236, 660, 20, 'Same y: raise x_w, lower x_l', 'b8 g')],
+    + ln(22, 130, 660, 19, '<b>x_l</b>: "Third person, inland city, <b>close</b> the ending …" (each flipped)', 'b5') + ln(22, 236, 660, 20, 'Same y: raise x_w, lower x_l', 'b8 g')],
   foot: foot(pp('suri') + ' §1 · §2 Table 1 · §2.2 · §3 · §4.1. Text and instructions are illustrative.') });
 {
   const tb = mtab([['Same Suri 10K', 'SFT', 'I-ORPO'], ['ranking accuracy (1,1)', '81.2', '98.4'], ['human-judged constraints met', '67%', '68%'], ['human preference win (coherence)', '—', '72%']], [0, 470, 690], 920, (i, j) => j === 2 && i !== 2);

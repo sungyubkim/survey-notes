@@ -531,7 +531,7 @@ chg({ part: 'p4', sub: 'Big-Math: 변화', short: 'BM 변화', ax: [1],
     key: '난도는 학습할 모델 기준으로 재야 하고, 엄격한 필터와 품질 관리가 학습을 크게 가속합니다',
     head: '난도를 문제 고유 값이 아니라 학생별 값으로 적으면?',
     left: ['DeepScaleR 혼합의 문제', ln(22, 60, 640, 21, '<b>문제</b> · <b>답</b>: AIME · AMC · Omni-MATH · STILL', 'b5') + ln(22, 116, 640, 21, '작은 모델에서 잘 통한 고정 세트', 'b5') + ln(22, 190, 640, 21, '1.5B에게도 32B에게도 같은 문제', 'b8 am')],
-    op: '학생별 16회 rollout 점수로 0/16 · 16/16 제외', op2: '점수가 높을수록 그 학생에게 쉬움',
+    op: '학생별 16회 rollout 점수로 0/16 · 16/16 제외', op2: '값이 클수록 그 학생에게 어려움(16 = 전부 오답)',
     right: ['Skywork-OR1-RL-Data 샘플', ln(22, 60, 660, 21, '<b>문제</b> · <b>답</b>', 'b5')
       + ST.map((s, i) => ln(22, 124 + i * 70, 200, 21, s[0], 'b7') + '<div class="abs" style="left:230px;top:' + (116 + i * 70) + 'px;width:120px;height:52px;border-radius:8px;background:' + (s[3] ? 'var(--gs)' : 'var(--soft)') + ';border:2px solid ' + (s[3] ? 'var(--g)' : 'var(--soft2)') + '"></div>'
         + ln(230, 126 + i * 70, 120, 22, '<div style="text-align:center">' + s[1] + '</div>', s[3] ? 'b8 g' : 'b8 m') + ln(380, 124 + i * 70, 280, 21, s[2], s[3] ? 'b8 g' : 'b7 am')).join('')],
@@ -649,7 +649,7 @@ chg({ part: 'p4', sub: 'Composition-RL: 변화', short: 'CR 변화', ax: [2], st
 /* 남은 문제 */
 {
   const waffle = Array.from({ length: 59 }, (v, i) => { const x = (i % 15) * 44, y = Math.floor(i / 15) * 44, bad = i < 52; return B(x, y, 36, 36, bad ? SUB : NEW, bad ? 'var(--soft)' : 'var(--gs)', 5); }).join('')
-    + B(0, 200, 24, 20, SUB, 'var(--soft)', 4) + T(34, 217, '잘못된 제거 52', { a: 'start', z: 19, b: 800, c: 'amber' }) + B(220, 200, 24, 20, NEW, 'var(--gs)', 4) + T(254, 217, '맞는 제거 7', { a: 'start', z: 19, b: 700, c: 'g' });
+    + B(0, 200, 24, 20, SUB, 'var(--soft)', 4) + T(34, 217, '잘못된 제거 52', { a: 'start', z: 19, b: 800, c: 'amber' }) + B(220, 200, 24, 20, NEW, 'var(--gs)', 4) + T(254, 217, '나머지 7 (맞는 제거 5 · 보류 2)', { a: 'start', z: 19, b: 700, c: 'g' });
   slides.push({ part: 'p5', sub: '남은 문제 ① 원천과 오염', short: '남은 문제: 오염',
     title: '공개 RLVR 세트는 같은 원천에서 누출을 나눠 갖고,\n오염 제거는 **멀쩡한 문제도 지웁니다**',
     cues: [],

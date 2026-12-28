@@ -719,18 +719,18 @@ drv({ part: 'p4', sub: 'FP16 RL: derivation', short: 'FP16 RL derivation', steps
   principle({ part: 'p4', sub: 'FP16 RL: grids on one interval', short: 'FP16 RL figure', labs: ['Before', 'After', 'Unchanged'],
     title: 'On [0.5, 1) BF16 has 128 values and FP16 has 1,024,\nso **FP16 rounding error is 1/8 of BF16**', metric: 'sequence mismatch KL',
     B: { h: 'BF16: both sampler and learner', fig: B3, v: 7.64, t: '7.64' }, A: { h: 'FP16: both engines in FP16', fig: A3, v: .32, t: '0.32' },
-    keep: 'Same R1-Distill-1.5B, 1,460 MATH problems and RL algorithm; only both engines’ format changes',
+    keep: 'R1-Distill-1.5B on AMC · AIME responses, offline before RL; only both engines’ format changes (§3.5 Fig. 2)',
     foot: foot('Zoomed to [0.70, 0.75]. Spacing on [0.5, 1): BF16 ' + tex(String.raw`2^{-8} = 0.0039`) + ', FP16 ' + tex(String.raw`2^{-11} = 0.00049`) + '. Bars: the paper’s sequence mismatch KL (lower is better); bars start at 0.') });
 }
 {
   const g = T(0, 20, 'R1-Distill-1.5B, 1,460 MATH problems: peak training accuracy (VeRL)', { a: 'start', z: 18, b: 800, c: 'mute' })
     + [['BF16 GRPO', 73, SUB, '73%, then collapse'], ['BF16 token-TIS', 82, SUB, '82%, then collapse'], ['BF16 seq-MIS', 95, 'var(--soft2)', '95%'], ['FP16', 99, NEW, '99%']].map((r, i) => hb(260, 40 + i * 54, 640, 38, r[1], 0, 100, r[2], r[0], r[3])).join('')
-    + T(0, 290, 'sequence mismatch KL', { a: 'start', z: 18, b: 800, c: 'mute' }) + hb(260, 310, 640, 36, 7.64, 0, 8, SUB, 'BF16', '7.64') + hb(260, 356, 640, 36, .32, 0, 8, NEW, 'FP16', '0.32');
+    + T(0, 290, 'sequence mismatch KL (offline before RL, AMC · AIME)', { a: 'start', z: 18, b: 800, c: 'mute' }) + hb(260, 310, 640, 36, 7.64, 0, 8, SUB, 'BF16', '7.64') + hb(260, 356, 640, 36, .32, 0, 8, NEW, 'FP16', '0.32');
   evid({ part: 'p4', sub: 'FP16 RL: belief and counterexample', short: 'FP16 RL belief',
     title: 'Belief: BF16 is standard; fix mismatch with algorithms\n→ Paper: **FP16 at 99% beats BF16 + correction’s best 95%**',
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: 'Same model and data, changing only precision and correction' }, sv(60, 80, 1060, 420, g)
       + src('Belief (paper §3.3, §6.1): "BF16 quickly became the de-facto standard", "this default deserves careful rethinking for RL fine-tuning". Bars start at 0', 506)),
-    nar: [['e', 'Controlled comparison (R1-Distill-1.5B, 1,460 MATH problems, VeRL · Oat): BF16 GRPO collapses after peaks of 73% · 84%, BF16 token-TIS after 82% · 88%, BF16 seq-MIS does not collapse but peaks at 95% · AIME24 34%, FP16 reaches <b class="g">99% · 39%</b>. Sequence mismatch KL: BF16 7.64, FP16 0.32'],
+    nar: [['e', 'Controlled comparison (R1-Distill-1.5B, 1,460 MATH problems, VeRL · Oat): BF16 GRPO collapses after peaks of 73% · 84%, BF16 token-TIS after 82% · 88%, BF16 seq-MIS does not collapse but peaks at 95% · AIME24 34%, FP16 (PG-Seq-IS) reaches <b class="g">99% · 39%</b>. Offline sequence mismatch KL before RL (AMC · AIME): BF16 7.64, FP16 0.32'],
       ['l', '"we are not claiming FP16 is a universally optimal choice. The pursuit of efficiency may lead developer to even lower precisions like FP8. Furthermore, using FP16 for extremely large models might present engineering challenges related to its limited range". Score Centering notes FP16 "does not eliminate it entirely"']],
     foot: foot(paper('Defeating the Training-Inference Mismatch via FP16', 2025, '2510.26788') + ' §3.5 Fig.2, §4.1 Fig.3, §6.1. First number VeRL, second Oat. Follow-up: arXiv:2609.20807 §2.1.') });
 }

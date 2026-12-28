@@ -203,7 +203,7 @@ const MAP_NOTES = {
   0: [[2, 'PART 2 Norm 위치', '덧셈 뒤 Norm을 입구 · 출구로'], [3, 'PART 3 Norm 종류', 'Norm 함수의 통계 줄이기'], [4, 'PART 4 초기화·스케일', 'branch 계수, skip 계수'],
     [5, 'PART 5 stream 넓히기', '읽기 · 섞기 · 쓰기 학습'], [6, 'PART 6 깊이 방향 검색', '이전 층 가중합, 첫 층 V']],
   2: [['Pre-LN 분석', ['post', 'pre'], '덧셈 뒤 LN을 branch 입구로'], ['Gemma 2 · Peri-LN', ['out'], 'branch 출구에 Norm 추가'], ['OLMo 2', ['pre', 'out'], '입구 Norm 없이 출구 Norm만']],
-  3: [['RMSNorm', ['fn'], '평균 빼기 · bias 제거'], ['DyT', ['fn'], 'γ·tanh(αx) + β로 통계 제거']],
+  3: [['RMSNorm', ['fn'], '평균 빼기 제거'], ['DyT', ['fn'], 'γ·tanh(αx) + β로 통계 제거']],
   4: [['ReZero', ['coef'], '0으로 시작하는 스칼라 α'], ['LayerScale', ['coef'], '채널별 diag(λ), 작은 ε'], ['DeepNorm', ['skip'], 'skip α > 1, 초기화 β < 1']],
   5: [['Hyper-Connections', ['read', 'mix', 'coef'], 'n stream 읽기·섞기·쓰기 학습'], ['mHC', ['mix'], '섞기를 doubly stochastic으로'], ['DeepSeek-V4', ['mix'], '1.6T에 n = 4, Sinkhorn 20회'],
     ['Gated Residuals', ['read', 'mix', 'coef'], '섞기 제거, 원소별 읽기 gate']],
@@ -284,7 +284,7 @@ slides.push({ part: 'cover', plain: true, title: 'Residual / Normalization', sho
   const tag = (id, c, yr, src, lim, dx, w) => { const x = X[c] + (dx || 0), y = Y[yr], ww = w || W; N[id] = { x, y, w: ww }; return B(x, y, ww, H, 'var(--mute)', 'none', 10, true) + T(x + ww / 2, y + 17, src, { z: 14.5, b: 800, c: 'mute' }) + T(x + ww / 2, y + 34, lim, { z: 13.5, b: 600, c: 'mute' }); };
   let s = R.filter((r) => r.indexOf("'") < 0).map((r) => T(0, Y[r] + 28, r, { a: 'start', z: 16, b: 700, c: 'mute' })).join('');
   s += [['PO', 0, '2016~17', 'Post-LN', '2017 · LN(h + F(h))', 'po'], ['PR', 0, '2019~20', 'Pre-LN 분석', '2020 · h + F(LN(h))', 'po'], ['PE', 0, '2024', 'Gemma 2 · Peri-LN', '2024 · 2025 · 입출구 Norm', 'po'], ['OL', 0, '2025', 'OLMo 2', '2025 · 출구 Norm만', 'po'],
-    ['LN', 1, '2016~17', 'LayerNorm', '2016 · 평균·분산', 'ty'], ['RM', 1, '2019~20', 'RMSNorm', '2019 · 평균·bias 제거', 'ty'], ['DY', 1, '2025', 'DyT', '2025 · γ·tanh(αx) + β', 'ty'],
+    ['LN', 1, '2016~17', 'LayerNorm', '2016 · 평균·분산', 'ty'], ['RM', 1, '2019~20', 'RMSNorm', '2019 · 평균 제거', 'ty'], ['DY', 1, '2025', 'DyT', '2025 · γ·tanh(αx) + β', 'ty'],
     ['RZ', 2, '2019~20', 'ReZero', '2020 · 0 초기화 스칼라 α', 'co'], ['LS', 2, '2021', 'LayerScale', '2021 · 채널별 diag(λ)', 'co'], ['DN', 2, '2022', 'DeepNorm', '2022 · skip α > 1, 초기화 β < 1', 'co'],
     ['HC', 3, '2024', 'Hyper-Connections', '2024 · n stream + 학습 행렬', 'st'], ['MH', 3, '2025', 'mHC', '2025 · 섞기 행렬 doubly stochastic', 'st'], ['V4', 3, '2026', 'DeepSeek-V4', '2026 · 1.6T', 'st'], ['GR', 3, "2026'", 'Gated Residuals', '2026 · Qwen3.8-Next', 'st'],
     ['DF', 4, '2024', 'DenseFormer', '2024 · 이전 층 정적 가중 평균', 'de'], ['VR', 4, "2024'", 'Value Residual', '2024 · 첫 층 V를 모든 층에', 'de'], ['AR', 4, '2026', 'Attention Residuals', '2026 · depth softmax', 'de'], ['K3', 4, "2026'", 'Kimi K3', '2026 · 2.78T', 'de']].map((a) => node.apply(null, a)).join('');
@@ -443,7 +443,7 @@ drv({ part: 'p3', sub: 'RMSNorm: 유도', short: 'RMSNorm 유도', steps: 2,
   head: 'LayerNorm의 두 통계 중 평균을 버리면?',
   rows: [[tex(String.raw`\mathrm{LN}(x) = \gamma \odot \frac{x - \mu}{\sigma} + \beta,\qquad \mu = \tfrac1d \textstyle\sum_i x_i,\ \ \sigma = \sqrt{\tfrac1d \sum_i (x_i - \mu)^2}`), 0, 120],
     [tex(String.raw`\mathrm{RMSNorm}(x) = \gamma \odot \frac{x}{\class{g}{\mathrm{RMS}(x)}},\qquad \mathrm{RMS}(x) = \sqrt{\tfrac1d \textstyle\sum_i x_i^2}`), 1, 120],
-    [tex(String.raw`\mu = 0\ \Rightarrow\ \mathrm{RMS}(x) = \sigma\qquad \underbrace{\text{평균이 0이면 두 식이 같음}}_{\text{bias } \beta \text{ 도 없앰}}`), 2, 130]],
+    [tex(String.raw`\mu = 0\ \Rightarrow\ \mathrm{RMS}(x) = \sigma\qquad \underbrace{\text{평균이 0이면 두 식이 같음}}_{\text{원문은 bias 유지}}`), 2, 130]],
   z: 26, top: 90, cues: [],
   nar: [['p', 'LayerNorm은 step 수로는 빨리 수렴하지만 step당 계산이 늘어 이득을 깎음. GRU RNNSearch에서 baseline loss 7.0일 때 LayerNorm은 같은 step으로 5.4, <b class="am">같은 시간으로는 5.9</b>. 원문은 망이 크고 깊을수록 이 비용이 커진다고 씀'],
     ['i', 'LayerNorm의 성공은 re-centering이 아니라 <b class="g">re-scaling 불변성</b> 덕분이라는 가설. 평균 빼기는 hidden · gradient의 분산을 줄이지 않으므로 버리고 RMS로만 나눠도 re-scaling 불변성은 남음']],
@@ -745,7 +745,7 @@ drv({ part: 'p5', sub: 'mHC: 유도', short: 'mHC 유도', steps: 3,
     cues: [],
     foot: foot(paper('DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence', 2026, '2606.19348') + '. I/O 원소 수는 mHC 원문의 fused kernel 수치(n = 4 대입: ' + tex(String.raw`(3n+1)C = 13C`) + ' → ' + tex(String.raw`(n+1)C = 5C`) + ', ' + tex(String.raw`3nC = 12C`) + ' → ' + tex(String.raw`nC = 4C`) + ').'),
     body: table(120, 352, [250, 180, 180], R, 62, 20, (i, j) => i === 1 && j === 1, .2)
-      + cardS({ x: 120, y: 640, w: 650, h: 300, d: .35, head: '오버헤드를 1F1B 단계의 6.7%로' }, [['fused kernel', 'H 계산과 RMSNorm, 섞기와 쓰기를 한 kernel로'], ['재계산', '층 사이 hidden만 저장하고 나머지는 다시 계산']].map((r, i) => inner(30, 90 + i * 90, 170, 21, r[0], 'b8 g') + inner(200, 90 + i * 90, 420, 20, r[1], 'b5')).join(''))
+      + cardS({ x: 120, y: 640, w: 650, h: 300, d: .35, head: '오버헤드를 1F1B 단계의 6.7%로' }, [['fused kernel', 'H 계산과 RMSNorm, 섞기와 쓰기를 한 kernel로'], ['재계산', '층 사이 hidden 대부분 · Norm 입력은 재계산, 무거운 연산은 저장']].map((r, i) => inner(30, 90 + i * 90, 170, 21, r[0], 'b8 g') + inner(200, 90 + i * 90, 420, 20, r[1], 'b5')).join(''))
       + cardS({ x: 795, y: 352, w: 505, h: 588, d: .5, head: 'fused kernel의 HBM 원소 수' }, sv(30, 100, 450, 460,
         hbar(0, 20, 80, 300, '읽기', 1, '13C', 'var(--soft2)') + hbar(0, 76, 80, 300, '', 5 / 13, '5C', NEW, 1)
         + hbar(0, 170, 80, 300, '쓰기', 1, '12C', 'var(--soft2)') + hbar(0, 226, 80, 300, '', 4 / 12, '4C', NEW, 1)
@@ -754,7 +754,7 @@ drv({ part: 'p5', sub: 'mHC: 유도', short: 'mHC 유도', steps: 3,
       + NC(1325, 352, 475, 588, [['p', 'HC는 깊이 쌓을수록 수치 불안정이 심해짐'],
         ['i', 'mHC의 doubly stochastic 제약으로 깊은 스택에서도 신호가 커지지 않게 함'],
         ['e', '<b class="g">통제 비교 없음</b>(mHC on/off, HC 대비, Sinkhorn 횟수 비교를 싣지 않음). headline: Pro · Flash에 n = 4, 20회를 적용하고 오버헤드를 1F1B 단계의 6.7%로 구현(mHC 원문 27B와 같은 값)'],
-        ['l', '저자도 안정화 기법의 원리 이해가 부족하다고 밝힘']]) });
+        ['l', 'mHC가 activation 메모리와 pipeline 통신량을 늘림']]) });
 }
 drv({ part: 'p5', sub: 'Gated Residuals: 유도', short: 'GR 유도', steps: 3,
   title: '섞기 행렬을 한 번 더 읽는 비용 때문에 Gated Residuals는\n**섞기를 지우고 읽기를 원소별 gate로** 바꿉니다',
@@ -829,7 +829,7 @@ drv({ part: 'p6', sub: 'DenseFormer: 유도', short: 'DenseFormer 유도', steps
   evid({ part: 'p6', sub: 'DenseFormer: 근거', short: 'DenseFormer 근거',
     title: '48블록 DenseFormer는 perplexity 17.84로\n**72블록 Transformer(17.82)와 같은 수준**입니다',
     head: 'OpenWebText2 perplexity (낮을수록 좋음)', fig: sv(60, 110, 1060, 360, g),
-    nar: [['e', '통제 비교(OpenWebText2, 40k step · 약 17B token, 3 seed 평균): 48블록 · 378M Transformer 18.61, skip에 학습 gain만 둔 경우 18.45, DenseFormer 1×1 <b class="g">17.84</b>, 72블록 · 548M Transformer 17.82. 같은 학습 시간(약 8시간)에서는 18.33 대 4×5 DenseFormer 17.87'],
+    nar: [['e', '통제 비교(OpenWebText2, 40k step · 약 4.1B token, 3 seed 평균): 48블록 · 378M Transformer 18.61, skip에 학습 gain만 둔 경우 18.45, DenseFormer 1×1 <b class="g">17.84</b>, 72블록 · 548M Transformer 17.82. 같은 학습 시간(약 8시간)에서는 18.33 대 4×5 DenseFormer 17.87'],
       ['l', '1×1 DWA는 추론 처리량이 5.94 → 4.65 BPS로 떨어지고, 계산 한계로 큰 규모 실험을 못 함. Value Residual은 hidden 혼합이 attention 분포를 해칠 수 있다고, AttnRes는 이런 교차 층 접근이 대규모로 키우기 어렵다고 지적']],
     foot: foot(paper('DenseFormer', 2024, '2402.02622') + ' §4 Table 1 · Table 3. 막대는 17에서 시작.') });
 }
@@ -866,7 +866,7 @@ drv({ part: 'p6', sub: 'Value Residual: 유도', short: 'Value Residual 유도',
     title: '통념: hidden residual이면 초기 정보가 깊은 층까지 간다\n→ VR: **hidden이 아니라 value에 섞어야** loss가 줄어듭니다',
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: '82M · 8층에서 첫 층 정보를 섞는 자리만 바꾼 validation loss' }, sv(60, 100, 1060, 270, g)
       + hr(400) + inner(40, 420, 1100, 18, '통념(원문 §1): "One common answer is that residual connections of hidden states ensure access to initial information throughout the network. However, …"', 'b5 m')),
-    nar: [['e', '통제 비교(82M · 8층, SlimPajama 약 20B token, residual만 바꿈, Table 4): vanilla 2.739, hidden residual 2.781, <b class="g">value residual 2.705</b>. 잔차를 둘 자리만 바꾸면(Table 6) value 2.712, query 2.742, key 2.746, attention 출력 2.757. headline: 같은 loss에 파라미터 16.11%, 데이터 20.3%를 덜 씀(82M~468M)'],
+    nar: [['e', '통제 비교(82M · 8층, SlimPajama 약 20B token, residual만 바꿈, Table 4): vanilla 2.739, hidden residual 2.781, <b class="g">value residual 2.705</b>. 잔차를 둘 자리만 바꾸면(Table 6) value 2.712, query 2.742, key 2.746, softmax 뒤 attention 행렬 2.757. headline: 같은 loss에 파라미터 16.11%, 데이터 20.3%를 덜 씀(82M~468M)'],
       ['l', '학습 가능한 λ는 최적이 아니라 상대 최적에 머물고, 더 큰 모델로 검증하지 못했으며 seed 분산은 보고하지 않음']],
     foot: foot(paper('Value Residual Learning', 2024, '2410.17897') + ' Table 4 · 6, Abstract. hidden residual: ' + tex(String.raw`0.5H_0 + 0.5H_n`) + ', value residual: ' + tex(String.raw`0.5V_1 + 0.5V_n`) + '. 막대는 2.68에서 시작.') });
 }
@@ -916,7 +916,7 @@ drv({ part: 'p6', sub: 'Attention Residuals: 유도', short: 'AttnRes 유도', s
   slides.push({ part: 'p6', sub: 'Kimi K3: Block AttnRes', short: 'Block AttnRes',
     title: '93층의 이전 출력을 모두 보관하기 어려워 Kimi K3는\n**Block AttnRes로 94개를 9개로** 줄입니다',
     cues: [cue('읽는 법', '블록 안 층은 끝난 블록의 합들과 현재 블록의 부분합을 함께 봅니다')],
-    foot: foot(paper('Kimi K3: Open Frontier Intelligence', 2026, '2607.24653') + '. 블록 식은 AttnRes 원문 식 (10).'),
+    foot: foot(paper('Kimi K3: Open Frontier Intelligence', 2026, '2607.24653') + '. 블록 식은 K3 원문 식 (10)(AttnRes 원문 식 (5) · (6)).'),
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: '93층을 12층 블록으로 묶으면 토큰마다 무엇을 보관하나?' }, svk(30, 150, 1560, 460, .72, s))
       + NC(1325, 352, 475, 588, [['p', 'Kimi K3는 층을 61개에서 93개로 늘리며 깊은 망에서 앞 층 정보를 잃지 않아야 했음. Full AttnRes는 메모리가 ' + tex(String.raw`O(Ld)`) + '이고, pipeline 학습에서 모든 층 출력을 stage 사이에 유지 · 전송해야 함'],
         ['i', '층을 약 8개 블록으로 묶어 블록 합만 key · value로 두면 메모리와 통신이 ' + tex(String.raw`O(Nd)`) + '로 줄고, AttnRes 원문은 <b class="g">N ≈ 8이면 이득 대부분이 남는다</b>고 보고']]) });
@@ -959,7 +959,7 @@ drv({ part: 'p6', sub: 'Attention Residuals: 유도', short: 'AttnRes 유도', s
 }
 {
   const R = [['방법', '추가 파라미터', '보관하는 activation', '계산·메모리 접근'],
-    ['RMSNorm', 'β 제거', '—', '평균 reduction 제거'],
+    ['RMSNorm', 'LN과 같음', '—', '평균 reduction 제거'],
     ['DyT', 'α 스칼라 1개', '—', '원소별, reduction 없음'],
     ['HC (n = 4)', '0.03%', '+26.1% (n배 stream)', 'FLOPs +0.2%'],
     ['mHC (V4)', 'H 투영', 'n배 stream, 재계산', '1F1B 단계의 6.7%'],

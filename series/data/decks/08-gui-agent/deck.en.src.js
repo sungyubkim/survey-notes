@@ -407,9 +407,9 @@ chg({ part: 'p3', sub: 'OpenCUA: what changed', short: 'OpenCUA change', ax: [2,
   op: 'human demos on 3 OSes + L3 → L2 → L1 CoT', metric: 'OSWorld, same 7B', B: [11.5, '11.5 (Aguvis CoT)'], A: [15.3, '15.3'], keep: 'same Qwen2-VL-7B · same traces (Win · Mac 14K + Ubuntu 3K)', labs: ['Before', 'After', 'Changed', 'Held fixed'], labs5: ['① Where it was stuck', '② Key insight'],
   right: ['One AgentNet step', ln(22, 56, 660, 18, '<b>L3 observe</b>: screen dark, Save button unchanged', 'b5') + ln(22, 104, 660, 18, '<b>L2 think</b>: last click only applied; must save', 'b5')
     + ln(22, 152, 660, 18, '<b>L1 act</b>: click(240, 162)', 'b5') + ln(22, 210, 660, 19, 'state awareness and reflection before acting', 'b8 g')],
-  foot: foot(pp('cua') + ' Abstract · §1 · §3 · §3.1. L3 observation · L2 reflection and planning · L1 action is the hierarchy in the paper’s §3.1. Contents are illustrative. Bars: same values as the build slide (L2 only 13.1). Bars start at 0.') });
+  foot: foot(pp('cua') + ' Abstract · §1 · §3 · §3.1. L3 observation · L2 reflection and planning · L1 action is the hierarchy in the paper’s §3.1. Contents are illustrative. Bars: same values as the build slide. Bars start at 0.') });
 {
-  const bars = vbars([['Aguvis-style CoT', 11.5, 'var(--soft2)', '11.5'], ['L2 only', 13.1, 'var(--soft2)', '13.1'], ['reflective long CoT', 15.3, NEW, '15.3', 'g']], 8, 18, 80, 280, 180, 200);
+  const bars = vbars([['Aguvis-style CoT', 11.5, 'var(--soft2)', '11.5'], ['reflective long CoT', 15.3, NEW, '15.3', 'g']], 8, 18, 80, 280, 180, 200);
   slides.push({ part: 'p3', sub: 'OpenCUA: build', short: 'OpenCUA build', ax: [2, 4],
     title: 'Actions alone gave 4.4%, so reflective CoT was added;\nsame setup: **11.5 rose to 15.3**',
     cues: [],
@@ -470,7 +470,7 @@ chg({ part: 'p3', sub: 'UI-TARS-2: what changed', short: 'UI-TARS-2 change', ax:
 mapSlide(PMAPCFG, 'p4', 4, 'The human-free branch replaced\n**task sources and trajectory making** without people', 'Synth map');
 chg({ part: 'p4', sub: 'AgentTrek: what changed', short: 'AgentTrek change', ax: [1, 2, 3], bh: 170,
   title: 'AgentTrek replaced human-labeled trajectories\nwith **replays of web tutorials**',
-  why: 'Trajectories with goals, observations, reasoning and grounded actions barely exist online, and existing methods rely on costly human labels that do not scale (external). Late-2024 training trajectory sets hold 80–2,482 items, none with intermediate reasoning',
+  why: 'Trajectories with goals, observations, reasoning and grounded actions barely exist online, and existing methods rely on costly human labels that do not scale (external). Sets the paper compares hold 80–2,482 trajectories; only ScreenAgent (203) has intermediate reasoning',
   key: 'Web tutorials already hold step-by-step instructions, so turning them into task specs for a VLM agent to follow on the real web was seen to yield far more successful trajectories than giving only a goal',
   head: 'How to get trajectories at scale without human labels?',
   left: ['Source: human-labeled web trajectories', ln(22, 60, 640, 20, '<b>Scale</b>: RUSS 80 · WebLINX 969 · GUIAct 2,482', 'b5') + ln(22, 108, 640, 20, '<b>Collection</b>: people write and perform tasks', 'b5')
@@ -633,7 +633,7 @@ chg({ part: 'p5', sub: 'CUA-Gym: what changed', short: 'CUA-Gym change', ax: [3,
 {
   const COL = ['Human demos', 'Model-traj SFT', 'Verifiable tasks', 'online RL'];
   const M = [['OpenCUA-72B', [1, 1, 0, 0], '45.0 V'], ['UI-TARS-2', [1, 1, 1, 1], '47.5'], ['EvoCUA-32B', [0, 1, 1, 0], '56.7 V'], ['ScaleCUA (THUDM)', [0, 0, 1, 1], '68.7'],
-    ['Qwen-CUA', [0, 1, 1, 1], '86.2 V'], ['CUA-Master', [0, 1, 1, 1], '80.2 V'], ['NorthCUA-Pro', [0, 1, 1, 1], '88.6 V']];
+    ['Qwen-CUA', [1, 1, 1, 1], '86.2 V'], ['CUA-Master', [0, 1, 1, 1], '80.2 V'], ['NorthCUA-Pro', [0, 1, 1, 1], '88.6 V']];
   const cx = (j) => 270 + j * 160;
   let g = COL.map((s, j) => T(cx(j) + 70, 24, s, { z: 17, b: 700, c: 'mute' })).join('') + T(cx(4) + 50, 24, 'OSWorld', { z: 17, b: 700, c: 'mute' });
   g += M.map((m, i) => { const y = 40 + i * 58;

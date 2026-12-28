@@ -531,7 +531,7 @@ chg({ part: 'p4', sub: 'Big-Math: change', short: 'BM change', ax: [1],
     key: 'Difficulty must be measured against the model being trained, and strict filtering and quality control speed training up greatly',
     head: 'What if difficulty is recorded per student, not per problem?',
     left: ['A problem from the DeepScaleR mix', ln(22, 60, 640, 21, '<b>Problem</b> · <b>Answer</b>: AIME · AMC · Omni-MATH · STILL', 'b5') + ln(22, 116, 640, 21, 'a fixed set that worked well on small models', 'b5') + ln(22, 190, 640, 21, 'the same problem for both 1.5B and 32B', 'b8 am')],
-    op: 'drop 0/16 and 16/16 by each student’s 16-rollout score', op2: 'higher score = easier for that student',
+    op: 'drop 0/16 and 16/16 by each student’s 16-rollout score', op2: 'higher value = harder for that student (16 = all wrong)',
     right: ['Skywork-OR1-RL-Data sample', ln(22, 60, 660, 21, '<b>Problem</b> · <b>Answer</b>', 'b5')
       + ST.map((s, i) => ln(22, 124 + i * 70, 200, 21, s[0], 'b7') + '<div class="abs" style="left:230px;top:' + (116 + i * 70) + 'px;width:120px;height:52px;border-radius:8px;background:' + (s[3] ? 'var(--gs)' : 'var(--soft)') + ';border:2px solid ' + (s[3] ? 'var(--g)' : 'var(--soft2)') + '"></div>'
         + ln(230, 126 + i * 70, 120, 22, '<div style="text-align:center">' + s[1] + '</div>', s[3] ? 'b8 g' : 'b8 m') + ln(380, 124 + i * 70, 280, 21, s[2], s[3] ? 'b8 g' : 'b7 am')).join('')],
@@ -649,7 +649,7 @@ chg({ part: 'p4', sub: 'Composition-RL: change', short: 'CR change', ax: [2], st
 /* 남은 문제 */
 {
   const waffle = Array.from({ length: 59 }, (v, i) => { const x = (i % 15) * 44, y = Math.floor(i / 15) * 44, bad = i < 52; return B(x, y, 36, 36, bad ? SUB : NEW, bad ? 'var(--soft)' : 'var(--gs)', 5); }).join('')
-    + B(0, 200, 24, 20, SUB, 'var(--soft)', 4) + T(34, 217, 'wrong 52', { a: 'start', z: 19, b: 800, c: 'amber' }) + B(220, 200, 24, 20, NEW, 'var(--gs)', 4) + T(254, 217, 'correct 7', { a: 'start', z: 19, b: 700, c: 'g' });
+    + B(0, 200, 24, 20, SUB, 'var(--soft)', 4) + T(34, 217, 'wrong 52', { a: 'start', z: 19, b: 800, c: 'amber' }) + B(220, 200, 24, 20, NEW, 'var(--gs)', 4) + T(254, 217, 'other 7 (5 correct · 2 unresolved)', { a: 'start', z: 19, b: 700, c: 'g' });
   slides.push({ part: 'p5', sub: 'Open problems ① sources and contamination', short: 'Open: contamination',
     title: 'Public RLVR sets share leaks from the same sources,\nand decontamination **also deletes valid problems**',
     cues: [],

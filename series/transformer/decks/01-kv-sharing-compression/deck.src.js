@@ -640,7 +640,7 @@ mapSlide(MAPCFG, 'p4', 4, 'layer 축 갈래는 layer마다 K · V를 쌓지 않�
     + Gs(2, AR(56, 380, 56, 16, NEW, 4) + T(80, 472, '초록: 생성 토큰은 두 단을 모두 지남', { a: 'start', z: 18, b: 800, c: 'g' }));
   slides.push({ part: 'p4', sub: 'YOCO', title: 'prefill이 아래 단에서 끝나\n**1M 문맥에서 71.8배 빨라졌습니다**', short: 'YOCO', steps: 2,
     cues: [cue('예시 크기', tex(String.raw`N = 128\text{K},\ L = 32`) + ', ' + tex(String.raw`L_s = 16,\ W = 4096`) + '이면 KV 메모리가 약 21배 줄어듭니다')],
-    foot: foot(paper('You Only Cache Once', 2024, '2405.05254') + ' v2, §4.2 Figure 3, App. G.1 Table 9, §4.4 Figure 6 · 8 · 9. prefill ' + tex(String.raw`O(LN^2D) \to O(LND)`) + '. 해설의 21배 ' + tex(String.raw`= 131{,}072 \cdot 32 / (131{,}072 + 16 \cdot 4096) = 21.3`) + '(예시 구성).'),
+    foot: foot(paper('You Only Cache Once', 2024, '2405.05254') + ' v2, §1, §4.2 Figure 4, §4.3 Table 4, App. G.1 Table 8, §4.4 Figure 7 · 8 · 9. prefill ' + tex(String.raw`O(LN^2D) \to O(LND)`) + '. 해설의 21배 ' + tex(String.raw`= 131{,}072 \cdot 32 / (131{,}072 + 16 \cdot 4096) = 21.3`) + '(예시 구성).'),
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, cls: 'gl', head: 'prefill과 생성 토큰은 각각 어느 단을 지나나?' }, sv(130, 80, 920, 490, g))
       + NE('통제 비교(같은 데이터 · 설정, 160M~13B, 10B 토큰): YOCO_gRet의 validation loss가 Transformer보다 낮습니다(160M PPL 3.564 대 3.530). 3B, H100-80GB에서 GQA · Flash-Decoding Transformer 대비 1M 문맥 메모리 9.4배 적고 prefill 71.8배 빠릅니다',
         '한계 절이 없습니다. 위 단 모든 layer가 같은 KV 한 벌을 읽고, 128K 8-needle에서 0.56으로 needle이 많을 때 약합니다') });
@@ -675,7 +675,7 @@ mapSlide(MAPCFG, 'p5', 5, '시퀀스 축 갈래는 cache 앞에서 **토큰을 �
       + T(170, y + 24, p === 'CSA' ? 'N/4 엔트리 + top-k' : p === 'HCA' ? 'N/128 엔트리, 전부 읽음' : '창 128', { a: 'start', z: 18, c: 'mute' }); }).join('');
   slides.push({ part: 'p5', sub: 'CSA/HCA', title: 'CSA와 HCA를 번갈아 쌓아\n**1M 문맥 KV를 V3.2의 10%로** 줄였습니다', short: 'CSA/HCA',
     cues: [],
-    foot: foot(paper('DeepSeek-V4', 2026, '2606.19348') + '. KV 비율은 보고서 Figure 1 설명의 값(Pro). Flash 7%는 조사 파일 기준. MRCR: Figure 9. 앞 두 층은 SWA만 쓰고, 그 위로 Flash 43층 · Pro 61층까지 교대가 이어집니다.'),
+    foot: foot(paper('DeepSeek-V4', 2026, '2606.19348') + '. KV 비율은 보고서 Figure 1 설명의 값(Pro). Flash 7%는 조사 파일 기준. MRCR: Figure 9. 앞 두 층은 Flash가 SWA만, Pro가 HCA를 쓰고, 그 위로 Flash 43층 · Pro 61층까지 CSA와 HCA가 교대합니다. 그림은 Flash 구성.'),
     body: eqCard(352, [['GQA', tex(String.raw`\text{전체 KV} = 2 \cdot G \cdot d_h \cdot L \cdot b \times N`)], ['CSA / HCA', tex(String.raw`\text{전체 KV} \approx c \cdot b \cdot L \times \class{g}{N/m}\ \ (m = 4\ \text{또는}\ 128)`)]], .2, 1180)
       + cardS({ x: 120, y: 540, w: 690, h: 400, d: .3, cls: 'gl', head: 'layer마다 무엇을 저장하나?' }, svs(40, 84, 800, 330, .78, lay))
       + table(830, 540, [300, 130], R, 94, 20, (i, j) => j === 1 && i === 1, .45)

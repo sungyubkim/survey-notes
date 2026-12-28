@@ -808,7 +808,7 @@ drv({ part: 'p7', sub: 'DeltaNet: WY 표현', short: 'DeltaNet WY', steps: 3,
     ['범용 경로의 격차', 'FlexAttention은 Hopper에서 FA3 처리량의 약 60%(처음 발표 때 약 80%)', 'Blackwell FA4 경로는 block을 256 × 128 단위로만 건너뜁니다']];
   slides.push({ part: 'p8', sub: '한계와 다음 계보', title: '세대마다 다시 짜는 kernel, 근사의 학습 영향,\n**범용 경로의 성능 격차가** 숙제로 남습니다', short: '한계',
     cues: [],
-    foot: foot('범용 경로 카드의 두 값은 FlexAttention 논문이 아니라 ' + ref('PyTorch 블로그 "FlexAttention + FlashAttention-4: Fast and Flexible"', 'https://pytorch.org/blog/flexattention-flashattention-4-fast-and-flexible/') + '(2026-03-04)의 값.'),
+    foot: foot('범용 경로 카드의 두 값은 FlexAttention 논문이 아니라 ' + ref('PyTorch 블로그 "FlexAttention + FlashAttention-4: Fast and Flexible"', 'https://pytorch.org/blog/flexattention-flashattention-4-fast-and-flexible/') + '(2026-03-05)의 값.'),
     body: C.map((c, i) => cardS({ x: 120 + i * 570, y: 352, w: 540, h: 420, d: .2 + i * .12, cls: i === 0 ? 'gl' : '', head: c[0] },
       inner(34, 90, 470, 23, c[1], 'b7') + '<div class="abs" style="left:34px;right:34px;top:236px;border-top:1.5px solid var(--line)"></div>' + inner(34, 258, 470, 21, c[2], 'b5 m'))).join('')
       + cardS({ x: 120, y: 796, w: 1680, h: 144, d: .6, head: '다음으로' }, inner(40, 76, 1600, 23, '같은 decode 대역폭 문제를 token을 여러 개 미리 써서 푸는 <b class="g">speculative decoding</b>은 별도 계보 deck에서 다룹니다', 'b5')) });

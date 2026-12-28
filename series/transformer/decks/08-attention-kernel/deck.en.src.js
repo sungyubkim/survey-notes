@@ -808,7 +808,7 @@ drv({ part: 'p7', sub: 'DeltaNet: WY representation', short: 'DeltaNet WY', step
     ['Gap of the general path', 'FlexAttention reaches about 60% of FA3 throughput on Hopper (about 80% at first release)', 'The Blackwell FA4 path skips blocks only in 256 × 128 units']];
   slides.push({ part: 'p8', sub: 'Limits and the next lineage', title: 'Rewrites per generation, approximation’s training impact\nand **the general path’s performance gap** remain open', short: 'Limits',
     cues: [],
-    foot: foot('The two values in the general-path card come not from the FlexAttention paper but from ' + ref('PyTorch blog "FlexAttention + FlashAttention-4: Fast and Flexible"', 'https://pytorch.org/blog/flexattention-flashattention-4-fast-and-flexible/') + ' (2026-03-04).'),
+    foot: foot('The two values in the general-path card come not from the FlexAttention paper but from ' + ref('PyTorch blog "FlexAttention + FlashAttention-4: Fast and Flexible"', 'https://pytorch.org/blog/flexattention-flashattention-4-fast-and-flexible/') + ' (2026-03-05).'),
     body: C.map((c, i) => cardS({ x: 120 + i * 570, y: 352, w: 540, h: 420, d: .2 + i * .12, cls: i === 0 ? 'gl' : '', head: c[0] },
       inner(34, 90, 470, 23, c[1], 'b7') + '<div class="abs" style="left:34px;right:34px;top:236px;border-top:1.5px solid var(--line)"></div>' + inner(34, 258, 470, 21, c[2], 'b5 m'))).join('')
       + cardS({ x: 120, y: 796, w: 1680, h: 144, d: .6, head: 'Next' }, inner(40, 76, 1600, 23, '<b class="g">Speculative decoding</b>, which drafts several tokens to attack the same decode bandwidth problem, has its own lineage deck', 'b5')) });

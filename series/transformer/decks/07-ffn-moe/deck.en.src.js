@@ -503,9 +503,9 @@ drv({ part: 'p3', sub: 'Switch: derivation', short: 'Switch derivation', steps: 
   const q = panel(0, 'quality, neg. log perp. (higher is better)', 1, -1.60, -1.54, (v) => v.toFixed(3), (a, b) => a > b), t = panel(560, 'hours to reach −1.50 (shorter is better)', 3, 0, 90, (v) => v.toFixed(1), (a, b) => a < b);
   evid({ part: 'p3', sub: 'Switch: belief and counterexample', short: 'Switch counterexample',
     title: 'Belief: training a router needs k > 1 experts\n→ Switch: **at CF ≤ 1.25, top-1 wins on quality and time**',
-    body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: '128 experts with FLOPs matched, only top-2 vs top-1 changed' }, sv(40, 80, 1100, 400, q + t)
+    body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: '128 experts on the same 32 TPUv3 cores: top-2 vs top-1' }, sv(40, 80, 1100, 400, q + t)
       + src('Belief (paper §2.1): “Shazeer et al. (2017) conjectured that routing to k > 1 experts was necessary …”. The 2017 paper has no such sentence; it is a conjecture as Switch restates it. Quality bars start at −1.60', 486)),
-    nar: [['e', 'Controlled comparison: 128 experts, FLOPs matched to T5-Base, 32 TPUv3 cores, C4, 100k steps. Neg. log perp. of top-2 / Switch: CF 1.0 −1.572 / <b class="g">−1.561</b>, CF 1.25 −1.559 / −1.553, CF 2.0 −1.547 / −1.554 (top-2 ahead). Headline: up to 7× faster pre-training than T5-Base on the same compute'],
+    nar: [['e', 'Controlled comparison: 128 experts, 32 TPUv3 cores, C4, 100k steps. Only Switch is FLOP-matched to T5-Base (top-2 uses more FLOPs). Neg. log perp. of top-2 / Switch: CF 1.0 −1.572 / <b class="g">−1.561</b>, CF 1.25 −1.559 / −1.553, CF 2.0 −1.547 / −1.554 (top-2 ahead). Headline: up to 7× faster pre-training than T5-Base on the same compute'],
       ['l', 'The stabilization tricks were not enough for Switch-XXL (“this remains unsolved”), which did not finish 1M steps. The 1.6T Switch-C scores below the smaller Switch-XXL on SQuAD (87.7 vs 89.6). ST-MoE reverses the top-1 advice again at larger scale']],
     foot: foot(paper('Switch Transformers', 2021, '2101.03961') + ' §2.3 Table 1, §5.6, §8. ST-MoE’s re-reversal is arXiv:2202.08906 §5.2 Table 8.') });
 }
@@ -852,7 +852,7 @@ drv({ part: 'p6', sub: 'LatentMoE: derivation', short: 'LatentMoE derivation', s
     + hb(200, y + 30, 720, 34, r[1], 0, 70, SUB, 'baseline', r[1].toFixed(2)) + hb(200, y + 70, 720, 34, r[2], 0, 70, NEW, 'LatentMoE', r[2].toFixed(2)); }).join('');
   evid({ part: 'p6', sub: 'LatentMoE: evidence', short: 'LatentMoE evidence',
     title: 'In a 95B MoE with active and total parameters matched,\nα = 4 latent **raises MMLU-Pro from 29.26 to 34.91**',
-    body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: 'Compared with a granular MoE at the same hyperparameters, 300B tokens' }, sv(60, 84, 1060, 380, g) + src('Bars start at 0. The baseline is a granular MoE with the DeepSeek-V2-lite structure', 470)),
+    body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: 'Compared with a granular MoE at the same hyperparameters, 300B tokens' }, sv(60, 84, 1060, 380, g) + src('Bars start at 0. The baseline is the 95BT-8BA granular MoE (6 of 128 experts + 2 shared)', 470)),
     nar: [['e', 'Controlled comparison (same hyperparameters, α = 4, ℓ = 1024, 300B tokens): baseline (8.47B active / 94.4B total) vs LatentMoE (8.44B / 94.8B): MMLU-Pro 29.26 → <b class="g">34.91</b>, MMLU 58.95 → 62.23, Code 40.33 → 41.50. Also in a hybrid Mamba-Attention 73B on 1T tokens: MMLU-Pro 48.30 → 52.87'],
       ['l', 'Quality holds only for α ≤ 4, and compressing without adding experts drops it sharply. At high concurrency throughput is up to 6% lower (small latent GEMMs). Experiments go up to 95B. Kimi K3 takes up feeding the fluctuating-scale u straight into W↑ as the problem at 896 experts']],
     foot: foot(paper('LatentMoE', 2026, '2601.18089') + ' §4 Table 2, §4.2 Table 3 · 4, §4.1, §4.3 Table 5.') });

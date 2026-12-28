@@ -719,18 +719,18 @@ drv({ part: 'p4', sub: 'FP16 RL: 유도', short: 'FP16 RL 유도', steps: 2,
   principle({ part: 'p4', sub: 'FP16 RL: 같은 구간의 격자', short: 'FP16 RL 그림',
     title: '[0.5, 1) 구간에 BF16은 값 128개, FP16은 1,024개를 두어\n**FP16의 반올림 오차가 BF16의 1/8**입니다', metric: 'sequence mismatch KL',
     B: { h: 'BF16: sampler와 learner 모두', fig: B3, v: 7.64, t: '7.64' }, A: { h: 'FP16: 두 엔진 모두 FP16', fig: A3, v: .32, t: '0.32' },
-    keep: 'R1-Distill-1.5B · MATH 1,460문항 · 같은 RL 알고리즘에서 두 엔진의 형식만 바꿨습니다',
+    keep: 'R1-Distill-1.5B · AMC · AIME 응답 · RL 전 offline 분석에서 두 엔진의 형식만 바꿨습니다(§3.5 Fig. 2)',
     foot: foot('그림은 [0.70, 0.75]만 확대. [0.5, 1)의 간격: BF16 ' + tex(String.raw`2^{-8} = 0.0039`) + ', FP16 ' + tex(String.raw`2^{-11} = 0.00049`) + '. 막대는 원문의 sequence mismatch KL(작을수록 좋음)이고 0에서 시작.') });
 }
 {
   const g = T(0, 20, 'R1-Distill-1.5B, MATH 1,460문항: 학습 정확도 최고점 (VeRL)', { a: 'start', z: 18, b: 800, c: 'mute' })
     + [['BF16 GRPO', 73, SUB, '73% 뒤 붕괴'], ['BF16 token-TIS', 82, SUB, '82% 뒤 붕괴'], ['BF16 seq-MIS', 95, 'var(--soft2)', '95%'], ['FP16', 99, NEW, '99%']].map((r, i) => hb(260, 40 + i * 54, 640, 38, r[1], 0, 100, r[2], r[0], r[3])).join('')
-    + T(0, 290, 'sequence mismatch KL', { a: 'start', z: 18, b: 800, c: 'mute' }) + hb(260, 310, 640, 36, 7.64, 0, 8, SUB, 'BF16', '7.64') + hb(260, 356, 640, 36, .32, 0, 8, NEW, 'FP16', '0.32');
+    + T(0, 290, 'sequence mismatch KL (RL 전 offline 분석, AMC · AIME)', { a: 'start', z: 18, b: 800, c: 'mute' }) + hb(260, 310, 640, 36, 7.64, 0, 8, SUB, 'BF16', '7.64') + hb(260, 356, 640, 36, .32, 0, 8, NEW, 'FP16', '0.32');
   evid({ part: 'p4', sub: 'FP16 RL: 통념과 반례', short: 'FP16 RL 통념',
     title: '통념: BF16이 표준이고 mismatch는 알고리즘으로 고칩니다\n→ FP16 RL: **FP16 99%가 BF16 + 보정 최고 95%를** 앞섭니다',
     body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: '같은 모델 · 같은 데이터에서 정밀도와 보정만 바꾸면' }, sv(60, 80, 1060, 420, g)
       + src('통념(원문 §3.3, §6.1): "BF16 quickly became the de-facto standard", "this default deserves careful rethinking for RL fine-tuning". 막대는 0에서 시작', 506)),
-    nar: [['e', '통제 비교(R1-Distill-1.5B, MATH 1,460문항, VeRL · Oat): BF16 GRPO는 정점 73% · 84%에서 붕괴, BF16 token-TIS는 82% · 88%에서 붕괴, BF16 seq-MIS는 붕괴하지 않지만 최대 95% · AIME24 34%, FP16은 <b class="g">99% · 39%</b>. sequence mismatch KL은 BF16 7.64, FP16 0.32'],
+    nar: [['e', '통제 비교(R1-Distill-1.5B, MATH 1,460문항, VeRL · Oat): BF16 GRPO는 정점 73% · 84%에서 붕괴, BF16 token-TIS는 82% · 88%에서 붕괴, BF16 seq-MIS는 붕괴하지 않지만 최대 95% · AIME24 34%, FP16(PG-Seq-IS)은 <b class="g">99% · 39%</b>. RL 전 offline 분석(AMC · AIME)의 sequence mismatch KL은 BF16 7.64, FP16 0.32'],
       ['l', '"we are not claiming FP16 is a universally optimal choice. The pursuit of efficiency may lead developer to even lower precisions like FP8. Furthermore, using FP16 for extremely large models might present engineering challenges related to its limited range". Score Centering이 FP16도 mismatch를 "does not eliminate it entirely"라고 받음']],
     foot: foot(paper('Defeating the Training-Inference Mismatch via FP16', 2025, '2510.26788') + ' §3.5 Fig.2, §4.1 Fig.3, §6.1. 앞 숫자 VeRL, 뒤 숫자 Oat. 후속은 arXiv:2609.20807 §2.1.') });
 }

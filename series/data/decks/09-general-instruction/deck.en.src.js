@@ -494,7 +494,7 @@ chg({ part: 'p4', sub: 'SmolTalk: what changed', short: 'SmolTalk change', ax: [
 chg({ part: 'p4', sub: 'Infinity Instruct: what changed', short: 'Infinity change', ax: [2, 1],
   title: 'Infinity Instruct replaced random open-data mixing\nwith **labeled selection + evolution**',
   why: '<b class="bl">source: external</b> Open instruction data clusters in narrow areas like math · code, and random mixing can even hurt. Mistral-7B on OpenHermes, the best open data, still trails GPT-3.5 (MATH 18.2 vs 28.0). The bar to beat was MAGPIE-Pro',
-  key: 'Label 100M+ candidates by skill to pick foundational instructions, evolve rare-label · multi-skill · high-loss seeds with weakness diagnosis into chat instructions, and train in two stages (foundation → chat) so both skills rise',
+  key: 'Pick foundational instructions from 100M+ candidates by source · rule filters and DSIR, label 9M chat instructions by skill, evolve rare-label · multi-skill · high-loss seeds with weakness diagnosis into chat instructions, and train in two stages (foundation → chat) so both skills rise',
   head: 'How to select and grow open data?',
   left: ['Source: a pool of open datasets', ln(22, 60, 640, 20, 'OpenHermes · math · code data simply concatenated', 'b5') + say(22, 112, 640, 'U', 'Solve x² − 5x + 6 = 0', 'b5')
     + ln(22, 236, 640, 21, 'Mixed without labels; areas skewed', 'b8 am')],
@@ -509,7 +509,7 @@ chg({ part: 'p4', sub: 'Infinity Instruct: what changed', short: 'Infinity chang
     title: 'Selecting and evolving past narrow open data\nbeat **MAGPIE-Pro 28.0 with 34.0**',
     cues: [],
     foot: foot(pp('ii') + ' §2.3 · §2.4 · §3.2 Table 5 · §3.3 Fig. 4 · §4 Table 8 · Appendix D Table 6 · Appendix E. Table 3 gives the same 8B as 33.9, so Table 5 is followed.'),
-    body: flowCard([['100M+ candidates', ''], ['Qwen1.5-72B skill labels → foundation 7.4M', '26 level-1 · ~15K level-2 labels', 1], ['1.2M seeds via Qwen1.5-7B', 'rare labels · multi-skill · high loss'], ['Evol-Instruct + GPT-4 weakness diagnosis', '1.5M chat instr. · BGE 0.3 decontam.', 1]])
+    body: flowCard([['100M+ candidates → filters · DSIR', 'foundation 6.2M + 1.2M seeds = 7.4M'], ['Qwen1.5-72B skill labels (9M chat instr.)', '26 level-1 · ~15K level-2 labels', 1], ['1.2M seeds via Qwen1.5-7B', 'rare labels · multi-skill · high loss'], ['Evol-Instruct + GPT-4 weakness diagnosis', '1.5M chat instr. · BGE 0.3 decontam.', 1]])
       + proof(800, '④ Controlled comparison: Llama3.1-8B · AlpacaEval', sv(40, 64, 920, 240, bars)
         + inner(40, 312, 920, 18, 'Volumes differ. Stage ablation (Mistral-7B, early): chat only 23.8 · mixed one stage 22.3 · two stages 25.5', 'b5 m')
         + inner(40, 346, 920, 18, 'Scaling curve: more reward-ranked data keeps raising math (Qwen2.5-1.5B · figure only)', 'b5 m'))

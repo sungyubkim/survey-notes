@@ -265,7 +265,7 @@ slides.push({ part: 'cover', plain: true, title: 'Long Context', short: 'Cover',
     + L(230, 80, 270, 80, 'stroke:var(--mute);stroke-width:2.5;stroke-dasharray:8 6') + T(280, 86, 'dashed: partial link · material', { a: 'start', z: 16, b: 600, c: 'mute' });
   slides.push({ part: 'p1', sub: 'Lineage map', title: 'Long-context data grew in five branches,\nand **the RL branch began on its own**', short: 'Lineage map',
     cues: [cue('How to read', 'Labels are the remaining limits of earlier data; "source: external" means the problem did not come from earlier data. Dashed lines cite without taking the earlier limit as the problem (partial link) or borrow only the frame (material)'),
-      cue('Missing arrows', 'No citation goes from the SFT · preference branches to the RL branch. Context synthesis → LongZero and LoongRL → QwenLong-L1.5 also lack citations, so they are not drawn')],
+      cue('Missing arrows', 'The only citation from the SFT · preference branches to the RL branch is Beyond listing LongAlign as related work (§2); it does not take up LongAlign’s limits, so it is not drawn. Context synthesis → LongZero and LoongRL → QwenLong-L1.5 also lack citations, so they are not drawn')],
     foot: foot('Label sources: LongCite §5, LongReward §1, Context synthesis §4.1 · Table 3, LongPO §1, LoongRL §1 · §2, MemAgent §1 · Table 1, QwenLong-L1.5 §1 · §2.3 · Table 1, Beyond §1 · §2 · Table 2. Dashed boxes at the bottom are 2026 candidates.'),
     body: svg(1330, 192, 470, 100, G(.1, lg)) + svg(120, 312, 1680, 642, G(.15, s) + G(.3, e)) });
 }
@@ -301,7 +301,7 @@ chg({ part: 'p2', sub: 'LongAlign: what changed', short: 'LongAlign change', ax:
   head: 'How to build SFT data for long user instructions?',
   left: ['Source: short instructions (ShareGPT)', ln(22, 60, 640, 20, '<b>Input</b>: "How do I sort a Python list?" (hundreds of tokens)', 'b5') + ln(22, 108, 640, 20, '<b>Answer</b>: user–ChatGPT conversation', 'b5')
     + ln(22, 196, 640, 20, 'No instructions that read long documents', 'b8 am')],
-  op: '9 long-doc sources × 4 task prompts × Claude 2.1', metric: 'LongBench-Chat, same 6B', B: [3.73, '3.73 (short only)'], A: [6.21, '6.21 (10k)'], keep: 'same ChatGLM3-6B-64k · ShareGPT mix · training setup', labs: ['Before', 'After', 'Changed', 'Held fixed'], labs5: ['① Where it was stuck', '② Key insight'],
+  op: '9 long-doc sources × 4 task prompts × Claude 2.1', metric: 'LongBench-Chat, same 6B', B: [3.73, '3.73 (short only)'], A: [6.21, '6.21 (10k)'], keep: 'same ChatGLM3-6B-64k · ShareGPT mix (0k alone without packing + loss weighting)', labs: ['Before', 'After', 'Changed', 'Held fixed'], labs5: ['① Where it was stuck', '② Key insight'],
   right: ['LongAlign sample', ln(22, 56, 660, 18, '<b>Doc</b>: 120-page annual report (8K–64K tokens)', 'b5') + ln(22, 100, 660, 18, '<b>Task prompt</b>: general · summary · reasoning · extraction', 'b5')
     + ln(22, 144, 660, 18, '<b>Q · A</b> by Claude 2.1: "Revenue this year?" → "12B won"', 'b5') + ln(22, 204, 660, 19, 'Widens doc sources and task types without humans', 'b8 g')],
   foot: foot(pp('align') + ' §1 · §2 · §3.2 · App. A · §4.2 Table 2. Questions and answers are illustrative. Bars: §4.2 Table 2, long data 0k vs 10k. Bars start at 0.') });
@@ -310,7 +310,7 @@ chg({ part: 'p2', sub: 'LongAlign: what changed', short: 'LongAlign change', ax:
   slides.push({ part: 'p2', sub: 'LongAlign: build', short: 'LongAlign build', ax: [5],
     title: 'Synthesizing long instructions with Claude lifted\n**LongBench-Chat from 3.73 to 6.21**',
     cues: [],
-    foot: foot(pp('align') + ' §3.2 · §4.2 Table 2 · App. E. ShareGPT mixing and packing + loss weighting are the same for all bars.'),
+    foot: foot(pp('align') + ' §3.2 · §4.2 Table 2 · App. E. ShareGPT mixing is the same for all bars; packing + loss weighting applies to all but 0k (§4.2).'),
     body: flowCard([['Collect long docs', '9 sources incl. Arxiv · Books3 · C4 · GitHub · Wikipedia'], ['4 task prompts', 'general · summary · reasoning · extraction', 1], ['Claude 2.1 writes Q · A', 'answers not verified'], ['~10k items · 8k–64k tokens', '10% Chinese', 1]])
       + proof(800, '④ Controlled comparison: same 6B-64k, only long data varies', sv(40, 60, 920, 260, bars)
         + inner(40, 326, 920, 18, 'ChatGLM3-6B-64k. MT-Bench stays at 5.34 · 5.51 · 5.5, so short skill holds. On LongBench doc QA LongAlpaca-12k is slightly higher (Single-Doc 65.8 vs 64.0)', 'b5 m'))

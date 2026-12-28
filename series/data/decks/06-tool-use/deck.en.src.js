@@ -151,7 +151,7 @@ const P = {
   ds: ['DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models', 2025, '2512.02556'],
   aw: ['Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning', 2026, '2602.10090'],
   sg: ['Simulate to Generalize: Scaling Stateful Supervision for API-calling Agents using LLM World Models', 2026, '2607.16900v3'],
-  ts: ['ToolSpace: Scaling Tool-Centric Environment Synthesis for Long-Horizon Agents', 2026, '2611.05036'],
+  ts: ['ToolSpace: Scaling Tool-Centric Environment Synthesis for Long-Horizon Agents', 2026, '2611.05036v1 (withdrawn by the authors in v2, 2026-12, for calculation errors)'],
 };
 const pp = (k) => paper.apply(null, P[k]);
 /* 이 deck의 장난감 예시: 항공권 변경 요청. 동기 장과 변화 장의 샘플이 모두 이 예시를 쓴다 */

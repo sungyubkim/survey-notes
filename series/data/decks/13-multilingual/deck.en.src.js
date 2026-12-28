@@ -363,12 +363,12 @@ chg({ part: 'p3', sub: 'RLHF Can Speak: what changed', short: 'RLHF change', ax:
   why: 'Earlier multilingual RLHF (Okapi) translated English Alpaca into preferences and trained per language, yet lost even to models without preference training (Aya 101 · Aya 23 8B) (source: external). No margin given; authors blame translation artifacts. Aya Dataset is cited for data scarcity',
   key: 'The bottleneck of multilingual alignment is preference data quality, not the optimizer, so contrasting a strong model’s native answer with a translated English answer from a weak model moves the model away from translationese',
   head: 'How to make multilingual preference pairs without translation artifacts?',
-  left: ['Origin: translated preferences (Okapi)', ln(22, 60, 640, 20, '<b>Prompt</b>: English Alpaca instruction translated', 'b5') + ln(22, 108, 640, 20, '<b>Two responses</b>: English response pair translated', 'b5')
-    + ln(22, 164, 640, 20, 'both responses are translationese, blurring the contrast', 'b8 am')],
+  left: ['Origin: translated preferences (Okapi)', ln(22, 60, 640, 20, '<b>Prompt</b>: English Alpaca instruction translated', 'b5') + ln(22, 108, 640, 20, '<b>Responses</b>: sampled from a model SFT’d on translations', 'b5')
+    + ln(22, 164, 640, 20, 'translation artifacts; ranked on English back-translations', 'b8 am')],
   op: 'native-generated vs translated answer',
   right: ['RLHF Can Speak pair (23 languages)', ln(22, 52, 660, 18, '<b>Prompt</b>: ShareGPT prompt translated by NLLB, "Minji …"', 'b5') + ln(22, 96, 660, 18, '<b>Answer A</b>: written directly in Korean by Command R+', 'b5')
     + ln(22, 140, 660, 18, '<b>Answer B</b>: Command’s English answer translated; RM judges', 'b5') + ln(22, 184, 660, 19, 'native vs translated answer, same prompt', 'b8 g')],
-  foot: foot(pp('rlhf') + ' §1 · §2.1. Prompt is illustrative.') });
+  foot: foot(pp('rlhf') + ' §1 · §2.1 · §5 · Okapi, 2023, arXiv:2307.16039 §2.3. Prompt is illustrative.') });
 {
   const grp = vbars([['RLOO English only', 46.4, 'var(--soft2)', '46.4'], ['RLOO 5', 54.4, NEW, '54.4', 'g'], ['RLOO 23', 54.0, NEW, '54.0', 'g']], 40, 10, 10, 150, 100, 200)
     + vbars([['DPO English only', 43.3, 'var(--soft2)', '43.3'], ['DPO 5', 43.8, 'var(--soft2)', '43.8'], ['DPO 23', 47.0, 'var(--soft2)', '47.0']], 40, 10, 470, 150, 100, 200);
@@ -411,25 +411,25 @@ mapSlide(PMAPCFG, 'p4', 4, 'The thinking-language branch translated traces\nand 
 chg({ part: 'p4', sub: 'Long CoT: what changed', short: 'Long CoT change', ax: [3, 0], bh: 190,
   title: 'Long CoT got target-language thinking traces\n**by translating English gold traces**',
   why: 'Earlier multilingual long-CoT work studied only English-thinking models; outside English, high-quality SFT traces are scarce and RL rewards break language compliance (source: external). Switching only R1-Distill-Qwen-32B’s thinking language to the target drops AIME-Combined by 28.8% on average',
-  key: 'The bottleneck of non-English long CoT is not understanding the input but sustaining long thinking in the target language, so directly supervising target-language thinking by translating verified English gold traces beats traces distilled with the target language forced',
+  key: 'The bottleneck of non-English long CoT is not understanding the input but sustaining long thinking in the target language, so directly supervising target-language thinking by translating English gold traces beats traces distilled with the target language forced',
   head: 'Where to get target-language thinking traces?',
-  left: ['Origin: English gold traces (s1k, 1,000 items)', ln(22, 60, 640, 20, '<b>Problem</b>: competition math problem (English)', 'b5') + ln(22, 108, 640, 20, '<b>Thinking</b>: long English thinking · answer verified', 'b5')
+  left: ['Origin: English gold traces (s1k, 1,000 items)', ln(22, 60, 640, 20, '<b>Problem</b>: competition math problem (English)', 'b5') + ln(22, 108, 640, 20, '<b>Thinking</b>: long English R1 thinking · no correctness filter', 'b5')
     + ln(22, 176, 640, 20, 'no traces that think in the target language', 'b8 am')],
   op: 'translate whole traces with Gemini-2.0-Flash',
   right: ['Translated-s1k sample', ln(22, 52, 660, 18, '<b>Translated</b>: problem · thinking · answer in the target', 'b5') + ln(22, 96, 660, 18, '<b>Baseline Distilled-s1k</b>: R1 forced to think in target', 'b5')
-    + ln(22, 140, 660, 18, '<b>Caveat</b>: resampled for language only, not correctness', 'b5') + ln(22, 184, 660, 19, 'moves verified traces into the target language', 'b8 g')],
-  foot: foot(pp('lcot') + ' §2 · §3 · §4 · §6.1.') });
+    + ln(22, 140, 660, 18, '<b>Caveat</b>: distilled resampled for language only; source unfiltered too', 'b5') + ln(22, 184, 660, 19, 'moves English R1 traces into the target language', 'b8 g')],
+  foot: foot(pp('lcot') + ' §2 · §3 · §4 · §6.1. s1k has no correctness filter: s1, 2025, arXiv:2501.19393 §2.') });
 {
   const tb = mtab([['non-English average', 'Translated', 'Distilled'], ['MATH-500', '78.3', '72.8'], ['AIME-Combined', '20.8', '17.5'], ['MMLU-ProX', '45.5', '39.8']], [0, 360, 620], 900, (i, j) => i > 0 && j === 1);
   slides.push({ part: 'p4', sub: 'Long CoT: build', short: 'Long CoT build', ax: [3, 0],
     title: 'Lacking target traces, translate gold traces:\nahead of distillation **78.3 vs 72.8**',
     cues: [],
-    foot: foot(pp('lcot') + ' §6.1 · §6.2 Table 2 · B.5 Table 12 · B.6. Correct only if it thinks in the target language and passes language compliance.'),
+    foot: foot(pp('lcot') + ' §6.1 · §6.2 Table 2 · B.5 Table 12 · B.6. Correct only if it thinks in the target language and passes language compliance. s1k correctness share: s1, arXiv:2501.19393 §2.'),
     body: flowCard([['s1k: 1,000 English gold traces', ''], ['translated by Gemini-2.0-Flash', 'Translated-s1k', 1], ['baseline: R1 distillation + forced language', 'resample until language compliance passes'], ['SFT on Qwen3-8B-Base per language', '5 epoch', 1]])
       + proof(800, '④ Controlled comparison: Qwen3-8B-Base, 1,000/language', sv(40, 84, 920, 180, tb)
-        + inner(40, 270, 920, 18, 'Same base model and data size in both arms. Only Marathi favors distillation; Olmo3-7B-Instruct’s MATH-500 gap is small, 51.5 vs 49.0. Caveat: the two datasets also differ in correctness guarantee', 'b5 m'))
+        + inner(40, 270, 920, 18, 'Same base model and data size in both arms. Only Marathi favors distillation; Olmo3-7B-Instruct’s MATH-500 gap is small, 51.5 vs 49.0. Caveat: s1k has no correctness filter, so neither dataset guarantees correct answers', 'b5 m'))
       + tail5(768, 172, 'The paper leaves open how it behaves with more data, and whether distillation regains the edge as teachers’ multilingual ability improves. From the setup, models use 1,000 per language · SFT only · one language each, so mixing several languages was not studied',
-        'Build target-language thinking SFT data by translating verified English traces rather than distilling into the target language. Stronger teachers may change this', NOLIM) });
+        'Build target-language thinking SFT data by translating English traces rather than distilling into the target language. Stronger teachers may change this', NOLIM) });
 }
 chg({ part: 'p4', sub: 'Yi-Sang: what changed', short: 'Yi-Sang change', ax: [3, 0], bh: 220,
   title: 'Yi-Sang replaced Korean CoT on translations\nwith **native prompts + mixed CoT**',
@@ -466,7 +466,7 @@ slides.push({ part: 'p4', sub: 'Yi-Sang: build', short: 'Yi-Sang build', ax: [3,
       'Start open Korean reasoning SFT from Yi-Sang-HQ, but add competition math separately and check on held-out benchmarks', NOLIM) });
 chg({ part: 'p4', sub: 'M-Thinker: what changed', short: 'M-Thinker change', ax: [3, 4], bh: 200,
   title: 'M-Thinker added to the accuracy-only RL reward\n**a gate for language mismatch**',
-  why: 'Reasoning models think in English or a wrong language on non-English input. R1-Distill-Qwen-7B: LC 8.32 · accuracy 58.58; prompt forcing 20.48 · 53.96; SFT (DIT) 46.43 · 41.38, losing accuracy; accuracy-only RL gives LC 0.00. Earlier soft language rewards (Park 2025 etc.) are weak (source: external)',
+  why: 'Reasoning models think in English or a wrong language on non-English input. R1-Distill-Qwen-7B: LC 8.32 · accuracy 58.58; prompt forcing 20.48 · 53.96; discourse-marker DIT (no training) 46.43 · 41.38, losing accuracy; accuracy-only RL gives LC 0.00. Earlier soft language rewards (Park 2025 etc.) are weak (source: external)',
   key: 'Using the model’s own English reasoning path as teacher, rewarding how well target-language thinking aligns with it (CTA), and blocking the reward at −1 on language mismatch (hard LC gate) raises both language consistency and accuracy',
   head: 'How to keep the language without losing accuracy?',
   left: ['Origin: translated Light-R1-SFTData', ln(22, 60, 640, 20, '<b>Problem</b>: "Minji … with 20,000 won …"', 'b5') + ln(22, 108, 640, 20, '<b>Rollout</b>: "3 × 1,500 = 4,500, so …" thinking in English', 'b5')
@@ -612,7 +612,7 @@ myth({ part: 'p5', sub: 'Bridges: belief and counterexample', short: 'Bridges co
   const COL = ['Translated', 'Native/pick', 'preference', 'Lang. reward', 'Released'];
   const M = [['Aya Expanse', [1, 1, 1, 0, 0], 'arbitrage SFT · 2-stage pref. · merge'],
     ['Tiny Aya L2-Thinker', [1, 0, 0, 0, 1], 'ER + transl. MR + NR · MR released'],
-    ['LuckyStar 111B', [0, 1, 0, 1, 0], 'SFT: think En, answer Ko · tool RLVR'],
+    ['LuckyStar 111B', [0, 1, 1, 1, 0], 'SFT: think En, answer Ko · tool RLVR · DPO'],
     ['Nemotron 3 Ultra', [1, 0, 0, 0, 0], 'whole-JSON translation, incl. Korean']];
   const cx = (j) => 260 + j * 128;
   let g = COL.map((s, j) => T(cx(j) + 56, 24, s, { z: 16, b: 700, c: 'mute' })).join('') + T(cx(5) + 10, 24, 'Mix', { a: 'start', z: 16, b: 700, c: 'mute' });
@@ -682,7 +682,7 @@ myth({ part: 'p5', sub: 'Bridges: belief and counterexample', short: 'Bridges co
       + cardS({ x: 120, y: 702, w: 820, h: 238, d: .3, head: 'Layer Swap · 2026-05' },
         inner(30, 76, 760, 18, '<b>① Where it was stuck</b>: Long CoT’s gap was measured on little data, and ReasonXL, compared only with the original model, cannot isolate the thinking-language effect', 'b5') + inner(30, 160, 760, 18, '<b>② Key insight</b>: re-measure the gap varying only the CoT language at the same questions · answers and token budget', 'b5'))
       + cardS({ x: 960, y: 702, w: 840, h: 238, d: .4, head: 'GRPO Beyond English · 2026-08' },
-        inner(30, 76, 780, 18, '<b>① Where it was stuck</b>: language-match reward methods (M-Thinker etc.) did not measure at scale the cost of rewarding target-language thinking', 'b5') + inner(30, 160, 780, 18, '<b>② Key insight</b>: compare English-thinking and native-thinking rewards across languages · models. On AIME a low-resource-language gap remains', 'b5')) });
+        inner(30, 76, 780, 18, '<b>① Where it was stuck</b>: language-match reward methods (M-Thinker etc.) did not measure at scale the cost of rewarding target-language thinking', 'b5') + inner(30, 160, 780, 18, '<b>② Key insight</b>: compare English-thinking and native-thinking rewards across languages · models. Averaged over benchmarks, Bengali · Telugu · Swahili gaps are larger', 'b5')) });
 }
 
 /* ---------- 마무리 ---------- */

@@ -395,7 +395,7 @@ chg({ part: 'p3', sub: 'Skywork-Reward-V2: what changed', short: 'V2 change', ax
   const bars = vbars([['seed', 71.0, 'var(--soft2)', '71.0'], ['raw judging', 71.4, 'var(--soft2)', '71.4'], ['with attributes', 72.1, 'var(--soft2)', '72.1'], ['full verification', 74.2, NEW, '74.2', 'g']], 68, 24, 70, 215, 150, 200);
   slides.push({ part: 'p3', sub: 'Skywork-Reward-V2: build', short: 'V2 build', ax: [0, 3],
     title: 'Open labels were wrong; human checks first\nlifted the score **from 71.0 to 74.2**',
-    cues: [cue('Flipping dropped pairs', 'The observation that flipping chosen · rejected of dropped pairs helps is an experiment the paper did not validate; the V2 series trains only on the 26M curated pairs')],
+    cues: [cue('Flipping dropped pairs', 'The paper calls the gain from flipping chosen · rejected of dropped pairs (Figure 5) purely empirical and did not validate that pool. The V2 series trains only on the 26M curated pairs; the 14M flipped pairs go only into the experimental 8B-40M release')],
     foot: foot(pp('sky') + ' §3.1 · §3.3 · §4.1 · §4.3 · §4.4.1 Figure 6 · Table 6 · Table 1 · App. B · App. F.1. Bars start at 68.'),
     body: flowCard([['Collect open pairs from ~40 sources', 'seed: Skywork-Reward-Preference-80K'], ['Stage 1: LLM attributes → human check', '< 500k human-verified · ~1M total', 1], ['Find pairs similar to RM mistakes', 'relabeled by a few-shot LLM w/ gold'], ['Stage 2: filter by RM · gold RM agreement', 'no humans · 26M curated for training', 1]])
       + proof(800, '④ Controlled comparison: same raters · 3 similar subsets', sv(40, 60, 920, 240, bars)
@@ -470,10 +470,10 @@ chg({ part: 'p5', sub: 'RaR: what changed', short: 'RaR change', ax: [1], bh: 20
   head: 'What scores tasks with no single right answer?',
   left: ['Prior: Likert judge reward', ln(22, 56, 640, 19, '<b>Response</b>: A (colds · antibiotics)', 'b5') + ln(22, 96, 640, 19, '<b>Judge</b>: one 1–10 score for the whole → "7"', 'b5')
     + ln(22, 180, 640, 19, 'no criteria for why it is a 7', 'b8 am')],
-  op: 'Reference → LLM writes 7–20 rubric items → judge per item', metric: 'HealthBench-1k', B: [23.9, '23.9% (Likert)'], A: [35.9, '35.9% (rubric)'], keep: 'same Qwen2.5-7B · GRPO · judge · train prompts', labs: ['Before', 'After', 'Changed', 'Held fixed'], labs5: ['① Where it was stuck', '② Key insight'],
+  op: 'Reference → LLM writes 7–20 items → judge scores 1–10', metric: 'HealthBench-1k', B: [23.9, '23.9% (Likert)'], A: [35.9, '35.9% (Implicit)'], keep: 'same Qwen2.5-7B · GRPO · judge · train prompts', labs: ['Before', 'After', 'Changed', 'Held fixed'], labs5: ['① Where it was stuck', '② Key insight'],
   right: ['RaR rubric (same prompt)', ln(22, 52, 660, 18, '<b>Essential</b>: says colds are mostly viral so antibiotics do not work', 'b5')
     + ln(22, 96, 660, 18, '<b>Important</b>: advises seeing a doctor if high fever persists', 'b5') + ln(22, 140, 660, 18, '<b>Pitfall</b>: recommends taking antibiotics', 'b5')
-    + ln(22, 186, 660, 19, 'met or not per item → weighted score is the reward', 'b8 g')],
+    + ln(22, 186, 660, 19, 'judge reads all items → one 1–10 score is the reward', 'b8 g')],
   foot: foot(pp('rar') + ' §1 · §2.3 · §3.2 · §6 Table 1. Rubric items are illustrative. Bars: §6 Table 1 (trained on HealthBench 3.5k, Simple-Likert vs reference-guided rubric). Bars start at 0.') });
 {
   const bars = vbars([['expert SFT', 20.4, 'var(--soft2)', '20.4'], ['Likert', 23.9, 'var(--soft2)', '23.9'], ['ref. Likert', 31.7, 'var(--soft2)', '31.7'], ['rubric, no ref', 32.0, 'var(--soft2)', '32.0'], ['rubric + ref', 35.9, BLUE, '35.9', 'blue'], ['MD rubric', 34.8, 'var(--soft2)', '34.8']], 15, 6.8, 10, 152, 120, 200);

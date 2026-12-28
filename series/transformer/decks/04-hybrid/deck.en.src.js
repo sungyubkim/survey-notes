@@ -423,7 +423,7 @@ mapSlide(MAPCFG, 'p3', 3, 'The recurrent branch made R layers Mamba\nand cut **a
     foot: foot(paper('Jamba', 2024, '2403.19887') + '. Left Table 6, right Table 1, ratio comparison Table 4. 1/8 = 4 GB / 32 GB.'),
     head: 'Does ICL work with 1/8 attention, and how much KV is saved?', fig: sv(40, 120, 520, 330, im) + sv(600, 120, 540, 330, kv),
     nar: [['e', 'Controlled comparison (1.3B · 250B tokens): average score Attn 36.4, Mamba 36.1, both 1:3 and 1:7 at 37.2, so the more efficient 1:7 was chosen. IMDB ICL: Mamba 48.8, hybrid <b class="g">90.9</b>; pure Mamba fails to follow the answer format'],
-      ['l', 'How ICL emerges at large scale is left as future work, and ablations go up to 7B · 250B tokens']] });
+      ['l', 'How ICL emerges at large scale is left as future work, and ablations go up to 1.3B · 250B tokens and 7B · 50B tokens']] });
 }
 {
   const fig = sv(1110, 96, 530, 480, stack(150, 50, 90, 370, NH8, { lab: 'Nemotron-H', sub: '8B, 52 layers' }) + legend(290, 170, ['r', 'n', 'f']));
@@ -596,7 +596,7 @@ mapSlide(MAPCFG, 'p4', 4, 'The linear branch made R layers linear\nand gave glob
   const bar = (r, i) => i ? r.slice(0, 4).concat('<span style="display:inline-block;vertical-align:-5px;width:' + (parseFloat(r[4]) / 23 * 230).toFixed(0) + 'px;height:24px;border-radius:4px;background:' + NEW + '"></span>&nbsp;&nbsp;' + r[4]) : r;
   const n = N4([['p', '<b class="am">No motivation in the source</b>: neither model card says what blocked the previous generation. The Qwen3.8 card only says it builds on the Qwen3.5 architecture'],
     ['i', '<b class="am">No motivation in the source</b>: the card’s "GDN and sparse MoE deliver high throughput" is a promotional line'],
-    ['e', '<b class="am">No controlled comparison</b>. Training tokens are not disclosed either. Only the layer count (60 → 92) and KV heads (2 → 4) changed'],
+    ['e', '<b class="am">No controlled comparison</b>. Tokens undisclosed. Beyond layers (60 → 92) and KV heads (2 → 4), hidden, Q heads, GDN V heads and expert width doubled; vision dropped'],
     ['l', 'The Flash-Next paper points out training instability in the Qwen3.5 architecture (183 spikes per 10k steps at 4× the optimal LR). The blog says KV memory access in Qwen3.5-family global layers grows a lot']]);
   slides.push({ part: 'p4', sub: 'Qwen3.5 → 3.8', short: 'Qwen3.5',
     title: 'Qwen3.5 · 3.8 gave no reason and scaled\n**the same 3:1 layout up to 2.4T**', cues: [],
@@ -710,13 +710,13 @@ mapSlide(MAPCFG, 'p5', 5, 'Ratio and position studies released no model;\nthey *
     title: 'Attention in the first 1–2 layers hurts, and\n**from layer 4 on NLL differs by at most 0.006**',
     foot: foot(paper('Hybrid Architectures for Language Models: Systematic Analysis and Design Insights', 2025, '2510.04800') + ' Table 17(App. N.2). 0.006 = 2.746 − 2.740.'),
     head: 'DCLM NLL (vertical, higher is better) by position of one attention layer (horizontal, 1 = input side) · 1B, 1 : 12', fig,
-    nar: [['p', 'Only a few ratios had been studied, and Jamba · Samba · Nemotron Nano 2 place attention in the middle with no study to back it'],
+    nar: [['p', 'Only a few ratios had been studied, and Jamba · SambaY · Nemotron Nano 2 place attention in the middle, but placement had been studied only in narrow settings, never comprehensively'],
       ['i', 'Mixing two different primitives improves quality; hypothesis: front-most attention spreads uniformly and clashes with Mamba’s local bias'],
       ['e', 'Controlled comparison (1B, 13 layers, 1:12, DCLM 60B tokens): only {1} 2.771 and {2} 2.754 trail the pure models. The paper calls front placement bad at any ratio, yet 1:1 Front 2.733 beats pure Transformer 2.750'],
       ['l', 'Up to 3B · 60B tokens; only plain Transformer and Mamba (no GDN · KDA · gated attention). Layer Ordering calls it a narrow design-space slice']] });
 }
 {
-  const R = [['12 with TS', 1.0], ['TTTT', .871], ['STTT', .706], ['SSTT', .516], ['SSST', .345], ['SSSS', .125]];
+  const R = [['11 with TS', 1.0], ['TTTT', .871], ['STTT', .706], ['SSTT', .516], ['SSST', .345], ['SSSS', .125]];
   const fig = (h) => sv(60, 70, 1560, h - 80, T(0, 20, 'Segmented retrieval accuracy of 4-layer hybrids (T: Transformer, S: Mamba, left = input side)', { a: 'start', z: 19, b: 800 })
     + R.map((r, i) => { const x = i * 250, bh = r[1] * (h - 210); return '<rect x="' + (x + 40) + '" y="' + (h - 140 - bh).toFixed(1) + '" width="150" height="' + bh.toFixed(1) + '" rx="5" style="fill:' + (i ? 'var(--soft2)' : 'var(--g)') + '"/>'
       + T(x + 115, h - 150 - bh, r[1].toFixed(3), { z: 19, b: i ? 600 : 800, c: i ? 'ink' : 'g' }) + T(x + 115, h - 112, r[0], { z: 19, b: 700, c: i ? 'ink' : 'g' }); }).join('') + L(20, h - 139, 1540, h - 139));

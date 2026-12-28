@@ -345,17 +345,17 @@ chg({ part: 'p2', sub: 'Endless Terminals: what changed', short: 'Endless change
         'mix in environment-inversion tasks when dependency · system repair skills are needed') });
 }
 chg({ part: 'p2', sub: 'Nemotron-Terminal: what changed', short: 'NT change', ax: [0],
-  title: 'Nemotron-Terminal turned a math problem\ninto **file I/O + pytest tasks**',
+  title: 'Nemotron-Terminal turned a math problem\ninto **an answer-to-file instruction**',
   why: 'Top terminal agents’ data strategies are closed. Existing adapters inherit structural assumptions of sources not built for sequential interaction, and multi-agent generation is hard to scale. Base Qwen3-32B scores 3.4% on TB 2.0',
   key: 'Coarse-to-fine: convert existing data with adapters for breadth, then target gaps with skill-based synthesis; this combination was seen to set quality',
   head: 'How to use existing math · code · SWE data as terminal tasks?',
   left: ['Source: an existing math SFT problem', ln(22, 60, 640, 21, '<b>Problem</b>: "Sum of multiples of 3 from 1 to 100?"', 'b5') + ln(22, 116, 640, 21, '<b>Answer</b>: 1683', 'b5')
     + ln(22, 220, 640, 21, 'One-turn Q&A, no shell, no files', 'b8 am')],
-  op: 'Convert to terminal tasks with dataset adapters',
-  right: ['Nemotron-Terminal task', code(22, 60, 660, ['/app/problem.txt   ← problem text', 'Instruction: solve it and write the answer to /app/answer.txt'], 18)
-    + code(22, 170, 660, ['def test_answer():', sp + 'assert read("/app/answer.txt") == "1683"'], 18)
+  op: 'Dataset adapter: append an answer-file instruction (no LLM, no tests)',
+  right: ['Nemotron-Terminal task', code(22, 60, 660, ['Instruction: Sum of multiples of 3 from 1 to 100?', '+ Place your final answer in /app/solution.txt'], 18)
+    + code(22, 170, 660, ['tests/: none', '(the source data provides prompts only)'], 18)
     + ln(22, 284, 660, 20, 'The agent runs a script in the shell and writes the answer', 'b8 g')],
-  foot: foot(pp('nt') + ' Abstract · §1 · Table 1. Problem and paths are illustrative.') });
+  foot: foot(pp('nt') + ' Abstract · §1 · §4.1.2 · Appendix A.2 Fig. 8 · Table 1. Problem is illustrative. pytest tasks come from seed-based synthesis (§4.2.1).') });
 /* 통념 반례 장: oracle 없는 합성 과제에서는 성공 궤적만 남기면 손해 */
 {
   const bars = vbars([['Unfiltered', 12.4, NEW, '12.4%', 'g'], ['Completed only', 6.74, 'var(--soft2)', '6.74%'], ['Successful only', 5.06, SUB, '5.06%', 'amber']], 0, 17, 60, 260, 180, 250);

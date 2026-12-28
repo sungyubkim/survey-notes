@@ -253,7 +253,7 @@ slides.push({ part: 'cover', plain: true, title: 'Competitive Code', short: 'Cov
     + E(1555, 2 * P + H, 1555, 4 * P - 2, BLUE) + lab(1540, 246, ['function-level, so', 'few hard contest problems'], 'end')
     + E(1200, H, 1200, 4 * P - 2, BLUE) + lab(1185, 170, ['RL on TACO tests:', 'pass@1 38.48 → 36.95'], 'end')
     + E(595, H, 595, 5 * P - 2, BLUE) + lab(610, 240, ['only 67.1% of mutated', 'tests meet constraints'], 'start')
-    + E(C[1] + W + 2, 5 * P + 30, C[2] + 56, 6 * P - 2, BLUE) + lab(880, 398, ['source: belief · real problems exhausted,', 'near-duplicate contamination (no figures)'], 'start');
+    + E(C[1] + W + 2, 5 * P + 30, C[2] + 56, 6 * P - 2, BLUE) + lab(880, 398, ['source: belief · real problems exhausted,', 'near-dup. contamination (little measured)'], 'start');
   const LG = [['o', 'Origins'], ['s', 'SFT branch'], ['r', 'Test synthesis'], ['c', '2026 cand. (open problems)']];
   const lg = LG.map((g, i) => { const x = (i % 2) * 210, y = Math.floor(i / 2) * 38; return B(x, y, 28, 24, ST[g[0]][0], ST[g[0]][1], 6, g[0] === 'c') + T(x + 38, y + 19, g[1], { a: 'start', z: 17, b: 600 }); }).join('')
     + T(0, 98, 'Gray text: datasets without their own slide', { a: 'start', z: 17, b: 600, c: 'mute' });
@@ -507,7 +507,7 @@ chg({ part: 'p4', sub: 'HardTests: what changed', short: 'HT change', ax: [1, 2]
 mapSlide(PMAPCFG, 'p5', 5, '2026 data synthesized every task\nor **turned problems into grading environments**', '2026 map');
 chg({ part: 'p5', sub: 'X-Coder: what changed', short: 'XC change', ax: [0, 2], steps: 3,
   title: 'X-Coder made tasks, solutions and tests\n**all synthetic**',
-  why: 'Training pipelines lean on scarce real contest data, and existing data is heavily used, raising concerns of near-duplicate benchmark contamination and overfitting. The paper gives no figures on scarcity or contamination',
+  why: 'Pipelines lean on scarce, heavily reused real contest data, raising concerns of near-duplicate benchmark contamination and overfitting. No figure on scarcity; v3 Appendix F measured little overlap in real-problem data',
   key: 'Task diversity, more than solution count, sets performance, and the solutions and test outputs of synthetic tasks need dual verification to cut noise',
   head: 'What if training data is built without real contest problems?',
   left: ['CodeContests+: real problem + agent tests', ln(22, 60, 640, 21, '<b>Problem</b>: a past problem from a contest site', 'b5') + ln(22, 120, 640, 21, '<b>Tests</b>: inputs from an agent-written generator + correct-code outputs', 'b5')

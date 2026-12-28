@@ -395,7 +395,7 @@ chg({ part: 'p3', sub: 'Skywork-Reward-V2: 변화', short: 'V2 변화', ax: [0, 
   const bars = vbars([['시드', 71.0, 'var(--soft2)', '71.0'], ['원시 판정', 71.4, 'var(--soft2)', '71.4'], ['속성 제공', 72.1, 'var(--soft2)', '72.1'], ['전체 검증 절차', 74.2, NEW, '74.2', 'g']], 68, 24, 70, 215, 150, 200);
   slides.push({ part: 'p3', sub: 'Skywork-Reward-V2: 구축', short: 'V2 구축', ax: [0, 3],
     title: '공개 쌍의 라벨이 틀려 사람 검증을 앞세우자\n같은 주석자 비교에서 **71.0이 74.2로** 올랐습니다',
-    cues: [cue('버린 쌍 뒤집기', '버린 쌍의 chosen · rejected를 뒤집어 쓰면 오른다는 관찰은 원문이 검증하지 않은 실험이고, V2 시리즈는 정제한 2,600만 쌍만으로 학습합니다')],
+    cues: [cue('버린 쌍 뒤집기', '버린 쌍의 chosen · rejected를 뒤집어 넣으면 오른다는 관찰(Figure 5)을 원문은 순전히 경험적이라 적고 그 pool을 따로 검증하지 않았습니다. V2 시리즈는 정제한 2,600만 쌍만으로 학습하고, 뒤집은 1,400만 쌍은 실험 공개 모델 8B-40M에만 더했습니다')],
     foot: foot(pp('sky') + ' §3.1 · §3.3 · §4.1 · §4.3 · §4.4.1 Figure 6 · Table 6 · Table 1 · App. B · App. F.1. 세로축은 68에서 자름.'),
     body: flowCard([['40여 출처 공개 쌍 수집', '시드: Skywork-Reward-Preference-80K'], ['1단계: LLM 속성 생성 → 사람 검증', '사람 검증 50만 쌍 미만 · 누적 약 1M', 1], ['RM이 틀린 쌍과 비슷한 쌍 검색', 'gold 예시 few-shot LLM이 재라벨'], ['2단계: RM · gold RM 일관성으로 거름', '사람 없음 · 학습용 정제분 2,600만', 1]])
       + proof(800, '④ 통제 비교: 같은 주석자 · 비슷한 분포의 세 부분집합', sv(40, 60, 920, 240, bars)
@@ -470,10 +470,10 @@ chg({ part: 'p5', sub: 'RaR: 변화', short: 'RaR 변화', ax: [1], bh: 200,
   head: '정답이 하나가 아닌 과제를 무엇으로 채점하는가?',
   left: ['앞 방식: Likert judge 보상', ln(22, 56, 640, 19, '<b>응답</b>: A (감기 · 항생제 설명)', 'b5') + ln(22, 96, 640, 19, '<b>judge</b>: 응답 전체에 1~10점 하나 → "7점"', 'b5')
     + ln(22, 180, 640, 19, '무엇 때문에 7점인지 기준이 없음', 'b8 am')],
-  op: '참조 답 → LLM이 rubric 7~20개 → judge가 항목별 판정', metric: 'HealthBench-1k', B: [23.9, '23.9% (Likert)'], A: [35.9, '35.9% (rubric)'], keep: '같은 Qwen2.5-7B · GRPO · judge · 학습 프롬프트',
+  op: '참조 답 → LLM이 rubric 7~20개 → judge가 보고 1~10점', metric: 'HealthBench-1k', B: [23.9, '23.9% (Likert)'], A: [35.9, '35.9% (Implicit)'], keep: '같은 Qwen2.5-7B · GRPO · judge · 학습 프롬프트',
   right: ['RaR rubric (같은 프롬프트)', ln(22, 52, 660, 18, '<b>Essential</b>: 감기는 대부분 바이러스성이라 항생제가 듣지 않는다고 말한다', 'b5')
     + ln(22, 96, 660, 18, '<b>Important</b>: 고열이 이어지면 진료를 권한다', 'b5') + ln(22, 140, 660, 18, '<b>Pitfall</b>: 항생제 복용을 권한다', 'b5')
-    + ln(22, 186, 660, 19, '항목마다 충족 여부 → 가중 점수가 보상', 'b8 g')],
+    + ln(22, 186, 660, 19, 'rubric 전체를 본 judge의 1~10점 하나가 보상', 'b8 g')],
   foot: foot(pp('rar') + ' §1 · §2.3 · §3.2 · §6 Table 1. rubric 항목은 설명용 예시. 막대는 §6 Table 1(HealthBench 3.5k로 학습, Simple-Likert 대 참조 답 rubric)이고 0에서 시작.') });
 {
   const bars = vbars([['전문가 답 SFT', 20.4, 'var(--soft2)', '20.4'], ['Likert', 23.9, 'var(--soft2)', '23.9'], ['참조 답 Likert', 31.7, 'var(--soft2)', '31.7'], ['rubric (참조 없음)', 32.0, 'var(--soft2)', '32.0'], ['rubric (참조 답)', 35.9, BLUE, '35.9', 'blue'], ['의사 rubric', 34.8, 'var(--soft2)', '34.8']], 15, 6.8, 10, 152, 120, 200);

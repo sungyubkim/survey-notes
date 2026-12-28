@@ -248,7 +248,7 @@ slides.push({ part: 'cover', plain: true, title: 'Search Agent', short: 'Cover',
     + E(C.c1, RY[1] + H, C.c1, RY[2] - 2, NEW) + lab(C.c1 - 14, RY[1] + H + 15, ['half of trajs: 2 tool calls', '(measured by WebSailor)'], 'end')
     + E(X('c1') + W, RY[1] + 28, C.c2 - 30, RY[2] - 2, NEW) + lab(C.c2 - 10, RY[1] + 36, ['shortcuts of sequential expansion', '(noted by WebShaper)'], 'start')
     + E(X('c1') + W, RY[2] + 42, X('c2') - 2, RY[2] + 42, NEW) + lab((X('c1') + W + X('c2')) / 2, RY[2] + 10, ['answer not unique', '(WebSailor §5.3)'], 'middle')
-    + E(C.c1 + 70, RY[2] + H, X('c3') - 2, RY[3] + 33, 'var(--mute)', 2.5, 1) + lab(835, 272, ['same: sync RL 50 steps', '(no mutual citation)'], 'end', 'mute')
+    + E(C.c1 + 70, RY[2] + H, X('c3') - 2, RY[3] + 33, 'var(--mute)', 2.5, 1) + lab(835, 272, ['same: sync RL 50 steps', '(cited only for data)'], 'end', 'mute')
     + E(C.c1 + 40, RY[2] + H, C.c2 - 70, RY[4] - 2, NEW) + E(C.c2, RY[2] + H, C.c2, RY[4] - 2, NEW) + E(X('c3') + 25, RY[3] + H, C.c2 + 90, RY[4] - 2, NEW)
     + lab(C.c2, RY[4] + H + 18, ['graph heuristics · long questions', '(noted by WebExplorer)'], 'middle')
     + E(X('c2') + 10, RY[2] + H, X('c1') + W - 15, RY[5] - 2, NEW) + lab(325, 400, ['shortcuts remain', 'in real search (FORT)'], 'end')
@@ -260,7 +260,7 @@ slides.push({ part: 'cover', plain: true, title: 'Search Agent', short: 'Cover',
   const lg = LG.map((g, i) => { const x = (i % 2) * 210, y = Math.floor(i / 2) * 34; return B(x, y, 28, 22, ST[g[0]][0], ST[g[0]][1], 6, g[0] === 'c') + T(x + 38, y + 18, g[1], { a: 'start', z: 16, b: 600 }); }).join('');
   slides.push({ part: 'p1', sub: 'Lineage map', title: 'Three branches grew from Search-R1,\nand **two merged in DR Tulu 2**', short: 'Lineage map',
     cues: [cue('How to read', 'Labels are the earlier dataset’s remaining limits, and the parentheses name the paper that pointed them out. "source:" means the problem came from somewhere other than the earlier node')],
-    foot: foot('Label sources: WebDancer §1, ASearcher §1, WebSailor §5.3 · §5.4, WebShaper §3.2.2, WebExplorer §1, FORT §1, DR Tulu Table 1 · WebDancer appendix A, OpenResearcher §1, DR Tulu 2 §1 · §3.3, ZeroSearch §1. Parentheses in nodes are publication months. Dashed: same problem without a citation.'),
+    foot: foot('Label sources: WebDancer §1, ASearcher §1, WebSailor §5.3 · §5.4, WebShaper §3.2.2, WebExplorer §1, FORT §1, DR Tulu Table 1 · WebDancer appendix A, OpenResearcher §1, DR Tulu 2 §1 · §3.3, ZeroSearch §1. Parentheses in nodes are publication months. Dashed: same problem the papers do not link.'),
     body: svg(1376, 196, 424, 110, G(.1, lg)) + svg(120, 326, 1680, 620, G(.15, s) + G(.3, e)) });
 }
 /* 차별점 축 */

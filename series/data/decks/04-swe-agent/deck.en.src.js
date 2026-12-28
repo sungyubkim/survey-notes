@@ -447,7 +447,7 @@ chg({ part: 'p4', sub: 'SWE-rebench: what changed', short: 'rebench change', ax:
       + ln(22, 196, 640, 21, 'weak verifier: grepping for a string without running code can pass', 'b8 am')],
     op: 'building agent’s iterative checks + in-loop hacking detection', metric: 'build success rate', B: [82.6, '82.6% (no checks)'], A: [94, '94% (iterative)'], keep: 'same held-out PRs (count not given), build stage', labs: ['Before', 'After', 'Changed', 'Held fixed'], labs5: ['① Where it was stuck', '② Key insight'],
     right: ['SWE-Universe environment', sv(22, 56, 560, 200, loop) + ln(22, 272, 660, 20, 'grep-only check scripts fail immediately', 'b8 g')],
-    foot: foot(pp('uni') + ' §1 · §2 · §2.1. The grep case is the paper’s example of a weak verifier, not a case from specific data. Bars: build slide (Table 1), with vs without iterative checks; the Before bar is the setting without them, not the SWE-rebench recipe. Bars start at 0.') });
+    foot: foot(pp('uni') + ' §1 · §2 · §2.1. The grep case is the paper’s example of a weak verifier, not a case from specific data. Bars: same §1 · §2.1 text values as the build slide (not Table 1); the Before bar is before iterative checks (other conditions not given), not the SWE-rebench recipe. Bars start at 0.') });
 }
 {
   const bars = hbar(0, 10, 250, 560, 'no iterative check', 82.6 / 100, '82.6%', 'var(--soft2)') + hbar(0, 70, 250, 560, 'iterative check', 94 / 100, '94%', NEW, 1);
@@ -472,7 +472,7 @@ chg({ part: 'p4', sub: 'Scale-SWE: what changed', short: 'Scale change', ax: [1,
   op: 'three-agent sandbox workflow + bundled trajectories', metric: 'Verified, same 30B SFT', B: [54.8, '54.8% (SWE-Gym)'], A: [64.0, '64.0%'], keep: 'Qwen3-30B-A3B-Instruct · same distillation pipeline · OpenHands', labs: ['Before', 'After', 'Changed', 'Held fixed'], labs5: ['① Where it was stuck', '② Key insight'],
   right: ['Scale-SWE task', ln(22, 56, 660, 20, '<b>Env setup agent</b>: installs', 'b5') + ln(22, 100, 660, 20, '<b>Test-writing agent</b>: F2P · P2P tests', 'b5') + ln(22, 144, 660, 20, '<b>Task-text agent</b>: writes from the generated tests', 'b8 g')
     + ln(22, 220, 660, 20, 'each verified task ships with a distilled trajectory', 'b8 g')],
-  foot: foot(pp('scale') + ' §1 · §2 · §2.1.4 · §3.2 Table 2. Bars: same values as the build slide; the Before bar is SWE-Gym, not SWE-rebench (SWE-smith 54.6). Per-dataset trajectory counts are not given. Bars start at 0.') });
+  foot: foot(pp('scale') + ' §1 · §2 · §2.1.4 · §3.2 Table 4. Bars: same values as the build slide; the Before bar is SWE-Gym, not SWE-rebench (SWE-smith 54.6). Per-dataset trajectory counts are not given. Bars start at 0.') });
 {
   const bars = hbar(0, 0, 250, 560, 'Base model', 22.0 / 70, '22.0%', 'var(--soft2)') + hbar(0, 50, 250, 560, 'SWE-Gym', 54.8 / 70, '54.8%', 'var(--soft2)')
     + hbar(0, 100, 250, 560, 'SWE-smith', 54.6 / 70, '54.6%', 'var(--soft2)') + hbar(0, 150, 250, 560, 'Scale-SWE', 64.0 / 70, '64.0%', NEW, 1);

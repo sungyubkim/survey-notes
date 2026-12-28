@@ -503,9 +503,9 @@ drv({ part: 'p3', sub: 'Switch: 유도', short: 'Switch 유도', steps: 3,
   const q = panel(0, '품질 neg. log perp. (클수록 좋음)', 1, -1.60, -1.54, (v) => v.toFixed(3), (a, b) => a > b), t = panel(560, '−1.50 도달 시간 h (짧을수록 좋음)', 3, 0, 90, (v) => v.toFixed(1), (a, b) => a < b);
   evid({ part: 'p3', sub: 'Switch: 통념과 반례', short: 'Switch 통념',
     title: '통념: router를 학습하려면 k > 1 expert가 필요하다\n→ Switch: **CF 1.25 이하에서 top-1이 품질 · 시간 모두 앞섭니다**',
-    body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: 'FLOP을 맞춘 128 expert에서 top-2와 top-1만 바꾸면' }, sv(40, 80, 1100, 400, q + t)
+    body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: '128 expert, 같은 32 TPUv3 core에서 top-2와 top-1을 바꾸면' }, sv(40, 80, 1100, 400, q + t)
       + src('통념(원문 §2.1): “Shazeer et al. (2017) conjectured that routing to k > 1 experts was necessary …”. 2017 원문에는 이 문장이 없고 Switch가 재서술한 추측. 품질 막대는 −1.60에서 시작', 486)),
-    nar: [['e', '통제 비교: 128 expert, T5-Base와 FLOP 일치, 32 TPUv3 core, C4 100k step. top-2 / Switch의 neg. log perp.: CF 1.0 −1.572 / <b class="g">−1.561</b>, CF 1.25 −1.559 / −1.553, CF 2.0 −1.547 / −1.554(top-2가 앞섬). headline: 같은 계산 자원에서 T5-Base 대비 최대 7배 pre-training 가속'],
+    nar: [['e', '통제 비교: 128 expert, 32 TPUv3 core, C4 100k step. T5-Base와 FLOP 일치는 Switch뿐(top-2는 FLOP이 더 큼). top-2 / Switch의 neg. log perp.: CF 1.0 −1.572 / <b class="g">−1.561</b>, CF 1.25 −1.559 / −1.553, CF 2.0 −1.547 / −1.554(top-2가 앞섬). headline: 같은 계산 자원에서 T5-Base 대비 최대 7배 pre-training 가속'],
       ['l', '안정화 기법이 Switch-XXL에는 부족해 “this remains unsolved”, 1M step을 다 학습하지 못함. 1.6T Switch-C는 SQuAD에서 더 작은 Switch-XXL보다 낮음(87.7 대 89.6). ST-MoE가 더 큰 규모에서 top-1 권고를 다시 뒤집음']],
     foot: foot(paper('Switch Transformers', 2021, '2101.03961') + ' §2.3 Table 1, §5.6, §8. ST-MoE 재반전은 arXiv:2202.08906 §5.2 Table 8.') });
 }
@@ -852,7 +852,7 @@ drv({ part: 'p6', sub: 'LatentMoE: 유도', short: 'LatentMoE 유도', steps: 3,
     + hb(200, y + 30, 720, 34, r[1], 0, 70, SUB, 'baseline', r[1].toFixed(2)) + hb(200, y + 70, 720, 34, r[2], 0, 70, NEW, 'LatentMoE', r[2].toFixed(2)); }).join('');
   evid({ part: 'p6', sub: 'LatentMoE: 근거', short: 'LatentMoE 근거',
     title: '활성 · 전체 파라미터를 맞춘 95B MoE에서 α = 4 latent는\n**MMLU-Pro를 29.26에서 34.91로** 올립니다',
-    body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: '같은 hyper-parameter, 300B token에서 granular MoE와 비교하면' }, sv(60, 84, 1060, 380, g) + src('막대는 0에서 시작. baseline은 DeepSeek-V2-lite 구조의 granular MoE', 470)),
+    body: cardS({ x: 120, y: 352, w: 1180, h: 588, d: .2, head: '같은 hyper-parameter, 300B token에서 granular MoE와 비교하면' }, sv(60, 84, 1060, 380, g) + src('막대는 0에서 시작. baseline은 95BT-8BA granular MoE(128 expert 중 6개 + shared 2개)', 470)),
     nar: [['e', '통제 비교(같은 hyper-parameter, α = 4, ℓ = 1024, 300B token): baseline(활성 8.47B / 전체 94.4B) 대 LatentMoE(8.44B / 94.8B)는 MMLU-Pro 29.26 → <b class="g">34.91</b>, MMLU 58.95 → 62.23, Code 40.33 → 41.50. Hybrid Mamba-Attention 73B, 1T token에서도 MMLU-Pro 48.30 → 52.87'],
       ['l', '품질은 α ≤ 4에서만 유지되고 expert를 늘리지 않고 압축만 하면 크게 떨어짐. 동시성이 높으면 throughput이 최대 6% 낮음(작은 latent GEMM). 실험은 95B까지. Kimi K3가 크기가 흔들리는 u를 그대로 W↑에 넣는 점을 896 expert의 문제로 받음']],
     foot: foot(paper('LatentMoE', 2026, '2601.18089') + ' §4 Table 2, §4.2 Table 3 · 4, §4.1, §4.3 Table 5.') });

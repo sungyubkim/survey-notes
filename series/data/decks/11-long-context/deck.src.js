@@ -265,7 +265,7 @@ slides.push({ part: 'cover', plain: true, title: 'Long Context', short: '표지'
     + L(230, 80, 270, 80, 'stroke:var(--mute);stroke-width:2.5;stroke-dasharray:8 6') + T(280, 86, '점선: 부분 연결 · 재료', { a: 'start', z: 16, b: 600, c: 'mute' });
   slides.push({ part: 'p1', sub: '계보도', title: 'Long-context 데이터는 다섯 갈래로 자랐고\n**RL 갈래는 따로 시작했습니다**', short: '계보도',
     cues: [cue('읽는 법', '라벨은 앞 데이터의 남은 한계이고 "출처: 외부"는 문제가 앞 데이터가 아닌 곳에서 왔다는 뜻입니다. 점선은 인용하지만 앞 데이터의 한계를 문제로 삼지 않거나(부분 연결) 틀만 가져온(재료) 연결입니다'),
-      cue('빠진 화살표', 'SFT · 선호 갈래에서 RL 갈래로 가는 인용은 없습니다. Context synthesis → LongZero와 LoongRL → QwenLong-L1.5도 원문 인용이 없어 그리지 않았습니다')],
+      cue('빠진 화살표', 'SFT · 선호 갈래에서 RL 갈래로 가는 인용은 Beyond가 관련 연구로 LongAlign을 든 것(§2) 하나이고, 한계를 문제로 삼지 않아 그리지 않았습니다. Context synthesis → LongZero와 LoongRL → QwenLong-L1.5도 원문 인용이 없어 그리지 않았습니다')],
     foot: foot('라벨 근거: LongCite §5, LongReward §1, Context synthesis §4.1 · Table 3, LongPO §1, LoongRL §1 · §2, MemAgent §1 · Table 1, QwenLong-L1.5 §1 · §2.3 · Table 1, Beyond §1 · §2 · Table 2. 맨 아래 점선 상자는 2026 후보.'),
     body: svg(1330, 192, 470, 100, G(.1, lg)) + svg(120, 312, 1680, 642, G(.15, s) + G(.3, e)) });
 }
@@ -301,7 +301,7 @@ chg({ part: 'p2', sub: 'LongAlign: 변화', short: 'LongAlign 변화', ax: [5], 
   head: '긴 사용자 지시에 맞춘 SFT 데이터를 만들려면?',
   left: ['원천: 짧은 지시 데이터 (ShareGPT)', ln(22, 60, 640, 20, '<b>입력</b>: "파이썬 리스트를 정렬하는 법은?" (수백 토큰)', 'b5') + ln(22, 108, 640, 20, '<b>답</b>: 사용자와 ChatGPT의 대화', 'b5')
     + ln(22, 196, 640, 20, '긴 문서를 읽는 지시가 없음', 'b8 am')],
-  op: '긴 문서 9개 소스 × 과제 프롬프트 4종 × Claude 2.1', metric: 'LongBench-Chat, 같은 6B', B: [3.73, '3.73 (짧은 것만)'], A: [6.21, '6.21 (10k)'], keep: '같은 ChatGLM3-6B-64k · ShareGPT 혼합 · 학습 설정',
+  op: '긴 문서 9개 소스 × 과제 프롬프트 4종 × Claude 2.1', metric: 'LongBench-Chat, 같은 6B', B: [3.73, '3.73 (짧은 것만)'], A: [6.21, '6.21 (10k)'], keep: '같은 ChatGLM3-6B-64k · ShareGPT 혼합 (0k만 packing + loss weighting 없음)',
   right: ['LongAlign 샘플', ln(22, 56, 660, 18, '<b>문서</b>: 연례 보고서 120쪽 (8K~64K 토큰 범위)', 'b5') + ln(22, 100, 660, 18, '<b>과제 프롬프트</b>: 일반 · 요약 · 추론 · 정보 추출 중 하나', 'b5')
     + ln(22, 144, 660, 18, '<b>질문 · 답</b>: Claude 2.1이 작성 "올해 매출은?" → "120억 원"', 'b5') + ln(22, 204, 660, 19, '사람 없이 문서 소스와 과제 종류를 넓힘', 'b8 g')],
   foot: foot(pp('align') + ' §1 · §2 · §3.2 · 부록 A · §4.2 Table 2. 질문과 답은 설명용 예시. 막대는 §4.2 Table 2의 긴 데이터 0k 대 10k이고 0에서 시작.') });
@@ -310,7 +310,7 @@ chg({ part: 'p2', sub: 'LongAlign: 변화', short: 'LongAlign 변화', ax: [5], 
   slides.push({ part: 'p2', sub: 'LongAlign: 구축', short: 'LongAlign 구축', ax: [5],
     title: '긴 지시 데이터가 없어 Claude로 합성하자\nLongBench-Chat **3.73이 6.21로** 올랐습니다',
     cues: [],
-    foot: foot(pp('align') + ' §3.2 · §4.2 Table 2 · 부록 E. ShareGPT 혼합, packing + loss weighting은 모든 막대에 같게 적용.'),
+    foot: foot(pp('align') + ' §3.2 · §4.2 Table 2 · 부록 E. ShareGPT 혼합은 모든 막대에 같고, packing + loss weighting은 0k를 뺀 세 막대에만 적용(§4.2).'),
     body: flowCard([['긴 문서 수집', 'Arxiv · Books3 · C4 · GitHub · Wikipedia 등 9개 소스'], ['과제 프롬프트 4종', '일반 · 요약 · 추론 · 정보 추출', 1], ['Claude 2.1이 질문 · 답 생성', '답 검증 없음'], ['약 10k건 · 8k~64k 토큰', '10%가 중국어', 1]])
       + proof(800, '④ 통제 비교: 같은 ChatGLM3-6B-64k, 긴 데이터만 바꿈', sv(40, 60, 920, 260, bars)
         + inner(40, 326, 920, 18, 'MT-Bench는 5.34 · 5.51 · 5.5로 짧은 지시 능력이 유지됩니다. LongBench 문서 QA는 LongAlpaca-12k가 조금 높습니다(Single-Doc 65.8 대 64.0)', 'b5 m'))

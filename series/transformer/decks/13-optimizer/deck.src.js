@@ -582,12 +582,12 @@ drv({ part: 'p4', sub: 'Moonlight: 유도', short: 'Moonlight 유도', steps: 2,
   const SH = [['MLP', 1024, 4096], ['attention q', 1024, 1024], ['head별 KV', 512, 128]], rms = SH.map((q) => 1 / Math.sqrt(Math.max(q[1], q[2])));
   const rows = (k) => SH.map((q, i) => { const y = 56 + i * 76; return T(180, y + 24, q[0], { a: 'end', z: 18, b: 700 }) + dimsvg(300, y + 25, [String(q[1]), String(q[2])], 22, 'end')
     + (k ? hb(316, y, 400, 34, .2, 0, .25, NEW, '', '0.2') : hb(316, y, 400, 34, rms[i], 0, .25, SUB, '', rms[i].toFixed(4))); }).join('');
-  const B2 = lt(30, 'Muon: 직교화 update의 RMS = 1 / √max(A, B)') + rows(0) + lt(300, 'dense MLP는 너무 작고 KV head는 너무 큼', 'ink', 20) + lt(332, 'decay가 없어 weight RMS가 커짐');
+  const B2 = lt(30, 'Muon: 직교화 update의 RMS = 1 / √max(A, B)') + rows(0) + lt(300, 'dense MLP는 너무 작고 KV head는 너무 큼', 'ink', 20) + lt(332, '2.812는 Baseline: 모두 × 0.2 · √H, + decay');
   const A2 = lt(30, 'Moonlight: × 0.2 · √max(A, B)') + rows(1) + lt(300, '모두 0.2: AdamW의 학습률 · decay를 그대로 씀', 'g', 20) + lt(332, '+ weight decay λW');
   principle({ part: 'p4', sub: 'Moonlight: 모양마다 다른 update RMS', short: 'Moonlight 그림',
     title: '직교화 update의 RMS는 1 / √max(A, B)로 모양마다 달라\n**0.2 · √max(A, B)를 곱하면 모두 0.2**가 됩니다', metric: '800M val loss',
-    B: { h: 'Muon: 모양마다 다른 RMS', fig: B2, v: 2.812, t: '2.812' }, A: { h: 'Moonlight: RMS를 AdamW에 맞춤', fig: A2, v: 2.789, t: '2.789' },
-    keep: '800M · 같은 데이터에서 update RMS 맞춤만 바꿨습니다',
+    B: { h: 'Baseline: 모두 × 0.2 · √H', fig: B2, v: 2.812, t: '2.812' }, A: { h: 'Moonlight: RMS를 AdamW에 맞춤', fig: A2, v: 2.789, t: '2.789' },
+    keep: '800M(MLP [H, 4H]) · 4B token 시점, 배율만 바꿨습니다',
     foot: foot('예시 모양(hidden 1024). RMS = 1/√max(A, B): ' + tex(String.raw`1/\sqrt{4096} = 0.0156`) + ', ' + tex(String.raw`1/\sqrt{1024} = 0.0313`) + ', ' + tex(String.raw`1/\sqrt{512} = 0.0442`) + '. M0(4×3)는 √(3/12) = 0.5에서 × 0.2√4로 0.2. 막대는 원문의 800M ablation이고 0에서 시작.') });
 }
 {

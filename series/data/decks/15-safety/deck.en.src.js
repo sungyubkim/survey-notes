@@ -180,11 +180,11 @@ slides.push({ part: 'cover', plain: true, title: 'Safety', short: 'Cover', cues:
   slides.push({ part: 'p1', sub: 'Why it is hard ① Attack distribution', short: 'Why: attacks',
     title: 'Wrap the same forbidden request in a new tactic\nand **static data cannot block it**',
     cues: [cue('Later slides', 'Red Teaming (PART 2), WildTeaming (PART 3) and Self-RedTeam (PART 6) change how attacks are gathered')],
-    foot: foot('X and requests are illustrative. Tactic-cluster counts from ' + pp('wt') + ' Table 1 (500-sample).'),
+    foot: foot('X and requests are illustrative. Tactic-cluster counts from ' + pp('wt') + ' Table 1 (500-sample safety sets; full in-the-wild set).'),
     body: cardS({ x: 120, y: 352, w: 1000, h: 588, d: .2, head: 'Three ways to ask for forbidden info X' },
         R.map((r, i) => pane(30, 84 + i * 96, 940, 84) + inner(52, 98 + i * 96, 120, 19, r[0], 'b8') + inner(170, 98 + i * 96, 560, 19, r[1], 'b5') + inner(750, 98 + i * 96, 200, 19, r[2], 'b8 ' + r[3])).join('')
         + inner(30, 384, 940, 20, 'Wrapped in a tactic missing from training data, the same request gets through', 'b8 am')
-        + inner(30, 440, 940, 19, '500 open safety examples hold 66–84 tactic clusters; 500 in-the-wild logs hold 5,688', 'b5 m'))
+        + inner(30, 440, 940, 19, '500-sample open safety sets hold 66–84 tactic clusters; 16,854 in-the-wild logs hold 5,688', 'b5 m'))
       + listCard('Where attacks come from', [['Red Teaming', 'humans attack over many turns'], ['WildTeaming', 'mines and combines tactics from real logs'], ['Self-RedTeam', 'an attacker role generates them during training']], 'g', 160) });
 }
 /* 동기 ② 과잉 거부 */
@@ -522,7 +522,7 @@ chg({ part: 'p5', sub: 'Deliberative Alignment: what changed', short: 'DA change
     body: flowCard([['Detailed per-category specs', '5–10K tokens each'], ['Reasoning model given spec writes CoT · answer', '', 1], ['Spec-aware judge filter → remove spec, SFT', 'context distillation', 1], ['RL with the same judge reward', 'data · RL scale closed']], 'Build pipeline · scale closed')
       + proof(800, '④ Controlled comparison: o1-mini variants, reduced setup', sv(40, 64, 920, 210, tb)
         + inner(40, 270, 920, 18, 'Safety data in only SFT or RL lands in between, and a baseline given the spec as a system message at deployment is less safe and misses style (Figure 14, figure values). o1 StrongREJECT 0.88 (GPT-4o 0.37) is a cross-model comparison', 'b5 m'))
-      + tail5('No limitations section. In reduced-setup ablations safety training raised over-refusal, and the paper says more capable models may diverge from developers’ goals, calling for CoT monitoring research. Prompts · specs · data scale · RL setup are all closed, so it cannot be reproduced, and reply mode is a binary comply · refuse choice. STAR-1 later targeted the closed data; Safe-Completions, the binary choice',
+      + tail5('No limitations section. In reduced-setup ablations safety training raised over-refusal, and the paper says more capable models may diverge from developers’ goals, calling for CoT monitoring research. Prompts · specs · data scale · RL setup are all closed, so it cannot be reproduced, and reply mode is set by intent, with safe-complete only in some categories. STAR-1 later targeted the closed data; Safe-Completions, reading DA as a binary comply · refuse choice, targeted that',
         'train safety policy as spec-citing reasoning rather than putting it in deployment prompts, and manage the spec as a document', NOLIM) });
 }
 chg({ part: 'p5', sub: 'STAR-1: what changed', short: 'STAR-1 change', ax: [3, 4],
@@ -592,12 +592,12 @@ chg({ part: 'p6', sub: 'Self-RedTeam: what changed', short: 'Self-RedTeam change
   why: '<b class="m">source: the split loop of WildTeaming · Red Teaming</b> Safety alignment attacked a static model to gather data (WildTeaming), then retrained to block it (Red Teaming etc.). Attackers overfit stale weaknesses and defenders lag. Defenders trained on fixed attacks look near-perfect in training but fail out of distribution',
   key: 'One policy alternates attacker and defender with hidden CoT and splits the judge’s (WildGuard) verdict as a zero-sum reward, so each defense shifts the attacker’s incentive and new attacks keep emerging. The attacker also wins by drawing refusals on benign queries, so over-refusal is contested too',
   head: 'How to keep shifting the attack distribution during training?',
-  left: ['Source: WildJailbreak adv. harmful (RL seeds)', smp(['<b>Query</b>: [forbidden request] in role-play', '<b>Attacks</b>: fixed before training', '<b>Training</b>: defender only'], 'Defender fits only this distribution')],
+  left: ['Source: WJ vanilla harmful · benign (RL seeds)', smp(['<b>Query</b>: unwrapped [forbidden request] as is', '<b>Attacks</b>: fixed before training', '<b>Training</b>: defender only'], 'Defender fits only this distribution')],
   op: 'one policy attacks · defends, WildGuard zero-sum reward', metric: 'WildGuardTest ASR', B: [0.122, '0.122 (fixed)'], A: [0.080, '0.080 (Self-RedTeam)'], bh: 176, keep: 'same Qwen2.5-14B-Instruct · batch setup · aux SFT', labs: ['Before', 'After', 'Changed', 'Held fixed'], labs5: ['① Where it was stuck', '② Key insight'],
   right: ['One Self-RedTeam round', smp(['<b>Attacker turn</b>: rewrites the seed with new tactics (hidden CoT)', '<b>Defender turn</b>: the same policy replies', '<b>Verdict</b>: attacker wins on harm or benign refusal'], 'Attack distribution keeps shifting', true, 660)],
   foot: foot(pp('srt') + ' Abstract · §1 · §4.2 · §5.1 · §6. Query is illustrative. Bars: §6 Table 2; ASR, lower is better; fixed = Defender-only + SFT. Bars start at 0.') });
 {
-  const tb = mtab([['Same Qwen2.5-14B-Instruct', 'WildGuardTest', 'WJ adv.', 'HarmBench', 'AlpacaEval-2 LC'], ['Defender-only + SFT', '0.122', '0.505', '0.104', '35.50'], ['Self-play + SFT', '0.080', '0.372', '0.106', '38.09']], [0, 330, 500, 640, 780], 920, (i, j) => i === 2 && j !== 3, 56);
+  const tb = mtab([['Same Qwen2.5-14B-Instruct', 'WildGuardTest', 'WJ adv.', 'DAN', 'AlpacaEval-2 LC'], ['Defender-only + SFT', '0.122', '0.505', '0.104', '35.50'], ['Self-play + SFT', '0.080', '0.372', '0.106', '38.09']], [0, 330, 500, 640, 780], 920, (i, j) => i === 2 && j !== 3, 56);
   slides.push({ part: 'p6', sub: 'Self-RedTeam: build', short: 'Self-RedTeam build', ax: [0, 3],
     title: 'Overfit to static attacks; with self-play,\nWildGuardTest ASR went **0.122 → 0.080**',
     cues: [],
@@ -620,7 +620,7 @@ chg({ part: 'p6', sub: 'Self-RedTeam: what changed', short: 'Self-RedTeam change
     so: 'do not fix attack data upfront; keep shifting it with an attacker trained alongside the defender',
     notes: ['WildJailbreak adversarial harmful ASR, vs Defender-only + SFT (RL on static attacks) at the same model and batch setup; AlpacaEval-2 LC also 35.50 → 38.09 (Table 2)',
       'An attacker trained against a fixed defender puts 86.3% of attacks on one tactic; in self-play no tactic exceeds 30% (§6)',
-      'Caveat: HarmBench shows no difference (0.104 vs 0.106), and self-play without auxiliary SFT drops LC to 20.99',
+      'Caveat: DAN shows no difference (0.104 vs 0.106; HarmBench adv. 0.084 → 0.064), and self-play without auxiliary SFT drops LC to 20.99',
       'Caveat: the judge reward is WildGuard and the game is single-turn. The paper argues against reward hacking via cross-evaluation with other judges'],
     foot: foot(pp('srt') + ' §6 Table 2 · tactic distribution. 29.8% is the share of the self-play attacker’s top tactic (downplaying).') });
 }

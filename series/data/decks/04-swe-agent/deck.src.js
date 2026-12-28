@@ -447,7 +447,7 @@ chg({ part: 'p4', sub: 'SWE-rebench: 변화', short: 'rebench 변화', ax: [1, 4
       + ln(22, 196, 640, 21, '약한 verifier: 코드를 돌리지 않고 grep으로 문자열만 확인해도 통과할 수 있음', 'b8 am')],
     op: '학습된 building agent의 반복 검증 + 루프 내 hacking 탐지', metric: '구축 성공률', B: [82.6, '82.6% (검증 없음)'], A: [94, '94% (반복 검증)'], keep: '같은 held-out PR(수는 원문에 없음)에서 구축 단계 비교',
     right: ['SWE-Universe 환경', sv(22, 56, 560, 200, loop) + ln(22, 272, 660, 20, 'grep만 하는 검증 스크립트는 즉시 실패 처리', 'b8 g')],
-    foot: foot(pp('uni') + ' §1 · §2 · §2.1. grep 예는 원문이 든 약한 verifier의 예이고 특정 데이터의 사례가 아님. 막대는 구축 장 ④(Table 1)의 반복 검증 유무이고, Before 막대는 SWE-rebench 레시피가 아니라 반복 검증만 없는 설정. 막대는 0에서 시작.') });
+    foot: foot(pp('uni') + ' §1 · §2 · §2.1. grep 예는 원문이 든 약한 verifier의 예이고 특정 데이터의 사례가 아님. 막대는 구축 장 ④와 같은 §1 · §2.1 본문 값(Table 1 아님)이고, Before 막대는 SWE-rebench 레시피가 아니라 반복 검증 전 설정(다른 조건은 원문에 없음). 막대는 0에서 시작.') });
 }
 {
   const bars = hbar(0, 10, 250, 560, '반복 검증 없음', 82.6 / 100, '82.6%', 'var(--soft2)') + hbar(0, 70, 250, 560, '반복 검증', 94 / 100, '94%', NEW, 1);
@@ -472,7 +472,7 @@ chg({ part: 'p4', sub: 'Scale-SWE: 변화', short: 'Scale 변화', ax: [1, 3],
   op: '세 agent로 나눈 sandbox workflow + 궤적 동봉', metric: 'Verified, 같은 30B SFT', B: [54.8, '54.8% (SWE-Gym)'], A: [64.0, '64.0%'], keep: 'Qwen3-30B-A3B-Instruct · 같은 증류 파이프라인 · OpenHands',
   right: ['Scale-SWE 과제', ln(22, 56, 660, 20, '<b>환경 설정 agent</b>: 설치', 'b5') + ln(22, 100, 660, 20, '<b>테스트 작성 agent</b>: F2P · P2P 테스트', 'b5') + ln(22, 144, 660, 20, '<b>문제 문장 합성 agent</b>: 생성된 테스트를 보고 씀', 'b8 g')
     + ln(22, 220, 660, 20, '검증된 과제마다 증류한 궤적을 함께 공개', 'b8 g')],
-  foot: foot(pp('scale') + ' §1 · §2 · §2.1.4 · §3.2 Table 2. 막대는 구축 장 ④와 같은 값이고, Before 막대는 SWE-rebench가 아니라 SWE-Gym(SWE-smith는 54.6). 데이터셋별 궤적 수는 원문에 없음. 막대는 0에서 시작.') });
+  foot: foot(pp('scale') + ' §1 · §2 · §2.1.4 · §3.2 Table 4. 막대는 구축 장 ④와 같은 값이고, Before 막대는 SWE-rebench가 아니라 SWE-Gym(SWE-smith는 54.6). 데이터셋별 궤적 수는 원문에 없음. 막대는 0에서 시작.') });
 {
   const bars = hbar(0, 0, 250, 560, '기저 모델', 22.0 / 70, '22.0%', 'var(--soft2)') + hbar(0, 50, 250, 560, 'SWE-Gym', 54.8 / 70, '54.8%', 'var(--soft2)')
     + hbar(0, 100, 250, 560, 'SWE-smith', 54.6 / 70, '54.6%', 'var(--soft2)') + hbar(0, 150, 250, 560, 'Scale-SWE', 64.0 / 70, '64.0%', NEW, 1);
