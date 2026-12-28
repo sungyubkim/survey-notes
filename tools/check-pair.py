@@ -1,8 +1,8 @@
 """한국어판 deck.html과 영어판 deck.en.html의 장 구성이 같은지, 영어판에 한글이 남지 않았는지 검사한다: python check-pair.py <deck 폴더>
 엔진 page-render 환경의 python으로 실행한다: LD_LIBRARY_PATH=$E/lib $E/bin/python tools/check-pair.py ...
 장 수, 장마다의 part id와 마지막 단계 번호(maxB)를 비교한다. 사이트 전환 버튼이 같은 장과 단계를 열려면 이 셋이 같아야 한다.
-영어판에서는 deck 데이터(파트 이름, 해설 포함), 장마다의 화면 글, 문서 제목, 상단 바에 한글이 있거나, lang이 en이 아니거나, 페이지 오류가 나면 실패한다.
-render.py가 잡지 못하는 영어판 문제도 본다: 1920px 화면에서 상단 바 파트 탭이 넘치는지, 장마다 해설 수와 해설 패널 내용이
+영어판에서는 deck 데이터(파트 이름, 해설 포함), 장마다의 화면 글, 문서 제목, 셸 화면(막대·목차·해설 머리 줄)에 한글이 있거나, lang이 en이 아니거나, 페이지 오류가 나면 실패한다.
+render.py가 잡지 못하는 영어판 문제도 본다: 1920px 화면에서 목차 파트 이름이 잘리는지, 장마다 해설 수와 해설 패널 내용이
 한국어판과 같은지, 장마다 카드와 배치 블록(.pn, div.abs) 수가 같은지(비용 카드 같은 부품이 빠지면 줄어든다), 제목의 **굵게** 구간이 줄바꿈을 품어 별표가 그대로 보이는지, data 시리즈 카드 머리글이 표준 접두(④ Controlled comparison:)를 쓰는지.
 통과하면 장 수를 찍고 0으로, 어긋나면 이유를 찍고 1로 끝난다."""
 import os
@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 HANGUL = re.compile("[\uac00-\ud7a3]")
 STRUCT = ("({NS: __deck.NS, parts: DECK.slides.map((s) => s.part), maxB: DECK.slides.map((_, i) => __deck.maxB(i)),"
           " cues: DECK.slides.map((s) => (s.cues || []).length), titles: DECK.slides.map((s) => s.title || '')})")
-TABS = "(() => { const t = document.querySelector('#tabs'); return [t.scrollWidth, t.clientWidth]; })()"
+TABS = "[...document.querySelectorAll('#tabs .tp')].filter((t) => t.scrollWidth > t.clientWidth).map((t) => t.textContent)"
 BLOCKS = "[...document.querySelectorAll('#stage .slide')].map((s) => s.querySelectorAll('.pn, div.abs').length)"
 PANEL = "(n) => { const r = []; for (let i = 0; i < n; i++) { __deck.go(i, 0); r.push(document.querySelector('#pbody').querySelectorAll('*').length); } return r; }"
 
@@ -57,9 +57,9 @@ def main():
             for i, (a, c) in enumerate(zip(ko_pg.evaluate(BLOCKS), en_pg.evaluate(BLOCKS))):
                 if a != c:
                     bad.append(f"{i + 1}장 카드·블록 수: 한국어 {a}, 영어 {c}")
-        sw, cw = en_pg.evaluate(TABS)
-        if sw > cw:
-            bad.append(f"상단 바 파트 탭이 {sw - cw}px 넘침(PARTS 이름을 줄일 것)")
+        cut = en_pg.evaluate(TABS)
+        if cut:
+            bad.append(f"목차 파트 이름이 잘림: {', '.join(cut)}(PARTS 이름을 줄일 것)")
         for i, t in enumerate(en["titles"]):
             if any("\n" in seg for seg in re.findall(r"\*\*(.*?)\*\*", t, re.S)):
                 bad.append(f"{i + 1}장 제목의 굵게 구간이 줄을 넘음")
@@ -70,7 +70,7 @@ def main():
             bad.append(f"영어판 lang: {lang}")
         for name, text in [("deck 데이터", en_pg.evaluate("JSON.stringify(window.DECK)")),
                            ("문서 제목", en_pg.evaluate("document.title")),
-                           ("상단 바", en_pg.evaluate("document.querySelector('#bar').outerHTML"))]:
+                           ("셸 화면", en_pg.evaluate("['#bar', '#toc', '#panel .ph'].map((q) => document.querySelector(q).outerHTML).join('')"))]:
             if HANGUL.search(text):
                 bad.append(f"{name}에 한글: {sorted(set(HANGUL.findall(text)))[:20]}")
         texts = en_pg.evaluate("[...document.querySelectorAll('#stage .slide')].map((s) => s.textContent)")

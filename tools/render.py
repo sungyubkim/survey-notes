@@ -2,7 +2,7 @@
 
 사용: LD_LIBRARY_PATH=$E/lib $E/bin/python tools/render.py <deck.html> <out_dir>   (E = page-render 환경)
   light-NN.png  처음 여는 상태(라이트, 해설 패널 켬), 단계가 있으면 light-NN_B.png
-  dark-NN.png   슬라이드쇼 상태(다크, 패널·상단 바 없음), 마지막 단계
+  dark-NN.png   슬라이드쇼 상태(다크, 목차·막대·해설 없음), 마지막 단계
   overview.png  전체 장표
   checks.txt    기계 검사 결과. 첫 줄이 PASS 또는 FAIL
 
@@ -60,7 +60,7 @@ with sync_playwright() as p:
         sys.exit("FAIL: deck이 초기화되지 않았습니다.\n" + "\n".join(fails))
     if not pg.evaluate("document.fonts.check('16px SNSans')"):
         fails.append("SNSans 글꼴이 로드되지 않음")
-    pg.mouse.move(960, 800)  # 위쪽 가장자리에 있으면 슬라이드쇼에서 상단 바가 나온다
+    pg.mouse.move(960, 800)  # 무대 가운데에 둔다. 전체 장표 사진에서 썸네일의 hover 테두리가 찍히지 않게 한다
     pg.wait_for_timeout(2500)  # 처음 열 때 도는 표지 등장 효과가 끝나기를 기다린다
     count = pg.evaluate("window.__deck.NS")
     steps = [pg.evaluate(f"window.__deck.maxB({i})") for i in range(count)]

@@ -10,14 +10,13 @@ function el(o, inner) {
   if (o.style) style.push(o.style);
   const still = o.b === null;
   const cls = [(o.x != null || o.y != null) && !o.rel ? 'abs' : '', o.cls || '', still ? '' : o.k || 'rise'].filter(Boolean).join(' ');
-  const tag = o.tag || 'div';
-  return '<' + tag + ' class="' + cls + '"' + (still ? '' : ' data-b="' + (o.b || 0) + '"') + (style.length ? ' style="' + style.join(';') + '"' : '') + '>' + (inner == null ? '' : inner) + '</' + tag + '>';
+  return '<' + (o.tag || 'div') + ' class="' + cls + '"' + (still ? '' : ' data-b="' + (o.b || 0) + '"') + (style.length ? ' style="' + style.join(';') + '"' : '') + '>' + (inner == null ? '' : inner) + '</' + (o.tag || 'div') + '>';
 }
 
-/* 카드: 머리글 띠(o.head가 있을 때, 높이 70)와 내용 */
+/* 카드: 머리글(o.head가 있을 때, 높이 70)과 내용. 머리글은 카드와 함께 나타나므로 등장 효과가 없다 */
 function card(o, inner) {
-  const head = o.head ? '<div class="hd ' + (o.headCls || '') + '">' + o.head + '</div>' : '';
-  return el(Object.assign({}, o, { cls: 'pn ' + (o.cls || '') }), head + (inner || ''));
+  const box = Object.assign({}, o, { cls: 'pn ' + (o.cls || '') });
+  return el(box, (o.head ? el({ cls: 'hd ' + (o.headCls || ''), b: null }, o.head) : '') + (inner || ''));
 }
 
 /* 표지 오른쪽 장식: 동심원 호와 점 격자. 테마 CSS가 색을 정한다 */

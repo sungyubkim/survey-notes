@@ -9,10 +9,11 @@
 <style>{{SHELL_CSS}}</style>
 </head>
 <body class="pOpen">
-<nav id="bar"><button id="home"><i></i><b id="docTitle">{{TITLE}}</b></button><div id="tabs"></div><div class="tools"><button id="cPrev">«</button><button id="bPrev">‹</button><button id="pg"></button><button id="bNext">›</button><button id="cNext">»</button><button id="bNar"></button><button id="bTheme">◐</button><button id="bOv"></button><button id="bShow"></button></div></nav>
+<nav id="toc"><div id="tabs"></div></nav>
 <div id="viewport"><div class="reveal"><div class="slides" id="stage"></div></div></div>
-<aside id="panel"><div class="ph"><div class="pc" id="pcap"></div><div class="pt" id="ptit"></div></div><div class="pb" id="pbody"></div></aside>
-<div id="ov"></div><div id="hint"></div><div id="hot"></div>
+<nav id="bar"><div class="bar-l"><button id="bToc"></button><span id="brand"></span></div><div class="bar-c"><button id="bPrev">‹</button><button id="pg"></button><button id="bNext">›</button></div><div class="bar-r"><button id="bNar"></button><button id="bTheme">◐</button><button id="bOv"></button><button id="bShow"></button></div></nav>
+<aside id="panel"><div class="ph"><b class="pk"></b><span class="pc"></span><span class="pt"></span><i class="px"></i></div><div class="pb" id="pbody"></div></aside>
+<div id="ov"></div><div id="hint"></div>
 <script>{{REVEAL_JS}}</script>
 <script>
 window.DECK_META = { title: {{TITLE_JSON}}, date: {{DATE_JSON}} };

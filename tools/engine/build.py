@@ -1,6 +1,6 @@
 """deck.js 하나를 오프라인 단일 HTML로 빌드한다.
 
-사용: python build.py <out.html> --deck <deck.js> --title "<제목>" --date <머리 줄 날짜> [--lang ko|en]
+사용: python build.py <out.html> --deck <deck.js> --title "<제목>" --date <컨트롤 막대 날짜> [--lang ko|en]
 필요: fontTools와 brotli(page-render 환경에 있음).
 
 넣는 것: reveal.js(vendor/, MIT), 셸(shell.html · shell.css · shell.js · lib.js), deck.js, 글꼴.

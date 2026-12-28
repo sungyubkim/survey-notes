@@ -13,17 +13,15 @@
  *    arXiv가 아닌 출처는 ref(글, URL)로 직접 링크를 단다.
  *    링크를 눌러도 엔진의 '클릭하면 다음 장' 동작이 일어나지 않게 막는다.
  * 3. 테마
- *    엔진은 창 너비 1000px 이하에서 테마 버튼(#bTheme)을 숨기는데, 휴대폰에서도 고를 수 있게 다시 보인다.
- *    고른 테마가 없으면(localStorage의 explainer-theme) 엔진은 라이트로 시작하지만, OS 설정을 따르게 바꾼다.
- *    사이트(site/index.template.html)도 같은 키를 읽으므로 사이트와 deck의 테마가 같다.
+ *    셸은 저장값이 없으면 OS 설정을 따르고 테마 버튼(#bTheme)을 모든 폭에서 보인다. 아래 두 규칙은 같은 동작을 다시 정할 뿐이다.
+ *    고른 테마는 localStorage의 explainer-theme에 있다. 사이트(site/index.template.html)도 같은 키를 읽으므로 사이트와 deck의 테마가 같다.
  * 4. 휴대폰 화면
  *    주 입력이 터치이고 짧은 변이 600px 이하인 화면에서만 켜진다(PORT, LAND. 사이트 틀도 같은 두 조건을 쓴다).
- *    세로: 슬라이드 높이를 폭의 9/16로 고정하고 해설을 그 아래 한 칸으로 펼친다. 파트 탭과 슬라이드쇼 버튼은 숨긴다.
+ *    세로: 셸 배치가 슬라이드를 폭에 맞춰 맨 위에 두고, 그 아래 컨트롤 막대와 한 열짜리 해설을 둔다. 여기서는 슬라이드쇼 버튼만 숨긴다.
  *    가로: 엔진의 슬라이드쇼를 저절로 켜고, 세로로 돌리면 스크립트가 켠 경우에만 끈다. 아이폰에는 전체화면 API와 Esc가 없어
- *    슬라이드쇼에서 나올 길이 이것뿐이다.
- *    가로에서는 마우스로 위 가장자리를 가리키면 바를 내리는 엔진 띠(#hot)를 숨긴다. 터치로 한 번 닿으면 바가 다시 올라가지 않는다.
+ *    슬라이드쇼에서 나올 길이 이것뿐이다. 가로에서는 키 안내(#hint)를 숨긴다.
  *    두 방향 모두 슬라이드를 좌우로 스와이프하면 엔진의 다음·이전 버튼을 누른다.
- *    기대는 엔진 요소: #viewport, #panel(.ph, .pb), 아래 띠 모드(data-pm=bottom), #tabs, #bPrev, #bNext, #bShow, #hint, #hot, body.show.
+ *    기대는 엔진 요소: #viewport, #bPrev, #bNext, #bShow, #hint, body.show, #bTheme.
  *    셸(tools/engine/shell.*)을 고치면 이 요소들이 그대로인지 확인한다.
  * 5. 지도 장(mapSlide)
  *    deck마다 한 그림(transformer: 모델 구조, data: 데이터 파이프라인)을 칸 목록 M과 고정 선 wires로 정하고, 모든 지도 장이 같은 좌표로 그린다.
@@ -132,13 +130,9 @@ addEventListener('load', () => document.fonts.ready.then(() => {
   const PORT = '(pointer:coarse) and (orientation:portrait) and (max-width:600px)';
   const LAND = '(pointer:coarse) and (orientation:landscape) and (max-height:600px)';
   document.head.insertAdjacentHTML('beforeend', '<style>'
-    + '@media ' + PORT + '{#tabs,#bShow{display:none}'
-    + 'body.pOpen[data-pm=bottom] #viewport{bottom:auto;height:56.25vw}'
-    + 'body.pOpen[data-pm=bottom] #panel{top:calc(var(--barh) + 56.25vw);height:auto;flex-direction:column}'
-    + 'body[data-pm=bottom] #panel .ph{flex:none;border-right:0;border-bottom:1px solid var(--line)}'
-    + 'body[data-pm=bottom] #panel .pb{grid-template-columns:1fr}}'
+    + '@media ' + PORT + '{#bShow{display:none}}'
     + '@media ' + PORT + ',' + LAND + '{#viewport{touch-action:manipulation}}'
-    + '@media ' + LAND + '{#hint,body.show #hot{display:none}}'
+    + '@media ' + LAND + '{#hint{display:none}}'
     + '</style>');
   const port = matchMedia(PORT), land = matchMedia(LAND), $ = (id) => document.getElementById(id);
   let autoShow = false;
