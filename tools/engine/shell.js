@@ -178,6 +178,7 @@
   byId('bNar').classList.toggle('on', body.classList.contains('pOpen'));
   body.classList.toggle('tocOpen', wide.matches);
   wide.addEventListener('change', () => flip('tocOpen', wide.matches));
+  body.addEventListener('click', (e) => { if (e.target === body && !wide.matches && body.classList.contains('tocOpen')) flip('tocOpen', false); });
   buildToc();
   window.__deck = { go: (s, b, a) => jump(s, b, !!a), state: () => ({ s: S, b: B }), maxB, NS };
   const m = /#s=(\d+)(?:,(\d+))?/.exec(location.hash);

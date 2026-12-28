@@ -87,7 +87,7 @@
   body:has(.viewer) #lang { display:none; }  /* 뷰어에서는 상단 바의 언어 pill을 씁니다 */
   button.pill { border:0; background:none; color:inherit; font:inherit; font-size:13.5px; cursor:pointer; }
   @media (max-width:760px) { .l-head { flex-direction:column; align-items:flex-start; } .l-head .art { width:160px; height:160px; font-size:76px; } .bar .ttl span { display:none; } }
-  /* 휴대폰: deck의 tools/deck-common.js(머리 주석 4번)와 같은 두 조건입니다. 세로는 보기 화면 바를 한 줄에 맞추고, 가로는 바를 숨겨 deck 슬라이드쇼가 화면을 채웁니다. */
+  /* 휴대폰: deck의 tools/deck-common.js(머리 주석 4번)와 같은 두 조건입니다. 세로는 보기 화면 바를 한 줄에 맞추고, 가로는 바를 숨겨 deck이 화면 높이를 모두 씁니다. */
   @media (pointer:coarse) and (orientation:portrait) and (max-width:600px), (pointer:coarse) and (orientation:landscape) and (max-height:600px) {
     .pill, .play, .search, #lang { height:44px; } #theme { width:44px; height:44px; } #lang { right:68px; } }
   @media (pointer:coarse) and (orientation:portrait) and (max-width:600px) {

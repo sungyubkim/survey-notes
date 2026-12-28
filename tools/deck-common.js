@@ -17,11 +17,11 @@
  *    고른 테마는 localStorage의 explainer-theme에 있다. 사이트(site/index.template.html)도 같은 키를 읽으므로 사이트와 deck의 테마가 같다.
  * 4. 휴대폰 화면
  *    주 입력이 터치이고 짧은 변이 600px 이하인 화면에서만 켜진다(PORT, LAND. 사이트 틀도 같은 두 조건을 쓴다).
- *    세로: 셸 배치가 슬라이드를 폭에 맞춰 맨 위에 두고, 그 아래 컨트롤 막대와 한 열짜리 해설을 둔다. 여기서는 슬라이드쇼 버튼만 숨긴다.
- *    가로: 엔진의 슬라이드쇼를 저절로 켜고, 세로로 돌리면 스크립트가 켠 경우에만 끈다. 아이폰에는 전체화면 API와 Esc가 없어
- *    슬라이드쇼에서 나올 길이 이것뿐이다. 가로에서는 키 안내(#hint)를 숨긴다.
- *    두 방향 모두 슬라이드를 좌우로 스와이프하면 엔진의 다음·이전 버튼을 누른다.
- *    기대는 엔진 요소: #viewport, #bPrev, #bNext, #bShow, #hint, body.show, #bTheme.
+ *    세로: 셸 배치가 슬라이드를 폭에 맞춰 맨 위에 두고, 그 아래 컨트롤 막대와 한 열짜리 해설을 둔다.
+ *    가로: 셸 배치가 슬라이드를 화면 높이에 맞추고 해설을 오른쪽 칸에 둔다.
+ *    두 방향 모두 슬라이드쇼 버튼을 숨긴다. 아이폰에는 전체화면 API와 Esc가 없어 슬라이드쇼에 들어가면 나올 길이 없다.
+ *    두 방향 모두 슬라이드를 좌우로 스와이프하거나 슬라이드의 왼쪽 · 오른쪽 절반을 탭하면 엔진의 이전 · 다음 버튼을 누른다. 링크를 탭하면 넘기지 않는다.
+ *    기대는 엔진 요소: #viewport, #bPrev, #bNext, #bShow, #bTheme.
  *    셸(tools/engine/shell.*)을 고치면 이 요소들이 그대로인지 확인한다.
  * 5. 지도 장(mapSlide)
  *    deck마다 한 그림(transformer: 모델 구조, data: 데이터 파이프라인)을 칸 목록 M과 고정 선 wires로 정하고, 모든 지도 장이 같은 좌표로 그린다.
@@ -130,19 +130,10 @@ addEventListener('load', () => document.fonts.ready.then(() => {
   const PORT = '(pointer:coarse) and (orientation:portrait) and (max-width:600px)';
   const LAND = '(pointer:coarse) and (orientation:landscape) and (max-height:600px)';
   document.head.insertAdjacentHTML('beforeend', '<style>'
-    + '@media ' + PORT + '{#bShow{display:none}}'
-    + '@media ' + PORT + ',' + LAND + '{#viewport{touch-action:manipulation}}'
-    + '@media ' + LAND + '{#hint{display:none}}'
+    + '@media ' + PORT + ',' + LAND + '{#bShow{display:none} #viewport{touch-action:manipulation}}'
     + '</style>');
   const port = matchMedia(PORT), land = matchMedia(LAND), $ = (id) => document.getElementById(id);
-  let autoShow = false;
-  const syncShow = () => {
-    const show = document.body.classList.contains('show');
-    if (land.matches ? !show : show && autoShow) { $('bShow').click(); autoShow = land.matches; }
-  };
   addEventListener('DOMContentLoaded', () => {
-    syncShow();
-    land.addEventListener('change', syncShow);
     const vp = $('viewport');
     let t0 = null;
     vp.addEventListener('touchstart', (e) => { t0 = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
@@ -152,6 +143,10 @@ addEventListener('load', () => document.fonts.ready.then(() => {
       if (!s || !(port.matches || land.matches) || (window.visualViewport && visualViewport.scale > 1)) return;
       const dx = t.clientX - s.x, dy = t.clientY - s.y;
       if (Math.abs(dx) >= 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) $(dx < 0 ? 'bNext' : 'bPrev').click();
+      else if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && !(e.target.closest && e.target.closest('a'))) {
+        const r = vp.getBoundingClientRect();
+        $(t.clientX < r.left + r.width / 2 ? 'bPrev' : 'bNext').click();
+      }
     }, { passive: true });
   });
 }
