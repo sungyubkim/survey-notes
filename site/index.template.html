@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey Notes</title>
+<style>
+  :root { --bg:#fbfbfd; --bg2:#f5f5f7; --card:#fff; --fg:#1d1d1f; --sub:#6e6e73; --ter:#86868b; --sep:rgba(0,0,0,.09); --accent:#0071e3;
+          --shadow:0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.07); --shadow-hi:0 2px 6px rgba(0,0,0,.06), 0 22px 48px rgba(0,0,0,.16);
+          --glass:rgba(251,251,253,.72); color-scheme:light;
+          --font:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+          --mono:ui-monospace, "SF Mono", Menlo, monospace; }
+  :root[data-theme=dark] { --bg:#000; --bg2:#111113; --card:#1c1c1e; --fg:#f5f5f7; --sub:#a1a1a6; --ter:#86868b; --sep:rgba(255,255,255,.12); --accent:#2997ff;
+          --shadow:0 0 0 .5px rgba(255,255,255,.07); --shadow-hi:0 0 0 .5px rgba(255,255,255,.14), 0 24px 56px rgba(0,0,0,.7); --glass:rgba(18,18,20,.72); color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body { background:var(--bg); color:var(--fg); font:17px/1.47 var(--font); -webkit-font-smoothing:antialiased; letter-spacing:-.012em; }
+  a { color:inherit; text-decoration:none; }
+  img { display:block; }
+  .back { display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-size:15px; }
+  .back:hover { text-decoration:underline; }
+  .search { height:36px; width:280px; border-radius:10px; border:0; background:var(--bg2); padding:0 14px 0 34px; font:inherit; font-size:15px; color:var(--fg); outline:0;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2386868b' stroke-width='1.8'%3E%3Ccircle cx='6' cy='6' r='4.8'/%3E%3Cpath d='M9.6 9.6L13 13' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat:no-repeat; background-position:12px 50%; }
+  .search:focus { box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .empty { color:var(--sub); padding:40px 0; }
+
+  /* ===== list ===== */
+  .l-wrap { max-width:1000px; margin:0 auto; padding:56px 28px 120px; }
+  .l-wrap > h1 { font-size:40px; letter-spacing:-.03em; margin:0 0 4px; }
+  .l-wrap > p { color:var(--sub); margin:0 0 28px; }
+  .art { border-radius:12px; display:grid; place-items:center; color:#fff; flex:none; position:relative; overflow:hidden;
+         box-shadow:0 10px 30px rgba(0,0,0,.18); }
+  .art.t { background:radial-gradient(120% 120% at 0% 0%, #34e27a 0%, #0fb5a5 45%, #0b5f5a 100%); }
+  .art.d { background:radial-gradient(120% 120% at 0% 0%, #5aa0ff 0%, #6b5cff 50%, #2a1f7a 100%); }
+  .art svg { position:relative; width:74%; height:74%; overflow:visible; filter:drop-shadow(0 2px 6px rgba(0,0,0,.25)); }
+  .l-albums { border-top:.5px solid var(--sep); }
+  .l-album { display:flex; align-items:center; gap:22px; padding:18px 8px; border-bottom:.5px solid var(--sep); border-radius:12px; transition:background .15s; }
+  .l-album:hover { background:var(--bg2); }
+  .l-album .art { width:112px; height:112px; font-size:52px; }
+  .l-album .mid { flex:1; min-width:0; }
+  .l-album h2 { margin:0; font-size:22px; letter-spacing:-.02em; }
+  .l-album small { color:var(--ter); font-size:13.5px; }
+  .l-album p { margin:4px 0 0; color:var(--sub); font-size:15px; line-height:1.45; }
+  .l-album .chev { color:var(--ter); font-size:22px; }
+  .l-head { display:flex; gap:32px; align-items:flex-end; margin:24px 0 32px; }
+  .l-head .art { width:232px; height:232px; font-size:108px; border-radius:16px; }
+  .l-head small { font-size:13px; font-weight:600; color:var(--sub); text-transform:uppercase; letter-spacing:.04em; }
+  .l-head h1 { font-size:44px; line-height:1.08; letter-spacing:-.03em; margin:6px 0 10px; }
+  .l-head p { margin:0 0 18px; color:var(--sub); font-size:16px; line-height:1.5; }
+  .l-btns { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .play { height:36px; padding:0 18px; border-radius:999px; background:var(--accent); color:#fff; font-size:15px; font-weight:600; display:inline-flex; align-items:center; gap:8px; }
+  .l-table { border-top:.5px solid var(--sep); }
+  .l-row { display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:14px; padding:11px 12px; border-radius:10px; }
+  .l-row + .l-row { box-shadow:0 -.5px 0 var(--sep); }
+  .l-row:hover, .l-row.sel { background:var(--bg2); box-shadow:none; }
+  .l-row.sel { outline:2px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+  .l-row .n { font:500 14px var(--mono); color:var(--ter); text-align:right; }
+  .l-row:hover .n, .l-row.sel .n { color:var(--accent); }
+  .l-row b { font-size:16px; font-weight:600; display:block; }
+  .l-row span { font-size:14px; color:var(--sub); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .l-row .k { font-size:13px; color:var(--ter); }
+  .l-hint { font-size:12.5px; color:var(--ter); margin-top:14px; }
+
+  /* ===== viewer ===== */
+  .viewer { position:fixed; inset:0; display:flex; flex-direction:column; background:#000; }
+  .bar { height:48px; flex:none; display:flex; align-items:center; gap:10px; padding:0 12px; background:var(--glass); border-bottom:.5px solid var(--sep);
+         -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); font-size:14px; }
+  .bar .ttl { flex:1; text-align:center; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bar .ttl b { font-weight:600; } .bar .ttl span { color:var(--sub); margin-left:8px; }
+  .bar .nav { display:flex; gap:4px; }
+  .pill { height:30px; padding:0 12px; border-radius:999px; display:inline-flex; align-items:center; gap:5px; font-size:13.5px; white-space:nowrap; }
+  .pill:hover { background:var(--sep); }
+  .pill.off { opacity:.3; pointer-events:none; }
+  .stage { flex:1; position:relative; }
+  .stage iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#000; opacity:0; transition:opacity .25s; }
+  .stage iframe.ready { opacity:1; }
+  .spin { position:absolute; left:50%; top:50%; width:26px; height:26px; margin:-13px; border-radius:50%; border:2.5px solid rgba(255,255,255,.2); border-top-color:#fff; animation:r .8s linear infinite; }
+  @keyframes r { to { transform:rotate(360deg); } }
+  #theme { position:fixed; top:14px; right:16px; z-index:10; width:36px; height:36px; border-radius:50%; border:.5px solid var(--sep); background:var(--glass);
+           -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); color:var(--fg); font-size:17px; cursor:pointer; }
+  #theme:hover { background:var(--bg2); }
+  body:has(.viewer) #theme { display:none; }  /* 뷰어에서는 deck 바의 ◐ 버튼을 씁니다 */
+  #lang { position:fixed; top:14px; right:60px; z-index:10; height:36px; padding:0 14px; border-radius:999px; border:.5px solid var(--sep); background:var(--glass);
+          -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); color:var(--fg); font:inherit; font-size:14px; cursor:pointer; }
+  #lang:hover { background:var(--bg2); }
+  body:has(.viewer) #lang { display:none; }  /* 뷰어에서는 상단 바의 언어 pill을 씁니다 */
+  button.pill { border:0; background:none; color:inherit; font:inherit; font-size:13.5px; cursor:pointer; }
+  @media (max-width:760px) { .l-head { flex-direction:column; align-items:flex-start; } .l-head .art { width:160px; height:160px; font-size:76px; } .bar .ttl span { display:none; } }
+  /* 휴대폰: deck의 tools/deck-common.js(머리 주석 4번)와 같은 두 조건입니다. 세로는 보기 화면 바를 한 줄에 맞추고, 가로는 바를 숨겨 deck 슬라이드쇼가 화면을 채웁니다. */
+  @media (pointer:coarse) and (orientation:portrait) and (max-width:600px), (pointer:coarse) and (orientation:landscape) and (max-height:600px) {
+    .pill, .play, .search, #lang { height:44px; } #theme { width:44px; height:44px; } #lang { right:68px; } }
+  @media (pointer:coarse) and (orientation:portrait) and (max-width:600px) {
+    .bar a[target] { display:none; } .bar .nav a.pill:not([target]) { font-size:0; }
+    .l-album { gap:14px; } .l-album .art { width:72px; height:72px; font-size:34px; } }
+  @media (pointer:coarse) and (orientation:landscape) and (max-height:600px) { .viewer .bar { display:none; } }
+</style>
+<script>
+/* 테마는 목록의 ◐ 버튼이나 deck의 ◐ 버튼이 localStorage(explainer-theme)에 저장한 값을 따르고, 없으면 OS 설정을 따릅니다.
+   iframe 안 deck에서 바꾸면 storage 이벤트로 바로 반영합니다(같은 origin일 때만 저장소를 공유합니다). */
+const applyTheme = () => {
+  let t = null;
+  try { t = localStorage.getItem('explainer-theme'); } catch (e) {}
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+};
+applyTheme();
+addEventListener('storage', (e) => { if (e.key === 'explainer-theme') applyTheme(); });
+/* 화면 언어는 언어 버튼이 localStorage(survey-notes-lang)에 저장한 값을 따르고, 없으면 브라우저 언어가 ko로 시작할 때 한국어, 아니면 영어입니다. */
+let lang = null;
+try { lang = localStorage.getItem('survey-notes-lang'); } catch (e) {}
+if (lang !== 'ko' && lang !== 'en') lang = (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+document.documentElement.lang = lang;
+const toggleTheme = () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('explainer-theme', t); } catch (e) {}
+};
+</script>
+</head>
+<body>
+<button id="lang" onclick="toggleLang()"></button><button id="theme" onclick="toggleTheme()">◐</button>
+<div id="app"></div>
+<script>
+const M = /*MANIFEST*/null;
+const app = document.getElementById('app');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const chev = '<svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 1.5l-5 5 5 5"/></svg>';
+const chevR = '<svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg>';
+const playI = '<svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 1l9 5-9 5z" fill="currentColor"/></svg>';
+const key = (s) => (s.id === 'transformer' ? 't' : 'd');
+const link = (s, d) => `#/${s.id}/${d.id}`;
+const TEXT = {
+  ko: { intro: '주요 연구가 어떤 한계를 이어받아 다음 연구로 넘어갔는지, 주제마다 슬라이드 한 벌로 정리했습니다.', play: '처음부터 보기',
+        hint: '↑ ↓ 로 고르고 Enter로 엽니다 · / 로 검색', empty: '맞는 topic이 없습니다.', prev: '이전', next: '다음', tab: '새 탭', theme: '밝게/어둡게', other: 'English' },
+  en: { intro: 'One slide deck per topic, tracing how each major work inherited the limits of the one before it.', play: 'Play from start',
+        hint: '↑ ↓ to choose, Enter to open · / to search', empty: 'No matching topics.', prev: 'Previous', next: 'Next', tab: 'New tab', theme: 'Light/dark', other: '한국어' },
+};
+const tx = (k) => TEXT[lang][k];
+const pick = (d) => (lang === 'en' && d.en ? d.en : d);  // 영어판이 없는 deck은 영어 화면에서도 한국어 deck을 엽니다
+const descOf = (s) => (lang === 'en' ? s.desc_en : s.desc);
+
+/* 시리즈 그림: Transformer는 "Attention Is All You Need"의 블록 도식(attention · FFN · residual · N×), 데이터는 database 원통과 환경 피드백 고리 */
+const ICON_T = `<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="27" y="14" width="46" height="66" rx="8" fill="rgba(255,255,255,.08)"/>
+  <path d="M50 94 V74 M50 74 H81 V47.5 H67 M50 42.5 H81 V21.5 H67" />
+  <path d="M50 74 V66 M50 74 H38 V66 M50 74 H62 V66"/>
+  <rect x="33" y="52" width="34" height="14" rx="3.5" fill="#fff" stroke="none"/>
+  <rect x="33" y="45" width="34" height="5" rx="2" fill="rgba(255,255,255,.4)" stroke="none"/>
+  <path d="M50 45 V40"/>
+  <rect x="33" y="26" width="34" height="14" rx="3.5" fill="rgba(255,255,255,.6)" stroke="none"/>
+  <rect x="33" y="19" width="34" height="5" rx="2" fill="rgba(255,255,255,.4)" stroke="none"/>
+  <path d="M50 19 V5 M44 11 L50 5 L56 11"/>
+  <text x="13" y="52" fill="#fff" stroke="none" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, sans-serif">N×</text>
+</svg>`;
+const ICON_D = `<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 24 V70 C20 78 34 84 46 84 C58 84 72 78 72 70 V24" fill="rgba(255,255,255,.1)"/>
+  <ellipse cx="46" cy="24" rx="26" ry="9" fill="rgba(255,255,255,.95)" stroke="none"/>
+  <path d="M20 39 C20 47 34 52 46 52 C58 52 72 47 72 39 M20 55 C20 63 34 68 46 68 C58 68 72 63 72 55" stroke-opacity=".75"/>
+  <circle cx="74" cy="74" r="17" fill="rgba(20,10,80,.55)" stroke="none"/>
+  <path d="M63 70 A11 11 0 0 1 83 66 M85 78 A11 11 0 0 1 65 82"/>
+  <path d="M84 59 L83.5 66.5 L76 66 M64 89 L64.5 81.5 L72 82"/>
+</svg>`;
+
+/* ---------- 목록 ---------- */
+const C = {
+  art: (s) => `<div class="art ${key(s)}">${s.id === 'transformer' ? ICON_T : ICON_D}</div>`,
+  home() {
+    return `<div class="l-wrap"><h1>Survey Notes</h1><p>${tx('intro')}</p>
+      <div class="l-albums">${M.map((s) => `<a class="l-album" href="#/${s.id}">${C.art(s)}<div class="mid"><small>Series · ${s.decks.length} topics</small><h2>${esc(s.name)}</h2><p>${esc(descOf(s))}</p></div><span class="chev">›</span></a>`).join('')}</div></div>`;
+  },
+  series(s) {
+    return `<div class="l-wrap"><a class="back" href="#/">${chev} Survey Notes</a><div class="l-head">${C.art(s)}<div><small>Series · ${s.decks.length} topics</small><h1>${esc(s.name)}</h1><p>${esc(descOf(s))}</p>
+      <div class="l-btns"><a class="play" href="${link(s, s.decks[0])}">${playI} ${tx('play')}</a><input class="search" placeholder="Search topics" autocomplete="off"></div></div></div>
+      <div class="l-table" data-list></div><div class="l-hint">${tx('hint')}</div></div>`;
+  },
+  items: (s, list) => list.map((d) => `<a class="l-row" href="${link(s, d)}" data-href="${pick(d).href}"><div class="n">${esc(d.num)}</div><div><b>${esc(pick(d).title)}</b><span>${esc(pick(d).sub)}</span></div><div class="k">${chevR}</div></a>`).join(''),
+};
+
+
+function seriesPage(s) {
+  app.innerHTML = C.series(s);
+  const box = app.querySelector('[data-list]'), input = app.querySelector('.search');
+  let sel = -1;
+  const draw = () => {
+    const q = input.value.trim().toLowerCase();
+    const hit = s.decks.filter((d) => !q || (pick(d).title + ' ' + pick(d).sub).toLowerCase().includes(q));
+    box.innerHTML = C.items(s, hit) || `<div class="empty">${tx('empty')}</div>`;
+    sel = -1;
+  };
+  input.oninput = draw; draw();
+  // 키보드로 훑고 엽니다
+  onkeydown = (e) => {
+    if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); return; }
+    const rows = [...box.querySelectorAll('.l-row')];
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); input.blur();
+      sel = Math.max(0, Math.min(rows.length - 1, sel + (e.key === 'ArrowDown' ? 1 : -1)));
+      rows.forEach((r, i) => r.classList.toggle('sel', i === sel)); rows[sel]?.scrollIntoView({ block: 'nearest' }); prefetch(rows[sel]?.dataset.href);
+    } else if (e.key === 'Enter' && sel >= 0) location.hash = rows[sel].getAttribute('href');
+  };
+}
+
+function viewer(s, i, pos) {
+  const d = pick(s.decks[i]), prev = s.decks[i - 1], next = s.decks[i + 1];
+  document.title = `${d.title} · ${s.name}`;
+  app.innerHTML = `<div class="viewer"><div class="bar"><a class="pill" href="#/${s.id}">${chev}&nbsp;${esc(s.name)}</a>
+      <div class="ttl"><b>${esc(d.title)}</b><span>${esc(d.sub)}</span></div>
+      <div class="nav"><a class="pill ${prev ? '' : 'off'}" href="${prev ? link(s, prev) : '#'}" title="${esc(prev && pick(prev).title)}">${chev}&nbsp;${tx('prev')}</a>
+        <a class="pill ${next ? '' : 'off'}" href="${next ? link(s, next) : '#'}" title="${esc(next && pick(next).title)}">${tx('next')}&nbsp;${chevR}</a>
+        <a class="pill" href="${d.href}" target="_blank" rel="noopener">${tx('tab')}</a><button class="pill" onclick="toggleLang()">${tx('other')}</button></div></div>
+    <div class="stage"><div class="spin"></div><iframe src="${d.href}${pos || ''}" title="${esc(d.title)}" allow="fullscreen" allowfullscreen></iframe></div></div>`;
+  const f = app.querySelector('iframe');
+  f.onload = () => { f.classList.add('ready'); f.focus(); if (next) prefetch(pick(next).href); };  // 방향키가 바로 먹도록 포커스를 넘기고 다음 deck을 미리 받습니다
+}
+
+/* 언어를 뒤집어 저장하고 지금 화면을 다시 그립니다. 보기 화면이면 iframe 안 deck의 지금 장과 단계를 #s=N,B로 넘겨 다른 언어판의 같은 자리를 엽니다. */
+function toggleLang() {
+  let pos = '';
+  try { const st = app.querySelector('iframe')?.contentWindow.__deck.state(); if (st) pos = `#s=${st.s + 1},${st.b}`; } catch (e) {}
+  lang = lang === 'ko' ? 'en' : 'ko';
+  try { localStorage.setItem('survey-notes-lang', lang); } catch (e) {}
+  document.documentElement.lang = lang;
+  route(pos);
+}
+
+const fetched = new Set();
+function prefetch(href) {
+  if (!href || fetched.has(href)) return;
+  fetched.add(href);
+  document.head.insertAdjacentHTML('beforeend', `<link rel="prefetch" href="${href}">`);
+}
+addEventListener('pointerover', (e) => prefetch(e.target.closest?.('[data-href]')?.dataset.href));
+
+function route(pos) {
+  onkeydown = null;
+  document.getElementById('lang').textContent = tx('other');
+  document.getElementById('theme').title = tx('theme');
+  const [sid, did] = location.hash.replace(/^#\/?/, '').split('/');
+  const s = M.find((x) => x.id === sid);
+  const i = s ? s.decks.findIndex((d) => d.id === did) : -1;
+  if (i >= 0) return viewer(s, i, pos);
+  document.title = s ? s.name : 'Survey Notes';
+  s ? seriesPage(s) : (app.innerHTML = C.home());
+  scrollTo(0, 0);
+}
+
+addEventListener('hashchange', () => route());
+route();
+</script>
+</body>
+</html>

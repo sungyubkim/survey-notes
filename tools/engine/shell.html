@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<style>{{FONT_CSS}}</style>
+<style>{{REVEAL_CSS}}</style>
+<style>{{SHELL_CSS}}</style>
+</head>
+<body class="pOpen">
+<nav id="bar"><button id="home"><i></i><b id="docTitle">{{TITLE}}</b></button><div id="tabs"></div><div class="tools"><button id="cPrev">«</button><button id="bPrev">‹</button><button id="pg"></button><button id="bNext">›</button><button id="cNext">»</button><button id="bNar"></button><button id="bTheme">◐</button><button id="bOv"></button><button id="bShow"></button></div></nav>
+<div id="viewport"><div class="reveal"><div class="slides" id="stage"></div></div></div>
+<aside id="panel"><div class="ph"><div class="pc" id="pcap"></div><div class="pt" id="ptit"></div></div><div class="pb" id="pbody"></div></aside>
+<div id="ov"></div><div id="hint"></div><div id="hot"></div>
+<script>{{REVEAL_JS}}</script>
+<script>
+window.DECK_META = { title: {{TITLE_JSON}}, date: {{DATE_JSON}} };
+{{LIB_JS}}
+{{DECK_JS}}
+</script>
+<script>{{SHELL_JS}}</script>
+</body>
+</html>
