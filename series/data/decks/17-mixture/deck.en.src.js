@@ -159,7 +159,7 @@ slides.push({ part: 'cover', plain: true, title: 'Mixture', short: 'Cover', cues
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:118px;line-height:1.15' }, 'Mixture')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'From Tulu 3 to 2026 specialist distillation · 9 key recipes') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'From Tulu 3 to 2026 specialist distillation') });
 
 /* ---------- PART 1 개요 ---------- */
 {

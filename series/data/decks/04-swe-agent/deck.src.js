@@ -160,7 +160,7 @@ slides.push({ part: 'cover', plain: true, title: 'SWE Agent', short: '표지', c
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:104px;line-height:1.15' }, 'SWE Agent')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'SWE-Gym에서 수십만 환경과 레이블 감사까지 · 핵심 데이터 9개') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'SWE-Gym에서 수십만 환경과 레이블 감사까지') });
 
 /* ---------- PART 1 개요 ---------- */
 {

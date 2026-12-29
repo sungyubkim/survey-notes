@@ -154,7 +154,7 @@ slides.push({ part: 'cover', plain: true, title: 'Linear Attention / SSM', short
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:118px;line-height:1.2' }, 'Linear Attention /<br>SSM')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'Linear Transformer에서 Gated DeltaNet-2까지 · 필수 12편') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'Linear Transformer에서 Gated DeltaNet-2까지') });
 
 /* ---------- PART 1 개요 ---------- */
 {

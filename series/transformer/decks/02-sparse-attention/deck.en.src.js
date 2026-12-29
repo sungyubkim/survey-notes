@@ -171,7 +171,7 @@ slides.push({ part: 'cover', plain: true, title: 'Sparse Attention', short: 'Cov
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:136px;line-height:1.15' }, 'Sparse<br>Attention')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'From Sparse Transformer to MSA2 · CSA2 · 12 core groups') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'From Sparse Transformer to MSA2 · CSA2') });
 
 /* ---------- PART 1 개요 ---------- */
 {

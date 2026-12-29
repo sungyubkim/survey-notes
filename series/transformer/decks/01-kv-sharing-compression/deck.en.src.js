@@ -154,7 +154,7 @@ slides.push({ part: 'cover', plain: true, title: 'KV Cache Sharing / Compression
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:112px;line-height:1.2' }, 'KV Cache Sharing /<br>Compression')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'From MHA to DeepSeek-V4.1-Flash · 10 essential papers') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'From MHA to DeepSeek-V4.1-Flash') });
 
 /* ---------- PART 1 개요 ---------- */
 {

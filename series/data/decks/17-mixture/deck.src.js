@@ -159,7 +159,7 @@ slides.push({ part: 'cover', plain: true, title: 'Mixture', short: '표지', cue
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:118px;line-height:1.15' }, 'Mixture')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'Tulu 3에서 2026년 specialist 증류까지 · 핵심 recipe 9개') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'Tulu 3에서 2026년 specialist 증류까지') });
 
 /* ---------- PART 1 개요 ---------- */
 {

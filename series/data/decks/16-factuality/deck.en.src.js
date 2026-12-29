@@ -153,7 +153,7 @@ slides.push({ part: 'cover', plain: true, title: 'Factuality', short: 'Cover', c
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:104px;line-height:1.15' }, 'Factuality')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'FactTune · R-Tuning to 2026 abstention rewards, rubrics · 10 datasets') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'FactTune · R-Tuning to 2026 abstention rewards, rubrics') });
 
 /* ---------- PART 1 개요 ---------- */
 {

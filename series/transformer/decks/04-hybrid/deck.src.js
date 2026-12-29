@@ -178,7 +178,7 @@ slides.push({ part: 'cover', plain: true, title: 'Hybrid Architecture', short: '
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:136px;line-height:1.15' }, 'Hybrid<br>Architecture')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'Jamba에서 Kimi K3 · Qwen3.8-Flash-Next까지 · 필수 묶음 9개') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'Jamba에서 Kimi K3 · Qwen3.8-Flash-Next까지') });
 
 /* ---------- PART 1 개요 ---------- */
 {

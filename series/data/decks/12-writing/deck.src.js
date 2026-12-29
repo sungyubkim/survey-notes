@@ -156,7 +156,7 @@ slides.push({ part: 'cover', plain: true, title: 'Writing', short: '표지', cue
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:104px;line-height:1.15' }, 'Writing')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'Suri · LongWriter에서 rubric 보상과 사람 글 근거까지 · 핵심 데이터 10개') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'Suri · LongWriter에서 rubric 보상과 사람 글 근거까지') });
 
 /* ---------- PART 1 개요 ---------- */
 {

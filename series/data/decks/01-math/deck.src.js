@@ -135,7 +135,7 @@ slides.push({ part: 'cover', plain: true, title: 'Math', short: '표지', cues: 
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:104px;line-height:1.15' }, 'Math')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'NuminaMath에서 policy 맞춤 합성까지 · 핵심 데이터 11개') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'NuminaMath에서 policy 맞춤 합성까지') });
 
 /* ---------- PART 1 개요 ---------- */
 {

@@ -160,7 +160,7 @@ slides.push({ part: 'cover', plain: true, title: 'SWE Agent', short: 'Cover', cu
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:104px;line-height:1.15' }, 'SWE Agent')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'From SWE-Gym to 100K+ environments and label audits · 9 key datasets') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'From SWE-Gym to 100K+ environments and label audits') });
 
 /* ---------- PART 1 개요 ---------- */
 {

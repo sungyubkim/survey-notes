@@ -135,7 +135,7 @@ slides.push({ part: 'cover', plain: true, title: 'Math', short: 'Cover', cues: [
   body: el({ cls: 'cover-green', rel: true, k: 'wipe' }) + coverBlocks()
     + el({ cls: 'cover-meta', d: .5 }, '2026-12')
     + el({ tag: 'h1', cls: 'cover-title', d: .45, style: 'top:360px;font-size:104px;line-height:1.15' }, 'Math')
-    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'From NuminaMath to policy-tailored synthesis · 11 key datasets') });
+    + el({ x: 128, y: 700, d: .8, cls: 'b7', style: 'font-size:30px;color:var(--k)' }, 'From NuminaMath to policy-tailored synthesis') });
 
 /* ---------- PART 1 개요 ---------- */
 {
